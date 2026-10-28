@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Arduino / ESP32 build output
+build/
+*.bin
+*.elf
+*.hex
+*.map
+
+# PlatformIO
+.pio/
+
+# Slicer output (keep the .3mf projects, ignore sliced exports)
+*.gcode
+*.gcode.3mf
+*.bgcode
+
+# Logs
+*.log
+
+# Boundary
+*.bdy
+*.bdy.assets
