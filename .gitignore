@@ -32,3 +32,5 @@ build/
 # Boundary
 *.bdy
 *.bdy.assets
+
+venv

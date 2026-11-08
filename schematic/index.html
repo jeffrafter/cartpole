@@ -1,0 +1,1345 @@
+<meta charset="utf-8">
+<title>Cartpole Wiring</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="vendor/fonts.css">
+<style>
+/* Layout: a fixed 1672×941 workbench canvas, scaled to fit the window, after the Learn ESP32 lesson screen. */
+:root {
+  color-scheme: light;
+  --accent: #f86b1d; --accent-deep: #dc5812; --accent-soft: #fdecdd;
+  --bg: #f8f1e6; --bg-deep: #f2e8da; --card: #fffbf6; --card-soft: rgba(255,251,245,.95); --panel: rgba(251,246,238,.72);
+  --code-bg: #fffcf8; --line: #e5d8c5; --line-soft: #efe6d8; --line-strong: #d6c6af; --track: #e9dfd1;
+  --navy: #0f2239; --navy-2: #1b2c44; --ink: #5b6168; --muted: #6e7277; --faint: #a49a8c; --gutter: #aea79e;
+  --kw: #2c5f9e; --fn: #dc6a2a; --num: #3a6aa6; --str: #3b9450; --green: #27a689;
+  --shadow: 0 10px 26px -20px rgba(110,78,38,.45);
+  --cond: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+  --sans: "Barlow", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; overflow: hidden; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.viewport { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; }
+.app { position: relative; width: 1672px; height: 941px; flex: none; transform-origin: center center; }
+
+/* scenery */
+.scenery { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.scenery path { fill: none; stroke-width: 1.6px; stroke-linecap: round; stroke-linejoin: round; }
+.scenery .frame { stroke: var(--line); stroke-width: 1.5px; fill: rgba(251,246,238,.35); }
+.scenery .teal { stroke: #93bcb2; } .scenery .teal-soft { stroke: #bcd6cd; } .scenery .hill { stroke: #6f9fa6; }
+.scenery .ochre { stroke: #e3b46a; } .scenery .orange { stroke: #f59a5b; }
+.scenery .cactus { stroke: #93c19b; stroke-width: 5px; }
+.scenery .ring-o { fill: none; stroke: #f59a5b; stroke-width: 1.6px; } .scenery .ring-n { fill: none; stroke: #3e5068; stroke-width: 1.4px; }
+.scenery .sun { fill: #fdd27f; } .scenery .dot-teal { fill: #78b8aa; }
+.scenery .dots { fill: #ddd1c0; } .scenery .dots-o { fill: #f4ad78; } .scenery .dots-t { fill: #8dbdb3; }
+
+/* brand */
+.brand { position: absolute; top: 18px; left: 32px; display: flex; align-items: center; gap: 38px; z-index: 2; }
+.brand-logo { width: 88px; height: 70px; flex: none; }
+.brand-logo .waves { fill: none; stroke: var(--accent); stroke-width: 8.5px; stroke-linecap: round; }
+.brand-logo .dot { fill: var(--accent); }
+.brand-text h1 { font-family: var(--cond); letter-spacing: .025em; text-transform: uppercase; color: var(--navy); font-size: 48px; font-weight: 700; line-height: 50px; }
+.brand-text h1 span { color: var(--accent); }
+.brand-text p { font-family: var(--cond); letter-spacing: .3em; text-transform: uppercase; color: #7c7e7d; white-space: nowrap; margin-top: 3px; font-size: 16.5px; font-weight: 500; line-height: 20px; }
+.brand-text p i { margin: 0 .35em 0 .1em; font-style: normal; }
+
+/* sidebar */
+.sidebar { position: absolute; top: 98px; bottom: 0; left: 0; width: 104px; background: var(--bg); box-shadow: inset -1.5px 0 0 var(--line-soft); z-index: 6; }
+.side-nav { display: grid; gap: 6px; padding: 12px 10px; }
+.side-nav button { display: grid; place-items: center; gap: 4px; height: 72px; border-radius: 13px; border: 1.5px solid transparent; color: #5f656b; font-size: 13.5px; transition: background .15s; }
+.side-nav button svg { width: 26px; height: 26px; fill: none; stroke: var(--navy-2); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+.side-nav button:hover { background: rgba(248,107,29,.06); }
+.side-nav button.is-active { background: var(--card); border-color: var(--line); box-shadow: var(--shadow); color: var(--accent-deep); }
+.side-nav button.is-active svg { stroke: var(--accent); }
+.side-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.credit { position: absolute; left: 10px; bottom: 22px; width: 38px; height: 176px; border: 1.5px solid var(--line); background: var(--card); border-radius: 12px; display: grid; place-items: center; z-index: 1; }
+.credit span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--cond); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.credit b { color: var(--navy); font-weight: 700; letter-spacing: .02em; text-transform: none; font-size: 12px; }
+.side-desert { position: absolute; left: 0; bottom: 0; width: 104px; height: 150px; pointer-events: none; }
+.side-desert .hill { fill: #f8a467; } .side-desert .cactus { stroke: #93c19b; stroke-width: 8px; fill: none; stroke-linecap: round; }
+.side-desert .cactus-shade { stroke: #7fb08a; stroke-width: 1.8px; fill: none; stroke-linecap: round; }
+
+/* stage */
+.stage { position: absolute; left: 118px; top: 112px; width: 1038px; height: 660px; z-index: 1; cursor: default; touch-action: none; user-select: none; -webkit-user-select: none; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage.is-pointing { cursor: pointer; } .stage[data-drag="rotate"] { cursor: ew-resize; } .stage[data-drag="pan"] { cursor: grabbing; } .stage[data-drag="pole"] { cursor: grabbing; }
+.tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.tag { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); background: var(--card-soft); font-family: var(--cond); letter-spacing: .05em; text-transform: uppercase; color: var(--navy); white-space: nowrap; border-radius: 8px; padding: 4px 10px 4px 8px; font-size: 13px; font-weight: 700; pointer-events: auto; cursor: pointer; transition: border-color .15s, opacity .2s; box-shadow: var(--shadow); }
+.tag::before { content: ""; background: var(--c, var(--accent)); border-radius: 50%; flex: none; width: 8px; height: 8px; }
+.tag:hover, .tag.is-hot { border-color: var(--c, var(--accent)); }
+.tag-pin { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2.5px #fff, 0 0 0 4px rgba(20,26,44,.55); pointer-events: none; }
+.tag-leg { position: absolute; left: 0; top: 0; height: 1.5px; background: rgba(20,26,44,.55); transform-origin: 0 50%; pointer-events: none; }
+.tags.is-off .tag, .tags.is-off .tag-pin, .tags.is-off .tag-leg { opacity: 0; pointer-events: none; }
+.stage-note { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 1.5px solid var(--line); background: var(--card-soft); text-align: center; z-index: 3; border-radius: 14px; width: 380px; padding: 20px 22px; }
+.stage-note b { font-family: var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--navy); font-size: 17px; font-weight: 700; }
+.stage-note p { color: var(--ink); margin: 8px 0 0; font-size: 15px; line-height: 22px; }
+.hint { position: absolute; right: 22px; top: 14px; transition: opacity .6s; font-family: var(--cond); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); pointer-events: none; }
+
+.viewbar { position: absolute; bottom: 9px; left: 50%; transform: translateX(-50%); border: 1.5px solid var(--line); background: var(--card-soft); box-shadow: var(--shadow); z-index: 2; border-radius: 13px; display: flex; align-items: center; gap: 2px; padding: 4px; }
+.viewbar button { border-radius: 9px; display: grid; place-items: center; width: 34px; height: 32px; transition: background .15s; }
+.viewbar button:hover { background: rgba(248,107,29,.09); }
+.viewbar button:focus-visible { outline: 2px solid var(--accent); }
+.viewbar svg { fill: none; width: 19px; height: 19px; stroke: var(--navy-2); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+.viewbar button[aria-pressed="true"] { background: rgba(248,107,29,.11); }
+.viewbar button[aria-pressed="true"] svg { stroke: var(--accent-deep); }
+.viewbar-sep { background: var(--line); width: 1px; height: 20px; margin: 0 3px; }
+
+/* schematic card */
+.schematic-card { position: absolute; right: 26px; bottom: 30px; width: 196px; height: 236px; border: 1.5px solid var(--line); background: var(--card); box-shadow: var(--shadow); z-index: 2; border-radius: 13px; display: flex; flex-direction: column; padding: 4px 6px 6px; transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1); }
+.schematic-card[hidden] { display: none !important; }
+.schematic-card.is-big { width: 460px; height: 600px; }
+.sch-head { flex: none; display: flex; align-items: center; gap: 5px; height: 22px; }
+.sch-head svg { width: 11px; height: 11px; fill: none; stroke: var(--faint); stroke-width: 1.6px; stroke-linecap: round; }
+.sch-head h2 { font-family: var(--cond); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); font-size: 11px; font-weight: 700; flex: 1; }
+.sch-head button { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; }
+.sch-head button:hover { background: var(--accent-soft); }
+.sch-view { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #e0d3c1 transparent; }
+.sch-view svg { width: 100%; height: auto; display: block; }
+.schematic text { font-family: var(--cond); fill: var(--ink); font-size: 11.5px; }
+.schematic .sch-m { fill: var(--muted); font-size: 11px; }
+.schematic .sch-b { letter-spacing: .02em; fill: var(--navy); font-size: 12.5px; font-weight: 700; }
+.schematic .sch-esp-name { font-size: 14px; }
+.schematic .sch-pin { fill: var(--navy); font-size: 11.5px; font-weight: 600; }
+.schematic .sch-pwr { fill: #d64a3a; font-size: 11px; font-weight: 700; }
+.schematic .sch-s { fill: var(--navy); font-size: 11px; font-weight: 700; }
+.schematic .sch-g { letter-spacing: .08em; text-transform: uppercase; fill: var(--faint); font-size: 10px; font-weight: 600; }
+.schematic .sch-bg { fill: var(--card); }
+.schematic .sch-box { fill: #fff; stroke: #24324a; stroke-width: 1.6px; }
+.schematic .sch-esp { fill: #f6f1e9; stroke: #24324a; stroke-width: 1.8px; }
+.schematic .sch-group { fill: none; stroke: var(--faint); stroke-width: 1.2px; stroke-dasharray: 4 3; }
+
+/* status card */
+.status-card { position: absolute; top: 14px; right: 18px; width: 486px; height: 84px; border: 1.5px solid var(--line); background: var(--card); border-radius: 16px; display: flex; align-items: stretch; z-index: 2; box-shadow: var(--shadow); }
+.status-main { flex: 1; display: flex; align-items: center; gap: 18px; padding: 0 20px; min-width: 0; }
+.status-main svg { width: 36px; height: 36px; fill: none; stroke: var(--navy-2); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.status-text { flex: 1; min-width: 0; }
+.status-text b { display: block; font-family: var(--cond); letter-spacing: .06em; text-transform: uppercase; color: var(--navy); font-size: 15px; font-weight: 700; }
+.status-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.status-bar { flex: 1; height: 8px; border-radius: 4px; background: var(--track); position: relative; overflow: hidden; }
+.status-bar i { position: absolute; top: 0; bottom: 0; width: 22%; border-radius: 4px; background: var(--accent); left: 0; transition: left .08s linear; }
+.status-num { font-family: var(--cond); font-weight: 700; color: var(--navy); font-size: 17px; font-variant-numeric: tabular-nums; min-width: 64px; text-align: right; }
+.status-time { width: 160px; border-left: 1.5px solid var(--line); padding: 14px 18px; position: relative; font-family: var(--mono); color: var(--muted); font-size: 14px; letter-spacing: .06em; line-height: 22px; }
+.status-time svg { position: absolute; right: 12px; bottom: 6px; width: 22px; height: 34px; }
+.status-time .cactus { stroke: #b2cfaa; stroke-width: 5.5px; fill: none; stroke-linecap: round; }
+.status-time .cactus-shade { stroke: #9dc196; stroke-width: 1.4px; fill: none; stroke-linecap: round; }
+
+/* info card */
+.info-card { position: absolute; top: 112px; right: 18px; width: 486px; height: 405px; border: 1.5px solid var(--line); background: var(--panel); z-index: 2; border-radius: 16px; transition: height .45s cubic-bezier(.2,.8,.2,1); }
+.info-card.is-expanded { z-index: 4; background: rgba(250,244,235,.98); height: 671px; }
+.tabs { display: flex; align-items: flex-end; gap: 28px; height: 50px; padding: 0 0 0 26px; }
+.tabs button { height: 40px; font-family: var(--cond); letter-spacing: .04em; text-transform: uppercase; color: #85898c; font-size: 17.5px; font-weight: 500; position: relative; transition: color .2s; }
+.tabs button:hover { color: var(--navy); }
+.tabs button.is-active { color: var(--navy); font-weight: 700; }
+.tabs button::after { content: ""; background: var(--accent); opacity: 0; border-radius: 3px; height: 5px; position: absolute; bottom: -3px; left: 50%; right: 50%; transition: left .3s, right .3s, opacity .2s; }
+.tabs button.is-active::after { opacity: 1; left: -10px; right: -10px; }
+.tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.info-body { position: absolute; inset: 58px 8px 7px; border: 1.5px solid var(--line); background: var(--card); border-radius: 13px; padding: 17px 0 0 22px; overflow: hidden; }
+.expand { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; z-index: 1; }
+.expand:hover { background: var(--accent-soft); }
+.expand svg { width: 18px; height: 18px; fill: none; stroke: var(--navy-2); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+.info-content { height: 100%; padding: 0 24px 18px 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #e0d3c1 transparent; transition: opacity .18s, transform .3s; }
+.info-content.is-out { opacity: 0; transform: translateY(6px); }
+.info-content h2 { font-family: var(--cond); letter-spacing: .02em; text-transform: uppercase; color: var(--navy); font-size: 28px; font-weight: 700; line-height: 32px; padding-right: 36px; }
+.info-content .sub { color: var(--muted); margin-top: 4px; font-size: 15.5px; }
+.info-content code { font-family: var(--mono); color: var(--accent-deep); background: var(--accent-soft); border-radius: 5px; padding: .05em .35em; font-size: .86em; }
+.lede { color: #5f656b; max-width: 400px; margin-top: 7px; font-size: 17.5px; line-height: 23.5px; }
+.features { list-style: none; gap: 8px; margin-top: 14px; display: grid; }
+.features li { color: #5f656b; align-items: center; gap: 24px; min-height: 47px; font-size: 16.6px; line-height: 21px; display: flex; }
+.feature-icon { border: 1.5px solid var(--line); background: #fdf9f3; border-radius: 11px; flex: none; place-items: center; width: 50px; height: 47px; display: grid; }
+.feature-icon svg { fill: none; width: 29px; height: 29px; stroke: var(--navy-2); stroke-width: 2.1px; stroke-linecap: round; stroke-linejoin: round; }
+.feature-icon .fill { fill: var(--navy-2); stroke: none; }
+.pin-table { border-collapse: collapse; color: #5f656b; width: 100%; margin-top: 12px; font-size: 14.5px; line-height: 18px; }
+.pin-table th { text-align: left; font-family: var(--cond); letter-spacing: .07em; text-transform: uppercase; color: var(--faint); padding: 0 6px 6px 0; font-size: 12.5px; font-weight: 700; }
+.pin-table td { border-top: 1.5px solid var(--line-soft); vertical-align: top; padding: 8px 8px 8px 0; }
+.pin-table td:first-child { white-space: nowrap; }
+.pin-table td:nth-child(2) { color: var(--navy); font-weight: 500; }
+.pin-table code { font-family: var(--mono); color: var(--navy); background: none; padding: 0; font-size: 13px; font-weight: 500; }
+.wire-dot { background: var(--c); vertical-align: -1px; border-radius: 50%; width: 10px; height: 10px; margin-right: 7px; display: inline-block; box-shadow: 0 0 0 1.5px rgba(20,26,44,.75); }
+.steps { list-style: none; counter-reset: step; gap: 10px; margin-top: 12px; display: grid; }
+.steps li { color: #5f656b; min-height: 28px; padding-left: 40px; font-size: 16px; line-height: 21px; position: relative; }
+.steps li::before { counter-increment: step; content: counter(step); border: 1.5px solid var(--line); width: 27px; height: 27px; font-family: var(--cond); color: var(--navy); background: #fdf9f3; border-radius: 9px; place-items: center; font-size: 14px; font-weight: 700; display: grid; position: absolute; top: -2px; left: 0; }
+.spec-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 0; display: grid; }
+.spec-grid div { border: 1.5px solid var(--line-soft); background: #fdf8f1; border-radius: 11px; padding: 9px 11px; }
+.spec-grid dt { font-family: var(--cond); letter-spacing: .07em; text-transform: uppercase; color: var(--faint); font-size: 12.5px; font-weight: 600; }
+.spec-grid dd { color: var(--navy); margin: 2px 0 0; font-size: 15.5px; font-weight: 500; }
+
+/* code card */
+.code-card { position: absolute; top: 527px; right: 18px; width: 486px; height: 256px; border: 1.5px solid var(--line); background: var(--panel); z-index: 2; border-radius: 16px; padding: 0 9px 9px; display: flex; flex-direction: column; transition: top .45s cubic-bezier(.2,.8,.2,1), height .45s cubic-bezier(.2,.8,.2,1), background .3s; }
+.code-card.is-expanded { z-index: 4; background: rgba(250,244,235,.98); height: 671px; top: 112px; }
+.code-card header { flex: none; display: flex; justify-content: space-between; align-items: center; height: 58px; padding-left: 17px; }
+.code-card h2 { font-family: var(--cond); letter-spacing: .03em; text-transform: uppercase; color: var(--navy); margin-top: 1px; font-size: 19px; font-weight: 700; }
+.code-tools { display: flex; gap: 8px; }
+.code-tools button { width: 38px; height: 34px; border: 1.5px solid var(--line); background: var(--card); border-radius: 10px; display: grid; place-items: center; }
+.code-tools button:hover { border-color: var(--line-strong); }
+.code-tools svg { width: 17px; height: 17px; fill: none; stroke: var(--navy-2); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+.code-tools .btn-run { background: linear-gradient(#fb7d36, #f0621a); border-color: transparent; box-shadow: 0 5px 12px -6px rgba(240,98,26,.7); }
+.code-tools .btn-run svg { stroke: #fff; fill: #fff; }
+.code-card[data-state="running"] .btn-run { background: linear-gradient(#e65a45, #cf4532); box-shadow: 0 5px 12px -6px rgba(207,69,50,.7); }
+.code-tools .is-done svg { stroke: var(--green); }
+.code-body { flex: 1; min-height: 0; border: 1.5px solid var(--line); background: var(--code-bg); border-radius: 13px; display: flex; flex-direction: column; overflow: hidden; }
+.code-scroll { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #e0d3c1 transparent; }
+.code { margin: 0; padding: 8px 0; font-family: var(--mono); font-size: 13px; line-height: 19.5px; color: var(--navy); counter-reset: ln; }
+.code .ln { display: block; padding: 0 12px 0 0; white-space: pre; position: relative; }
+.code .ln::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 34px; padding-right: 12px; margin-right: 10px; text-align: right; color: var(--gutter); border-right: 1.5px solid var(--line-soft); }
+.code .ln.is-hot { background: rgba(248,107,29,.12); }
+.code .ln.is-hot::before { color: var(--accent-deep); }
+.tok-kw { color: var(--kw); } .tok-fn { color: var(--fn); } .tok-num { color: var(--num); } .tok-str { color: var(--str); } .tok-com { color: var(--faint); font-style: italic; } .tok-pp { color: var(--str); }
+.console { flex: none; height: 92px; border-top: 1.5px solid var(--line); background: #fdf8f1; display: flex; flex-direction: column; }
+.code-card.is-expanded .console { height: 220px; }
+.console-head { flex: none; display: flex; align-items: center; gap: 8px; height: 26px; padding: 0 10px 0 12px; font-family: var(--cond); letter-spacing: .08em; text-transform: uppercase; font-size: 11.5px; font-weight: 700; color: var(--faint); }
+.console-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+.code-card[data-state="running"] .console-dot { background: var(--green); box-shadow: 0 0 0 3px rgba(39,166,137,.2); }
+.code-card[data-state="booting"] .console-dot { background: #f0a53a; animation: pulse .6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.console-state { flex: 1; }
+.console-send { display: flex; gap: 6px; }
+.console-send button { font-family: var(--mono); font-size: 11px; letter-spacing: 0; text-transform: none; color: var(--navy); border: 1.5px solid var(--line); background: var(--card); border-radius: 7px; padding: 1px 7px; font-weight: 500; }
+.console-send button:hover { border-color: var(--accent); color: var(--accent-deep); }
+.console-out { flex: 1; min-height: 0; overflow-y: auto; padding: 0 12px 6px; font-family: var(--mono); font-size: 12px; line-height: 17px; color: var(--navy); white-space: pre; scrollbar-width: thin; }
+.console-out .in { color: var(--accent-deep); }
+.console-out .sys { color: var(--faint); }
+
+/* parts strip */
+.lessons { position: absolute; left: 98px; right: 18px; bottom: 12px; height: 132px; z-index: 2; }
+.lessons h2 { font-family: var(--cond); letter-spacing: .03em; text-transform: uppercase; color: var(--navy); margin: 0 0 10px 6px; font-size: 21px; font-weight: 700; }
+.strip { position: relative; display: flex; align-items: center; gap: 12px; }
+.strip-track { flex: 1; display: flex; gap: 12px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; padding: 2px 4px 4px; }
+.strip-track::-webkit-scrollbar { display: none; }
+.strip-arrow { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--card); display: grid; place-items: center; box-shadow: var(--shadow); }
+.strip-arrow svg { width: 16px; height: 16px; fill: none; stroke: var(--navy-2); stroke-width: 2.2px; stroke-linecap: round; stroke-linejoin: round; }
+.part-card { flex: none; width: 236px; height: 70px; border: 1.5px solid var(--line); background: var(--card); border-radius: 13px; display: flex; align-items: center; gap: 10px; padding: 0 12px 0 6px; position: relative; text-align: left; transition: border-color .15s, box-shadow .15s; }
+.part-card:hover { border-color: var(--line-strong); }
+.part-card.is-active { border: 2px solid var(--accent); box-shadow: 0 8px 18px -12px rgba(240,98,26,.55); }
+.part-card img, .part-card .ph { width: 96px; height: 60px; object-fit: contain; flex: none; }
+.part-card span { font-family: var(--cond); letter-spacing: .04em; text-transform: uppercase; color: var(--navy); font-size: 15px; font-weight: 600; line-height: 18px; }
+.part-card i { position: absolute; top: 7px; right: 8px; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line-strong); }
+.part-card.is-active i { background: var(--accent); border-color: var(--accent); }
+.part-card.is-active i::after { content: ""; position: absolute; left: 4.5px; top: 2px; width: 4px; height: 7px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .info-card, .code-card, .info-content, .tabs button::after, .schematic-card { transition: none; } }
+</style>
+
+<div class="viewport">
+<div class="app" id="app">
+  <svg class="scenery" id="scenery" viewBox="0 0 1672 941" aria-hidden="true"></svg>
+
+  <div class="brand">
+    <svg class="brand-logo" viewBox="0 0 88 70" aria-hidden="true">
+      <path class="waves" d="M8 30a50 50 0 0 1 72 0"/>
+      <path class="waves" d="M21 43a32 32 0 0 1 46 0"/>
+      <circle class="dot" cx="44" cy="58" r="7"/>
+    </svg>
+    <div class="brand-text">
+      <h1>Cartpole <span>Rig</span></h1>
+      <p>Sense<i>·</i>Step<i>·</i>Home<i>·</i>Balance</p>
+    </div>
+  </div>
+
+  <nav class="sidebar" aria-label="Views">
+    <div class="side-nav">
+      <button class="is-active" id="nav-rig" data-nav="rig"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Rig</button>
+      <button id="nav-schematic" data-nav="schematic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="16" rx="1.5"/><path d="M9 8h6M9 12h8M9 16h4"/><rect x="15" y="6" width="6" height="8" rx="1.5"/></svg>Schematic</button>
+      <button id="nav-pinout" data-nav="pinout"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="10" y="10" width="4" height="4"/></svg>Pinout</button>
+      <button id="nav-code" data-nav="code"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Code</button>
+      <button id="nav-specs" data-nav="specs"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Specs</button>
+    </div>
+    <div class="credit"><span>Look after <b>Learn ESP32</b></span></div>
+    <svg class="side-desert" viewBox="0 0 104 150" aria-hidden="true">
+      <path class="hill" d="M0 150V96c18-8 40-6 58 10s34 20 46 16v28z"/>
+      <path class="cactus" d="M66 112V58M66 88h9a5 5 0 0 0 5-5V72M66 96h-8a5 5 0 0 1-5-5v-8"/>
+      <path class="cactus-shade" d="M68 64v40"/>
+    </svg>
+  </nav>
+
+  <section class="stage" id="stage" aria-label="3D view of the cartpole rig">
+    <canvas id="board-canvas"></canvas>
+    <div class="tags" id="tags"></div>
+    <div class="hint" id="hint">Drag to turn · Shift-drag to pan · Scroll to zoom · Drag the pole to swing it</div>
+    <div class="stage-note" id="stage-note" hidden><b>3D view unavailable</b><p>The rig is drawn with WebGL, which this browser has turned off. The schematic, pinout and code still work.</p></div>
+    <div class="viewbar" role="toolbar" aria-label="View">
+      <button id="vb-left" title="Turn left"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+      <button id="vb-right" title="Turn right"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></button>
+      <span class="viewbar-sep"></span>
+      <button id="vb-out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+      <button id="vb-in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <span class="viewbar-sep"></span>
+      <button id="vb-sch" title="Schematic" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15l3-4 3 3 4-5"/></svg></button>
+      <button id="vb-tags" title="Labels" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+    </div>
+    <div class="schematic-card" id="sch-card">
+      <div class="sch-head">
+        <svg viewBox="0 0 12 12"><path d="M2 10L10 2M6 10l4-4"/></svg>
+        <h2>Schematic</h2>
+        <button id="sch-size" title="Enlarge"><svg viewBox="0 0 12 12"><path d="M7 2h3v3M5 10H2V7M10 2L7 5M2 10l3-3"/></svg></button>
+        <button id="sch-close" title="Close"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></button>
+      </div>
+      <div class="sch-view schematic" id="sch-view"></div>
+    </div>
+  </section>
+
+  <div class="status-card">
+    <div class="status-main">
+      <svg viewBox="0 0 36 36"><rect x="4" y="12" width="28" height="8" rx="2"/><rect x="13" y="8" width="10" height="5" rx="1.5"/><path d="M18 16v14"/><circle cx="18" cy="30" r="2.5"/></svg>
+      <div class="status-text">
+        <b id="st-mode">Booting</b>
+        <div class="status-row"><div class="status-bar"><i id="st-bar"></i></div><span class="status-num" id="st-num">—</span></div>
+      </div>
+    </div>
+    <div class="status-time"><div id="st-date"></div><div id="st-clock"></div>
+      <svg viewBox="0 0 22 34" aria-hidden="true"><path class="cactus" d="M11 32V6M11 20h4a3 3 0 0 0 3-3v-4M11 24H7a3 3 0 0 1-3-3v-3"/><path class="cactus-shade" d="M12.5 9v18"/></svg>
+    </div>
+  </div>
+
+  <section class="info-card" id="info-card">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-overview" data-tab="overview" class="is-active">Overview</button>
+      <button role="tab" id="tab-pinout" data-tab="pinout">Pinout</button>
+      <button role="tab" id="tab-example" data-tab="example">Example</button>
+      <button role="tab" id="tab-specs" data-tab="specs">Specifications</button>
+    </div>
+    <div class="info-body">
+      <button class="expand" id="info-expand" title="Expand"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <div class="info-content" id="info-content"></div>
+    </div>
+  </section>
+
+  <section class="code-card" id="code-card" data-state="stopped">
+    <header>
+      <h2>Try it yourself</h2>
+      <div class="code-tools">
+        <button id="code-expand" title="Expand"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button id="code-copy" title="Copy code"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+        <button class="btn-run" id="code-run" title="Run"><svg viewBox="0 0 24 24" id="run-icon"><path d="M8 5l11 7-11 7z"/></svg></button>
+      </div>
+    </header>
+    <div class="code-body">
+      <div class="code-scroll" id="code-scroll"><pre class="code" id="code"></pre></div>
+      <div class="console">
+        <div class="console-head"><span class="console-dot"></span><span class="console-state" id="console-state">Serial · stopped</span>
+          <span class="console-send"><button id="send-h">h · home</button><button id="send-r">r · reset</button></span></div>
+        <div class="console-out" id="console-out" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lessons">
+    <h2>Rig parts</h2>
+    <div class="strip">
+      <button class="strip-arrow" id="strip-prev" title="Previous"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="strip-track" id="strip"></div>
+      <button class="strip-arrow" id="strip-next" title="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+</div>
+</div>
+
+<script>
+/* ---------- fit the fixed canvas to the window ---------- */
+const appEl = document.getElementById('app');
+function fitApp() {
+  const s = Math.min(window.innerWidth / 1672, window.innerHeight / 941);
+  appEl.style.transform = `scale(${s})`;
+  appEl.dataset.scale = s;
+}
+fitApp();
+addEventListener('resize', fitApp);
+
+/* ---------- scenery (frame and doodles) ---------- */
+(function scenery() {
+  const items = [
+    { cls: 'frame', poly: [[118,112,20],[600,112,6],[616,96,6],[744,96,6],[760,112,6],[1156,112,20],[1156,772,20],[520,772,6],[504,788,6],[274,788,6],[258,772,6],[118,772,20]] },
+    { cls: 'ring-o', circle: [563,27,5] }, { cls: 'ring-n', circle: [547,41,3.6] },
+    { cls: 'teal', d: 'M568 62C612 16 694 12 750 64' },
+    { cls: 'dots', dots: [770,26,7,5,15,1.4] },
+    { cls: 'sun', circle: [951,56,19] },
+    { cls: 'hill', d: 'M940 108 992 64l22 18 48-48 36 34 20-14 32 32' },
+    { cls: 'cactus', d: 'M1004 105V86M1004 98h4.5a2.5 2.5 0 0 0 2.5-2.5V92' },
+    { cls: 'orange', d: 'm1046 121 7 7 7-7' },
+    { cls: 'dot-teal', circle: [150,292,5] },
+    { cls: 'ochre', d: 'M122 334q9-11 18 0t18 0 18 0 18 0' },
+    { cls: 'dots-o', dots: [141,374,2,5,13,1.6] },
+    { cls: 'teal', d: 'M152 452v68l-30 20' },
+    { cls: 'teal-soft', d: 'm122 498 40 26v44l-40 24' },
+    { cls: 'dots-o', dots: [400,779,7,1,14,1.5] },
+    { cls: 'teal', d: 'M936 772l22 22h72' },
+    { cls: 'dots-t', dots: [1046,794,3,1,10,1.7] },
+    { cls: 'orange', d: 'M1096 808l14-16M1110 808l14-16' },
+  ];
+  const round = pts => {
+    const n = pts.length; let d = '';
+    for (let i = 0; i < n; i++) {
+      const [x, y, r] = pts[i], [px, py] = pts[(i - 1 + n) % n], [nx, ny] = pts[(i + 1) % n];
+      const l1 = Math.hypot(px - x, py - y), l2 = Math.hypot(nx - x, ny - y);
+      const ax = x + (px - x) / l1 * r, ay = y + (py - y) / l1 * r, bx = x + (nx - x) / l2 * r, by = y + (ny - y) / l2 * r;
+      d += `${i ? 'L' : 'M'}${ax} ${ay}Q${x} ${y} ${bx} ${by}`;
+    }
+    return d + 'Z';
+  };
+  let out = '';
+  for (const it of items) {
+    if (it.poly) out += `<path class="${it.cls}" d="${round(it.poly)}"/>`;
+    else if (it.d) out += `<path class="${it.cls}" d="${it.d}"/>`;
+    else if (it.circle) out += `<circle class="${it.cls}" cx="${it.circle[0]}" cy="${it.circle[1]}" r="${it.circle[2]}"/>`;
+    else if (it.dots) { const [x, y, c, r, s, rad] = it.dots; for (let i = 0; i < c; i++) for (let j = 0; j < r; j++) out += `<circle class="${it.cls}" cx="${x + i * s}" cy="${y + j * s}" r="${rad}"/>`; }
+  }
+  document.getElementById('scenery').innerHTML = out;
+})();
+
+/* ---------- clock ---------- */
+function tickClock() {
+  const d = new Date();
+  document.getElementById('st-date').textContent = d.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).toUpperCase();
+  document.getElementById('st-clock').textContent = d.toTimeString().slice(0, 8);
+}
+tickClock(); setInterval(tickClock, 1000);
+
+/* ---------- info card ---------- */
+const PINOUT = [
+  ['GPIO 19 · 18', 'A4988 STEP · DIR', 'A 5 µs pulse on STEP for every step. DIR LOW goes right, HIGH goes left.', '#8a63c9'],
+  ['GPIO 21', 'A4988 EN', 'Active LOW. A 10 kΩ pull-up to 3V3 keeps the motor off during upload and boot.', '#ef8a3a'],
+  ['GPIO 23 · 22', 'AS5600 SDA · SCL', 'I²C at 0x36. <code>Wire.begin(23, 22)</code>, raw angle at register <code>0x0C</code>.', '#2aa38d'],
+  ['GPIO 27', 'Right limit switch', 'SS-5GL2, COM to the pin, NO to GND. Pulled up, so it reads LOW when pressed.', '#f0a53a'],
+  ['GPIO 13', 'Left limit switch', 'Same wiring. Five LOW reads in a row count as a hit.', '#f0b53a'],
+  ['VIN · GND', 'A4988 VDD · GND', 'The driver logic runs from USB 5 V; this GND also joins the 24 V ground.', '#d64a3a'],
+  ['3V3 · GND', 'AS5600 VCC · GND', 'The encoder stays at 3.3 V so its I²C pull-ups do too.', '#d64a3a'],
+  ['24 V · GND', 'A4988 VMOT · GND', '24 V 1 A supply, with 100 µF across it at the driver.', '#d64a3a'],
+];
+const SPECS = [
+  ['Controller', 'ESP32 DevKit, USB powered'], ['Driver', 'A4988, full steps'],
+  ['Motor', 'NEMA 17, 200 steps a turn'], ['Current limit', 'Vref = I × 0.8 (R100)'],
+  ['Motor supply', '24 V 1 A'], ['Bulk capacitor', '100 µF, 35 V or more'],
+  ['Rail', 'V-slot 20 × 40, 1000 mm'], ['Encoder', 'AS5600, 12-bit, I²C 0x36'],
+  ['Limit switches', 'Omron SS-5GL2, COM + NO'], ['Belt', 'GT2, 20 T pulley (sim)'],
+];
+const ICONS = {
+  motor: '<svg viewBox="0 0 32 32"><rect x="5" y="8" width="16" height="16" rx="3"/><path d="M21 16h6"/><circle cx="13" cy="16" r="3.5"/></svg>',
+  switch: '<svg viewBox="0 0 32 32"><path d="M4 22h8M20 22h8"/><circle class="fill" cx="12" cy="22" r="2"/><circle class="fill" cx="20" cy="22" r="2"/><path d="M12 22l9-8"/></svg>',
+  angle: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 16V6"/><path d="M16 16l7 7"/><circle class="fill" cx="16" cy="16" r="2"/></svg>',
+};
+const TABS = {
+  overview: () => `
+    <h2>Cartpole homing</h2>
+    <p class="lede">A stepper drags the cart along a 1 m V-slot rail while an AS5600 on the cart reads the pole’s angle, 4096 counts a turn. Send <code>h</code> and the cart finds both limit switches, counts the steps between them, and parks in the middle.</p>
+    <ul class="features">
+      <li><span class="feature-icon">${ICONS.motor}</span><span>Step the cart with the A4988</span></li>
+      <li><span class="feature-icon">${ICONS.switch}</span><span>Measure the rail with two limit switches</span></li>
+      <li><span class="feature-icon">${ICONS.angle}</span><span>Read the pole angle over I²C</span></li>
+    </ul>`,
+  pinout: () => `
+    <h2>Pinout</h2>
+    <p class="sub">How this rig is wired.</p>
+    <table class="pin-table">
+      <thead><tr><th>Pin</th><th>Connects to</th><th>What it does</th></tr></thead>
+      <tbody>${PINOUT.map(([p, t, d, c]) => `<tr><td><span class="wire-dot" style="--c:${c}"></span><code>${p}</code></td><td>${t}</td><td>${d}</td></tr>`).join('')}</tbody>
+    </table>`,
+  example: () => `
+    <h2>How the code works</h2>
+    <ol class="steps">
+      <li><code>setup()</code> holds EN HIGH so the motor stays off, sets the switches to <code>INPUT_PULLUP</code>, starts I²C on 23 and 22, then waits two seconds.</li>
+      <li>Send <code>h</code> and <code>readCommand()</code> resets everything, pulls EN LOW and starts moving right.</li>
+      <li><code>move()</code> sends one 5 µs pulse on STEP every 1000 µs and counts it in <code>pos</code>.</li>
+      <li>When the right switch reads LOW five loops in a row, the cart turns left and starts counting <code>width</code>.</li>
+      <li>At the left switch it prints the width, sets <code>pos = 0</code> and heads for <code>width / 2</code>, the middle of the rail.</li>
+      <li>Every 1000 loops <code>readAngleRaw()</code> reads the AS5600. It prints only when the pole isn’t at <code>HOME_RAW</code>, so a still pole stays quiet. Drag the pole to see it.</li>
+    </ol>`,
+  specs: () => `
+    <h2>Specifications</h2>
+    <dl class="spec-grid">${SPECS.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
+};
+const infoContent = document.getElementById('info-content');
+const tabButtons = [...document.querySelectorAll('[role="tab"]')];
+let tabTimer;
+function showTab(name, animate = true) {
+  tabButtons.forEach(b => { const on = b.dataset.tab === name; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on); });
+  clearTimeout(tabTimer);
+  if (!animate) { infoContent.innerHTML = TABS[name](); return; }
+  infoContent.classList.add('is-out');
+  tabTimer = setTimeout(() => { infoContent.innerHTML = TABS[name](); infoContent.classList.remove('is-out'); infoContent.scrollTop = 0; }, 160);
+}
+tabButtons.forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+showTab('overview', false);
+document.getElementById('info-expand').addEventListener('click', () => {
+  document.getElementById('code-card').classList.remove('is-expanded');
+  document.getElementById('info-card').classList.toggle('is-expanded');
+});
+
+/* ---------- code card ---------- */
+const SKETCH = "#include <Wire.h>\n\n#define AS5600_ADDR 0x36\n#define RAW_ANGLE_HIGH_BYTE 0x0C\n\nconst int LED_PIN = 2;\nconst int DIR_PIN = 18;\nconst int STEP_PIN = 19;\nconst int ENABLE_PIN = 21;\nconst int LIMIT_PIN_1 = 27; // Right\nconst int LIMIT_PIN_2 = 13; // Left\nconst int LIMIT_DEBOUNCE = 5;\n\nconst int AS5600_SDA_PIN = 23;\nconst int AS5600_SCL_PIN = 22;\n\nconst int ANGLE_EVERY = 1000;\n\nconst int STEPS_PER_REV = 200;\nconst int TWO_TURNS = STEPS_PER_REV * 2;\nconst int STEP_DURATION = 5; // Minimum\nconst int STEP_DELAY = 1000;\n\nconst float HOME_ANGLE = 60.29;\nconst int HOME_RAW = 686;\n\nconst char RESET_COMMAND = 'r';\nconst char HOME_COMMAND = 'h';\n\nconst int MODE_START = 0;\nconst int MODE_RESET = 1;\nconst int MODE_HOMING_RIGHT = 2;\nconst int MODE_HOMING_LEFT = 3;\nconst int MODE_HOMING = 4;\nconst int MODE_READY = 5;\n\nconst int DIR_RIGHT = LOW;\nconst int DIR_LEFT = HIGH;\n\n\nint mode = 0;\nint direction = -1;\nint speed = 0;\nint pos = -1;\nint lastPos = -1;\nint dest = -1;\nint width = -1;\nint limitPin1Count = 0;\nint limitPin2Count = 0;\nunsigned long last = 0;\nunsigned long loops = 0;\n\nvoid setup() {\n  digitalWrite(ENABLE_PIN, HIGH); // Motor disabled\n\n  pinMode(LIMIT_PIN_1, INPUT_PULLUP);\n  pinMode(LIMIT_PIN_2, INPUT_PULLUP);\n  pinMode(LED_PIN, OUTPUT);\n  pinMode(DIR_PIN, OUTPUT);\n  pinMode(STEP_PIN, OUTPUT);\n  pinMode(ENABLE_PIN, OUTPUT);\n\n  Serial.begin(115200);\n\n  Wire.begin(AS5600_SDA_PIN, AS5600_SCL_PIN);\n\n  // Wait 2 seconds\n  delay(2000);\n}\n\nint readCommand() {\n  if (Serial.available() > 0) {\n    int value = Serial.read();\n\n    if (value == RESET_COMMAND) {\n      Serial.println(\"Resetting\");\n      stop();\n      reset();\n\n      return RESET_COMMAND;\n    }\n\n    if (value == HOME_COMMAND) {\n      Serial.println(\"Homing\");\n      stop();\n      reset();\n      start();\n\n      direction = DIR_RIGHT;\n      mode = MODE_HOMING_RIGHT;\n\n      return HOME_COMMAND;\n    }\n  }\n\n  return 0;\n}\n\nuint16_t readAngleRaw() {\n  Wire.beginTransmission(AS5600_ADDR);\n  Wire.write(RAW_ANGLE_HIGH_BYTE); // RAW ANGLE high byte\n  Wire.endTransmission(false);\n\n  Wire.requestFrom(AS5600_ADDR, 2);\n\n  if (Wire.available() < 2) {\n    return 0;\n  }\n\n  uint16_t high = Wire.read();\n  uint16_t low  = Wire.read();\n\n  return ((high << 8) | low) & 0x0FFF;\n}\n\nvoid stop() {\n  Serial.println(\"Stop\");\n  digitalWrite(ENABLE_PIN, HIGH); // Motor released\n  direction = -1;\n  speed = 0;\n}\n\nvoid reset() {\n  Serial.println(\"Reset\");\n  mode = MODE_RESET;\n  direction = -1;\n  speed = 0;\n  dest = -1;\n  pos = -1;\n  width = -1;\n}\n\nvoid start() {\n  Serial.println(\"Start\");\n  digitalWrite(ENABLE_PIN, LOW); // Motor enabled\n  last = micros();\n}\n\nvoid move() {\n  if (direction == -1) return;\n\n  digitalWrite(DIR_PIN, direction);\n  digitalWrite(STEP_PIN, HIGH);\n  delayMicroseconds(STEP_DURATION);\n  digitalWrite(STEP_PIN, LOW);\n\n  if (direction == DIR_LEFT) {\n    pos -= 1;\n  } else if (direction == DIR_RIGHT) {\n    pos += 1;\n  }\n\n  // if (lastPos != pos) {\n  //   Serial.println(String(\"Moved: \") + pos);\n  // }\n  lastPos = pos;\n}\n\nvoid loop() {\n  loops++;\n\n  if (readCommand()) {\n    return;\n  }\n\n  // Moving right, hit the right stop\n  if (direction == DIR_RIGHT && digitalRead(LIMIT_PIN_1) == LOW) {\n    limitPin1Count++;\n    if (limitPin1Count >= LIMIT_DEBOUNCE) {\n      Serial.println(\"Limit 1 hit\");\n\n      if (mode == MODE_HOMING_RIGHT) {\n        width = 0;\n        direction = DIR_LEFT;\n        mode = MODE_HOMING_LEFT;\n      } else {\n        stop();\n      }\n\n      return;\n    }\n  } else {\n    limitPin1Count = 0;\n  }\n\n  // Moving left, hit the left stop\n  if (direction == DIR_LEFT && digitalRead(LIMIT_PIN_2) == LOW) {\n    limitPin2Count++;\n    if (limitPin2Count >= LIMIT_DEBOUNCE) {\n      Serial.println(\"Limit 2 hit\");\n\n      if (mode == MODE_HOMING_LEFT) {\n        Serial.println(String(\"Width: \") + width);\n\n        direction = DIR_RIGHT;\n        mode = MODE_HOMING;\n        pos = 0;\n        dest = width / 2;\n      } else {\n        stop();\n      }\n\n      return;\n    }\n  } else {\n    limitPin2Count = 0;\n  }\n\n  // Show the angle if not at the home\n  if (loops % ANGLE_EVERY == 0) {\n    uint16_t raw = readAngleRaw();\n\n    if (raw != HOME_RAW) {\n      float degrees = raw * 360.0 / 4096.0;\n\n      Serial.print(\"Raw: \");\n      Serial.print(raw);\n\n      Serial.print(\"   Angle: \");\n      Serial.print(degrees, 2);\n\n      Serial.println(\" deg\");\n    }\n  }\n\n  // Handle moves\n  const bool moving = mode == MODE_HOMING_RIGHT || mode == MODE_HOMING_LEFT || mode == MODE_HOMING;\n  const unsigned long now = micros();\n  if (moving && (now - last >= STEP_DELAY)) {\n    // last += STEP_DELAY;\n    last = now;\n    move();\n\n    if (mode == MODE_HOMING_LEFT) {\n      width++;\n    }\n\n    if (pos > 0 && pos == dest) {\n      stop();\n\n      if (mode == MODE_HOMING) {\n        Serial.println(\"Home\");\n        mode = MODE_READY;\n      }\n    }\n  }\n}\n\n";
+const KW = new Set('void int long const for if else while return unsigned bool float char byte sizeof uint16_t uint8_t true false'.split(' '));
+const CONSTS = new Set(['HIGH', 'LOW', 'INPUT', 'OUTPUT', 'INPUT_PULLUP']);
+const escH = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function highlight(line) {
+  const re = /(\/\/.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)')|(#\w+\s*<[^>]+>|#\w+)|\b(0x[0-9a-fA-F]+|\d+\.?\d*)\b|\b([A-Za-z_]\w*)\b(?=\s*\()|\b([A-Za-z_]\w*)\b/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(line))) {
+    out += escH(line.slice(last, m.index));
+    const [t] = m;
+    if (m[1]) out += `<span class="tok-com">${escH(t)}</span>`;
+    else if (m[2]) out += `<span class="tok-str">${escH(t)}</span>`;
+    else if (m[3]) out += `<span class="tok-pp">${escH(t)}</span>`;
+    else if (m[4]) out += `<span class="tok-num">${t}</span>`;
+    else if (m[5]) out += KW.has(t) ? `<span class="tok-kw">${t}</span>` : `<span class="tok-fn">${t}</span>`;
+    else out += KW.has(t) || CONSTS.has(t) ? `<span class="tok-kw">${t}</span>` : t;
+    last = re.lastIndex;
+  }
+  return out + escH(line.slice(last));
+}
+let sketchText = SKETCH, sketchLines = [], lineEls = [], hotLine = -1;
+function setSketch(text) {
+  sketchText = text;
+  sketchLines = text.split('\n');
+  document.getElementById('code').innerHTML = sketchLines.map(l => `<span class="ln">${highlight(l) || ' '}</span>`).join('');
+  lineEls = [...document.querySelectorAll('#code .ln')];
+  hotLine = -1;
+}
+setSketch(SKETCH);
+const lineOf = s => sketchLines.findIndex(l => l.includes(s));
+function markLine(i) {
+  if (i < 0 || i === hotLine) return;
+  lineEls[hotLine]?.classList.remove('is-hot');
+  hotLine = i;
+  const el = lineEls[i];
+  el.classList.add('is-hot');
+  const sc = document.getElementById('code-scroll');
+  const top = el.offsetTop - sc.clientHeight / 2 + 10;
+  sc.scrollTop = top;
+}
+document.getElementById('code-copy').addEventListener('click', e => {
+  const btn = e.currentTarget;
+  navigator.clipboard?.writeText(sketchText).then(() => { btn.classList.add('is-done'); setTimeout(() => btn.classList.remove('is-done'), 1600); }).catch(() => {});
+});
+document.getElementById('code-expand').addEventListener('click', () => {
+  document.getElementById('info-card').classList.remove('is-expanded');
+  document.getElementById('code-card').classList.toggle('is-expanded');
+});
+
+/* ---------- serial console ---------- */
+const consoleOut = document.getElementById('console-out');
+function serial(text, cls = '') {
+  const atBottom = consoleOut.scrollHeight - consoleOut.scrollTop - consoleOut.clientHeight < 30;
+  const div = document.createElement('div');
+  if (cls) div.className = cls;
+  div.textContent = text;
+  consoleOut.appendChild(div);
+  while (consoleOut.childNodes.length > 300) consoleOut.firstChild.remove();
+  if (atBottom) consoleOut.scrollTop = consoleOut.scrollHeight;
+}
+
+/* ---------- schematic (Learn ESP32 renderer) ---------- */
+const ROW = 34, ESP_R = 86, PART_STEP = 60, BOX_W = 64, NAVY = '#24324a', RED = '#d64a3a';
+const POWER = { '+3V3': '3V3', '+5 V': '5 V', '+24 V': '24 V' };
+const ESP_POWER_PIN = { '+3V3': '3V3', '+5 V': 'VIN' };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const textW = (s, size = 11.5) => [...String(s)].length * .5 * size;
+const T = (x, y, s, cls = '', anchor = 'start') => s ? `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${esc(s)}</text>` : '';
+const L = (x1, y1, x2, y2, c = NAVY, w = 1.6) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" />`;
+const dot = (x, y, c = NAVY) => `<circle cx="${x}" cy="${y}" r="2.4" fill="${c}" />`;
+const mask = (x, y, hw, hh = 4) => `<rect x="${x - hw}" y="${y - hh}" width="${2 * hw}" height="${2 * hh}" class="sch-bg" />`;
+const gnd = (x, y) => L(x, y, x, y + 6) + L(x - 7, y + 6, x + 7, y + 6) + L(x - 4.5, y + 9.5, x + 4.5, y + 9.5) + L(x - 2, y + 13, x + 2, y + 13);
+const flag = (x, y, net, dir) => L(x, y - 6, x, y + 6, RED, 2) + T(x + dir * 5, y + 3.8, POWER[net] ?? net, 'sch-pwr', dir > 0 ? 'start' : 'end');
+const PARTS = {
+  res: (x, y, p) => { const pts = [[x - 16, y]]; for (let i = 0; i < 6; i++) pts.push([x - 13.5 + i * 5.4, y + (i % 2 ? 5 : -5)]); pts.push([x + 16, y]); return `${mask(x, y, 16)}<polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="${NAVY}" stroke-width="1.6" stroke-linejoin="round" />${T(x, y - 10, p.label, 'sch-m', 'middle')}`; },
+  lever: (x, y, p) => `${mask(x, y, 13)}<circle cx="${x - 10}" cy="${y}" r="2" fill="${NAVY}" /><circle cx="${x + 10}" cy="${y}" r="2" fill="${NAVY}" />${L(x - 10, y, x + 9, y - 8)}${T(x, y - 13, p.label, 'sch-m', 'middle')}`,
+  cap: (x, y, p) => `${mask(x, y, 9, 9)}${L(x - 9, y, x - 3, y)}${L(x - 3, y - 8, x - 3, y + 8, NAVY, 1.8)}<path d="M${x + 4} ${y - 8} Q${x + 1} ${y} ${x + 4} ${y + 8}" fill="none" stroke="${NAVY}" stroke-width="1.8" />${L(x + 2, y, x + 9, y)}${T(x - 7, y - 6, '+', 'sch-m', 'end')}${T(x + 3, y - 12, p.label, 'sch-m', 'middle')}`,
+  source: (x, y, p) => `${mask(x, y, 10, 10)}<circle cx="${x}" cy="${y}" r="9" fill="#fff" stroke="${NAVY}" stroke-width="1.5" />${T(x - 4, y + 3.5, '+', 'sch-s', 'middle')}${T(x + 4.5, y + 3.5, '−', 'sch-s', 'middle')}${T(x, y - 14, p.label, 'sch-m', 'middle')}`,
+};
+const coil = (x, y1, y2) => { const h = Math.min(24, y2 - y1 - 4), r = h / 8, top = (y1 + y2) / 2 - h / 2; let d = `M${x} ${y1} L${x} ${top}`; for (let i = 0; i < 4; i++) d += ` A${r} ${r} 0 0 1 ${x} ${top + (i + 1) * 2 * r}`; return `<path d="${d} L${x} ${y2}" fill="none" stroke="${NAVY}" stroke-width="1.6" />`; };
+const wireRow = (pin, color, parts = [], end = 'gnd') => ({ pin, color, parts, end });
+const moduleRow = (name, sub, pins, right = []) => ({ module: true, name, sub, pins, right });
+const groupRow = (name, box, rows) => ({ group: name, box, rows });
+function renderSchematic(def, width = 460) {
+  const W = Math.round(Math.min(460, Math.max(320, width))), rows = [];
+  for (const r of def.rows) r.group ? r.rows.forEach((x, i) => rows.push({ ...x, grp: r, first: i === 0, last: i === r.rows.length - 1 })) : rows.push(r);
+  const nets = new Set(), note = n => { (n === 'gnd' || POWER[n]) && nets.add(n); };
+  for (const r of rows) r.module ? r.pins.forEach(([, n]) => note(n)) : (note(r.pin), (r.end === 'gnd' || r.end === 'bus') && nets.add('gnd'));
+  const espPins = new Set(rows.flatMap(r => r.module ? r.pins.map(([, n]) => n) : [r.pin]));
+  for (const n of ['+3V3', '+5 V']) nets.has(n) && !espPins.has(ESP_POWER_PIN[n]) && rows.push({ pin: ESP_POWER_PIN[n], parts: [], end: n, power: true });
+  nets.has('gnd') && !espPins.has('GND') && rows.push({ pin: 'GND', parts: [], end: 'gnd', power: true });
+  const top = 10; let y = top + 44;
+  rows.forEach((r, i) => {
+    const prev = rows[i - 1];
+    if (r.module) { r.x = r.right.length ? W - BOX_W - 106 : W - BOX_W - 8; r.lines = textW(`${r.name}  ${r.sub}`, 12.5) > r.x + BOX_W - ESP_R - 14 ? 2 : 1; y += prev ? 22 + (r.lines - 1) * 13 : (r.lines - 1) * 13; r.y = y; y += r.pins.length * ROW + 10; }
+    else { if (r.grp && r.first && prev) y += 22; else if (prev && r.power && !prev.power) y += 6; r.y = y; y += ROW; if ((r.end === 'bus' && rows[i + 1]?.end !== 'bus') || (r.grp && r.last)) y += 10; }
+  });
+  const bottom = Math.max(...rows.map(r => r.module ? r.y + (r.pins.length - 1) * ROW : r.y)) + 22, H = bottom + 8;
+  const runs = [];
+  for (const r of rows) { if (r.module) continue; const run = runs.at(-1), last = run?.at(-1); run && last && rows.indexOf(last) === rows.indexOf(r) - 1 && last.grp === r.grp && !!last.power === !!r.power ? run.push(r) : runs.push([r]); }
+  const col = i => 142 + i * PART_STEP, back = [], wires = [], fore = [], slots = r => r.parts.length + +!!POWER[r.pin];
+  for (const run of runs) {
+    const n = Math.max(...run.map(slots)), endX = run[0].power ? 112 : n ? col(n - 1) + 36 : 116, busX = col(n - 1) + 28;
+    for (const r of run) {
+      const xs = r.parts.map((_, i) => col(n - r.parts.length + i)), startX = POWER[r.pin] ? col(n - slots(r)) + 8 : ESP_R, stopX = r.end === 'bus' ? busX : endX, firstX = xs.length ? xs[0] : stopX;
+      POWER[r.pin] && fore.push(flag(startX, r.y, r.pin, -1));
+      wires.push(L(startX, r.y, firstX, r.y, r.color ?? (POWER[r.pin] ? RED : NAVY), 2));
+      firstX < stopX && wires.push(L(firstX, r.y, stopX, r.y, NAVY, 1.6));
+      r.parts.forEach((p, i) => fore.push(PARTS[p.k](xs[i], r.y, p)));
+      r.end === 'gnd' ? fore.push(gnd(stopX, r.y)) : POWER[r.end] && fore.push(flag(stopX, r.y, r.end, 1));
+    }
+    const bus = run.filter(r => r.end === 'bus');
+    if (bus.length) { const y1 = bus[0].y, y2 = bus.at(-1).y; wires.push(L(busX, y1, busX, y2 + 6)); bus.slice(0, -1).forEach(r => fore.push(dot(busX, r.y))); fore.push(gnd(busX, y2 + 6)); }
+    const g = run[0].grp;
+    if (g) { const xs = run.flatMap(r => r.parts.map((_, i) => col(n - r.parts.length + i))); let x1 = Math.min(...xs) - 22; const x2 = g.box === 'parts' ? Math.max(...xs) + 22 : (bus.length ? busX : endX) + 14; const y1 = run[0].y - 26, y2 = run.at(-1).y + (bus.length ? 26 : 18); back.push(`<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="6" class="sch-group" />`); back.push(x1 + 2 + textW(g.group, 14) > W - 2 ? T(Math.min(x2, W) - 2, y1 - 5, g.group, 'sch-g', 'end') : T(x1 + 2, y1 - 5, g.group, 'sch-g')); }
+  }
+  for (const m of rows.filter(r => r.module)) {
+    const x = m.x, y1 = m.y - 16, y2 = m.y + (m.pins.length - 1) * ROW + 16, links = [];
+    m.pins.forEach(([name, net, color], i) => {
+      const py = m.y + i * ROW;
+      fore.push(T(x + 6, py + 3.6, name, 'sch-pin'));
+      if (net === 'gnd') { wires.push(L(x - 22, py, x, py)); fore.push(gnd(x - 22, py)); }
+      else if (POWER[net]) { wires.push(L(x - 26, py, x, py, RED, 1.6)); fore.push(flag(x - 26, py, net, -1)); }
+      else if (net === 'link') links.push(py);
+      else if (net === 'open') { fore.push(`<path d="M${x - 14} ${py - 4} l8 8 m0 -8 l-8 8" stroke="${NAVY}" stroke-width="1.6" fill="none" stroke-linecap="round" />`); fore.push(T(x - 20, py + 3.6, 'not wired', 'sch-m', 'end')); }
+      else { wires.push(L(ESP_R, py, x, py, color ?? NAVY, 2)); fore.push(dot(x, py, color ?? NAVY)); }
+    });
+    if (links.length > 1) { const lx = x - 14; wires.push(`<polyline points="${x},${links[0]} ${lx},${links[0]} ${lx},${links.at(-1)} ${x},${links.at(-1)}" fill="none" stroke="${NAVY}" stroke-width="1.6" />`); }
+    back.push(`<rect x="${x}" y="${y1}" width="${BOX_W}" height="${y2 - y1}" rx="5" class="sch-box" />`);
+    const rx = x + BOX_W;
+    fore.push(m.lines === 1 ? `<text x="${rx}" y="${y1 - 6}" text-anchor="end"><tspan class="sch-b">${esc(m.name)}</tspan><tspan class="sch-m" dx="5">${esc(m.sub)}</tspan></text>` : T(rx, y1 - 19, m.name, 'sch-b', 'end') + T(rx, y1 - 6, m.sub, 'sch-m', 'end'));
+    for (const s of m.right) {
+      const a = m.y + s.rows[0] * ROW, b = m.y + s.rows[1] * ROW, cx = rx + 24;
+      s.pins?.forEach((p, i) => fore.push(T(rx - 6, (i ? b : a) + 3.6, p, 'sch-pin', 'end')));
+      if (s.k === 'box') { back.push(`<rect x="${cx - 13}" y="${a - 7}" width="26" height="${b - a + 14}" rx="5" class="sch-group" />`); fore.push(T(cx + 19, (a + b) / 2 + 3.6, s.label, 'sch-t')); }
+      else { wires.push(L(rx, a, cx, a), L(rx, b, cx, b)); fore.push(coil(cx, a, b)); }
+    }
+  }
+  const espCol = [`<rect x="1" y="${top}" width="85" height="${bottom - top}" rx="7" class="sch-esp" />`, T(11, top + 20, 'ESP32', 'sch-b sch-esp-name')];
+  for (const r of rows) {
+    if (r.module) r.pins.forEach(([, net, color], i) => { !['gnd', 'link', 'open'].includes(net) && !POWER[net] && espCol.push(dot(ESP_R, r.y + i * ROW, color ?? NAVY), T(79, r.y + i * ROW + 3.6, net, 'sch-pin', 'end')); });
+    else r.pin && !POWER[r.pin] && espCol.push(dot(ESP_R, r.y, r.color ?? NAVY), T(79, r.y + 3.6, r.pin, 'sch-pin', 'end'));
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Schematic">${back.join('')}${wires.join('')}${espCol.join('')}${fore.join('')}</svg>`;
+}
+document.getElementById('sch-view').innerHTML = renderSchematic({ rows: [
+  moduleRow('A4988', 'stepper driver', [['EN', 'GPIO 21', '#ef8a3a'], ['STEP', 'GPIO 19', '#8a63c9'], ['DIR', 'GPIO 18', '#3d6fc4'], ['SLP', 'link'], ['RST', 'link'], ['VDD', '+5 V'], ['GND', 'gnd'], ['VMOT', '+24 V'], ['GND', 'gnd']],
+    [{ k: 'coil', rows: [1, 2], pins: ['1A', '1B'] }, { k: 'coil', rows: [4, 5], pins: ['2A', '2B'] }, { k: 'box', rows: [1, 5], label: 'NEMA 17' }]),
+  wireRow('GPIO 21', '#ef8a3a', [{ k: 'res', label: '10 kΩ' }], '+3V3'),
+  wireRow('+24 V', null, [{ k: 'cap', label: '100 µF' }]),
+  wireRow('+24 V', null, [{ k: 'source', label: '24 V 1 A' }]),
+  moduleRow('AS5600', 'magnetic encoder', [['VCC', '+3V3'], ['GND', 'gnd'], ['SDA', 'GPIO 23', '#2aa38d'], ['SCL', 'GPIO 22', '#3fae6a'], ['DIR', 'open']]),
+  groupRow('SS-5GL2 limit switches', 'parts', [wireRow('GPIO 27', '#f0a53a', [{ k: 'lever', label: 'right' }], 'bus'), wireRow('GPIO 13', '#f0b53a', [{ k: 'lever', label: 'left' }], 'bus')]),
+] });
+const schCard = document.getElementById('sch-card'), vbSch = document.getElementById('vb-sch');
+function setSchematic(on) { schCard.hidden = !on; vbSch.setAttribute('aria-pressed', on); }
+vbSch.addEventListener('click', () => setSchematic(schCard.hidden));
+document.getElementById('sch-close').addEventListener('click', () => setSchematic(false));
+document.getElementById('sch-size').addEventListener('click', () => schCard.classList.toggle('is-big'));
+
+/* ---------- sidebar ---------- */
+document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-nav]').forEach(x => x.classList.toggle('is-active', x === b));
+  const v = b.dataset.nav;
+  if (v === 'schematic') { setSchematic(true); schCard.classList.add('is-big'); }
+  if (v === 'pinout') showTab('pinout');
+  if (v === 'specs') showTab('specs');
+  if (v === 'code') { document.getElementById('info-card').classList.remove('is-expanded'); document.getElementById('code-card').classList.add('is-expanded'); }
+  if (v === 'rig') { schCard.classList.remove('is-big'); document.getElementById('code-card').classList.remove('is-expanded'); document.getElementById('info-card').classList.remove('is-expanded'); showTab('overview'); }
+}));
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// When served from the repo, show the sketch as it is on disk.
+try {
+  const res = await fetch('../sketches/cartpole/cartpole.ino', { cache: 'no-store' });
+  if (res.ok) { const text = await res.text(); if (text.includes('void loop()')) setSketch(text); }
+} catch (e) { /* opened as a file or published: keep the embedded copy */ }
+
+const stage = document.getElementById('stage');
+const canvas = document.getElementById('board-canvas');
+const tagsEl = document.getElementById('tags');
+
+/* ---------- outline composer (Learn ESP32 edge pass) ---------- */
+const OUTLINE_FRAG = `
+  uniform sampler2D tColor; uniform sampler2D tNormal; uniform sampler2D tDepth;
+  uniform vec2 texel; uniform float thickness; uniform float depthRange; uniform float depthThreshold; uniform float normalThreshold;
+  uniform vec3 lineColor; uniform float lineOpacity; uniform bool srgbOut; varying vec2 vUv;
+  float depthAt(vec2 uv) { return texture2D(tDepth, uv).r * depthRange; }
+  float edgePair(vec2 uv, vec2 off, float d0, vec4 n0) {
+    vec4 na = texture2D(tNormal, uv + off); vec4 nb = texture2D(tNormal, uv - off);
+    float da = depthAt(uv + off); float db = depthAt(uv - off);
+    float e = max(abs(na.a - n0.a), abs(nb.a - n0.a));
+    if (n0.a > 0.5) {
+      float lap = abs(da + db - 2.0 * d0);
+      float stepA = (na.a > 0.5) ? abs(da - d0) : 0.0; float stepB = (nb.a > 0.5) ? abs(db - d0) : 0.0;
+      float dEdge = smoothstep(depthThreshold, depthThreshold * 2.0, min(lap, max(stepA, stepB) * 2.0));
+      e = max(e, dEdge);
+      vec3 c = n0.xyz * 2.0 - 1.0;
+      float ca = na.a > 0.5 ? 1.0 - dot(c, na.xyz * 2.0 - 1.0) : 0.0; float cb = nb.a > 0.5 ? 1.0 - dot(c, nb.xyz * 2.0 - 1.0) : 0.0;
+      e = max(e, 0.9 * smoothstep(normalThreshold, normalThreshold * 2.2, max(ca, cb)));
+    }
+    return e;
+  }
+  void main() {
+    vec4 col = texture2D(tColor, vUv); vec4 n0 = texture2D(tNormal, vUv); float d0 = depthAt(vUv);
+    vec2 o = texel * thickness; float e = 0.0;
+    e = max(e, edgePair(vUv, vec2(o.x, 0.0), d0, n0)); e = max(e, edgePair(vUv, vec2(0.0, o.y), d0, n0));
+    e = max(e, edgePair(vUv, vec2(o.x, o.y) * 0.7071, d0, n0)); e = max(e, edgePair(vUv, vec2(o.x, -o.y) * 0.7071, d0, n0));
+    float e2 = 0.0; vec2 o2 = o * 1.5;
+    e2 = max(e2, edgePair(vUv, vec2(o2.x, 0.0), d0, n0)); e2 = max(e2, edgePair(vUv, vec2(0.0, o2.y), d0, n0));
+    e = max(e, e2 * 0.35); e *= lineOpacity;
+    vec3 rgb = col.a > 0.0 ? col.rgb / col.a : vec3(0.0); float a = col.a; float outA = a + e * (1.0 - a);
+    vec3 mixed = (rgb * a * (1.0 - e) + lineColor * e) / max(outA, 1e-4);
+    gl_FragColor = vec4(mixed, outA);
+    #include <colorspace_fragment>
+    if (srgbOut) gl_FragColor = sRGBTransferOETF(gl_FragColor); else gl_FragColor.rgb *= gl_FragColor.a;
+  }`;
+class Outline {
+  constructor(renderer, { lineColor = '#141a2c', thickness = 1.3, srgbOut = false } = {}) {
+    this.renderer = renderer; this.thickness = thickness;
+    this.colorTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+    this.normalTarget = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType) });
+    this.normalMaterial = new THREE.MeshNormalMaterial();
+    this.material = new THREE.ShaderMaterial({
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+      fragmentShader: OUTLINE_FRAG,
+      uniforms: { tColor: { value: this.colorTarget.texture }, tNormal: { value: this.normalTarget.texture }, tDepth: { value: this.normalTarget.depthTexture },
+        texel: { value: new THREE.Vector2() }, thickness: { value: thickness }, depthRange: { value: 1 }, depthThreshold: { value: .35 }, normalThreshold: { value: .22 },
+        lineColor: { value: new THREE.Color(lineColor) }, lineOpacity: { value: 1 }, srgbOut: { value: srgbOut } },
+      depthTest: false, depthWrite: false, transparent: true, blending: THREE.NoBlending,
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute([-1, 3, 0, -1, -1, 0, 3, -1, 0], 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 2, 0, 0, 2, 0], 2));
+    this.quad = new THREE.Mesh(geo, this.material); this.quad.frustumCulled = false;
+    this.quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  }
+  setSize(w, h, pr) {
+    const rw = Math.max(1, Math.round(w * pr)), rh = Math.max(1, Math.round(h * pr));
+    this.colorTarget.setSize(rw, rh); this.normalTarget.setSize(rw, rh);
+    this.material.uniforms.texel.value.set(1 / rw, 1 / rh);
+    this.material.uniforms.thickness.value = this.thickness * pr;
+  }
+  render(scene, camera, target = null) {
+    const r = this.renderer;
+    this.material.uniforms.depthRange.value = camera.far - camera.near;
+    const clear = r.getClearColor(new THREE.Color()), alpha = r.getClearAlpha();
+    r.setClearColor(0x000000, 0);
+    camera.layers.enableAll();
+    r.setRenderTarget(this.colorTarget); r.clear(); r.render(scene, camera);
+    camera.layers.set(0);
+    scene.overrideMaterial = this.normalMaterial;
+    const bg = scene.background; scene.background = null;
+    r.setRenderTarget(this.normalTarget); r.clear(); r.render(scene, camera);
+    scene.overrideMaterial = null; scene.background = bg;
+    camera.layers.enableAll();
+    r.setRenderTarget(target); r.render(this.quad, this.quadCam);
+    r.setClearColor(clear, alpha);
+  }
+}
+
+/* ---------- renderer and scene ---------- */
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+} catch (e) {
+  document.getElementById('stage-note').hidden = false;
+  document.getElementById('hint').hidden = true;
+  throw e;
+}
+renderer.setClearColor(0, 0);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.VSMShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 6000);
+const composer = new Outline(renderer, { lineColor: '#141a2c', thickness: 1.3 });
+composer.material.uniforms.depthThreshold.value = 1.2;
+{
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+  scene.environmentIntensity = .4;
+  pm.dispose();
+}
+scene.add(new THREE.HemisphereLight('#fffaf3', '#c2ae90', .5));
+const key = new THREE.DirectionalLight('#fff6ea', 1.2); key.position.set(-550, 1000, 620); scene.add(key);
+const shadowLight = new THREE.DirectionalLight('#ffffff', .001);
+shadowLight.castShadow = true; shadowLight.shadow.mapSize.set(2048, 2048); shadowLight.shadow.radius = 11; shadowLight.shadow.blurSamples = 20; shadowLight.shadow.bias = -4e-4;
+const SHADOW_OFF = new THREE.Vector3(40, 104, -34).multiplyScalar(14);
+shadowLight.target.position.set(0, 0, 60); shadowLight.position.copy(shadowLight.target.position).add(SHADOW_OFF);
+Object.assign(shadowLight.shadow.camera, { left: -760, right: 760, top: 760, bottom: -760, near: 20, far: 4000 });
+shadowLight.shadow.camera.updateProjectionMatrix();
+scene.add(shadowLight, shadowLight.target);
+
+// ground (shadow catcher) and grid, on layer 1 so the outline pass ignores them
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ color: '#7a5532', opacity: .32, depthWrite: false }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; ground.layers.set(1); ground.renderOrder = -1; scene.add(ground);
+const grid = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false,
+  uniforms: { color: { value: new THREE.Color('#e0d0b9') }, cell: { value: 40 }, center: { value: new THREE.Vector2(0, 60) }, inner: { value: 420 }, outer: { value: 900 }, strength: { value: .9 } },
+  vertexShader: 'varying vec2 vPos; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vPos = wp.xz; gl_Position = projectionMatrix * viewMatrix * wp; }',
+  fragmentShader: `uniform vec3 color; uniform float cell; uniform vec2 center; uniform float inner; uniform float outer; uniform float strength; varying vec2 vPos;
+    void main(){ vec2 g = abs(fract(vPos / cell - 0.5) - 0.5) / fwidth(vPos / cell); float line = 1.0 - min(min(g.x, g.y), 1.0);
+      vec2 q = (vPos - center) / vec2(1.25, 1.0); float fade = 1.0 - smoothstep(inner, outer, length(q));
+      gl_FragColor = vec4(color, line * fade * strength);
+      #include <colorspace_fragment>
+    }`,
+}));
+grid.rotation.x = -Math.PI / 2; grid.position.y = -.5; grid.layers.set(1); grid.renderOrder = -2; scene.add(grid);
+
+/* ---------- materials (Learn ESP32 kit palette) ---------- */
+const M = (color, roughness = .5, metalness = 0, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
+const mat = {
+  alu: M('#c9ccd2', .38, .55), aluDark: M('#9ea3ab', .45, .5), black: M('#2a2c35', .5), header: M('#1f2129', .55), pin: M('#dcbf74', .3, .6),
+  chip: M('#2a2d38', .45), shield: M('#e4e3de', .32, .55), metal: M('#e9e6df', .36, .5), pcb: M('#2c3140', .6),
+  orange: M('#f07a3a', .55), orangeDeep: M('#d9622a', .55), green: M('#2f8a57', .55), purple: M('#6b4fb0', .55),
+  board: M('#f3eee4', .6), red: M('#e8392e', .5), blue: M('#3d7be0', .5), tan: M('#d6b98c', .5, .2), rubber: M('#25272f', .7),
+  brass: M('#d8b36a', .35, .6), lead: M('#6c6f78', .45, .4), white: M('#f6f3ec', .5),
+};
+const box = (w, h, d, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; return o; };
+const cyl = (r, h, m, x = 0, y = 0, z = 0, axis = 'y', seg = 28) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), m); if (axis === 'x') o.rotation.z = Math.PI / 2; if (axis === 'z') o.rotation.x = Math.PI / 2; o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; return o; };
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+
+const parts = {};   // key -> { group, tag, color, anchor() }
+function part(keyName, group, info) { parts[keyName] = { group, ...info }; group.traverse(o => { if (o.isMesh) o.userData.part = keyName; }); scene.add(group); return group; }
+
+/* ---------- the rig (millimetres) ---------- */
+const RAIL_Y = 380, RAIL_HALF = 500, BELT_Z = -16;
+// rail: V-slot 20 x 40
+const rail = new THREE.Group();
+rail.add(box(1000, 40, 20, mat.alu, 0, RAIL_Y, 0));
+for (const y of [-10, 10]) for (const z of [-10.2, 10.2]) rail.add(box(1000, 6, .8, mat.aluDark, 0, RAIL_Y + y, z));
+rail.add(box(1000, .8, 6, mat.aluDark, 0, RAIL_Y + 20.2, 0));
+for (const x of [-RAIL_HALF - 6, RAIL_HALF + 6]) rail.add(box(12, 46, 26, mat.orange, x, RAIL_Y, 0));
+// legs and feet
+for (const x of [-440, 440]) {
+  rail.add(box(20, RAIL_Y - 20, 20, mat.alu, x, (RAIL_Y - 20) / 2, 0));
+  rail.add(box(110, 10, 150, mat.orange, x, 5, 0));
+  rail.add(box(30, 30, 30, mat.orangeDeep, x, RAIL_Y - 32, 0));
+}
+part('rail', rail, { name: 'V-slot rail', color: '#9ea3ab', anchor: () => new THREE.Vector3(-250, RAIL_Y + 22, 0), tag: false });
+
+// motor and idler with belt
+const motor = new THREE.Group();
+const MX = -RAIL_HALF - 22;
+motor.add(box(44, 60, 8, mat.orange, MX, RAIL_Y, BELT_Z - 10));
+motor.add(box(42, 42, 6, mat.metal, MX, RAIL_Y, BELT_Z - 17));
+motor.add(box(42, 42, 28, mat.black, MX, RAIL_Y, BELT_Z - 34));
+motor.add(box(42, 42, 6, mat.metal, MX, RAIL_Y, BELT_Z - 51));
+motor.add(box(10, 8, 12, mat.white, MX, RAIL_Y + 25, BELT_Z - 42));
+const pulley = cyl(8, 10, mat.brass, MX, RAIL_Y, BELT_Z, 'z');
+motor.add(pulley);
+part('motor', motor, { name: 'Stepper · A4988', color: '#8a63c9', anchor: () => new THREE.Vector3(MX, RAIL_Y + 30, BELT_Z - 34) });
+const idler = new THREE.Group();
+idler.add(box(30, 60, 8, mat.orange, RAIL_HALF + 22, RAIL_Y, BELT_Z - 10));
+idler.add(cyl(8, 10, mat.metal, RAIL_HALF + 22, RAIL_Y, BELT_Z, 'z'));
+scene.add(idler);
+const belt = new THREE.Group();
+belt.add(box(2 * (RAIL_HALF + 22), 1.6, 6, mat.rubber, 0, RAIL_Y + 8.8, BELT_Z));
+belt.add(box(2 * (RAIL_HALF + 22), 1.6, 6, mat.rubber, 0, RAIL_Y - 8.8, BELT_Z));
+scene.add(belt);
+
+// cart, bearing mount, pole and encoder
+const cart = new THREE.Group();
+cart.add(box(80, 6, 64, mat.orange, 0, RAIL_Y + 27, 0));
+for (const x of [-28, 28]) for (const z of [-18, 18]) cart.add(cyl(11, 7, mat.rubber, x, RAIL_Y + 20, z * 1.25, 'y'));
+cart.add(box(16, 30, 6, mat.orangeDeep, 0, RAIL_Y + 12, BELT_Z - 1));
+cart.add(box(44, 56, 14, mat.orange, 0, RAIL_Y + 2, 33));
+cart.add(cyl(11, 15, mat.metal, 0, RAIL_Y, 41, 'z'));
+// encoder bracket and AS5600 board
+cart.add(box(36, 6, 48, mat.orange, 0, RAIL_Y + 33, 56));
+cart.add(box(36, 46, 6, mat.orange, 0, RAIL_Y + 12, 79));
+const as5600 = new THREE.Group();
+as5600.add(box(23, 23, 1.6, mat.purple, 0, RAIL_Y, 74.5));
+as5600.add(box(5, 5, 1.2, mat.chip, 0, RAIL_Y, 73.2));
+for (let i = 0; i < 7; i++) as5600.add(box(1.4, 1.4, 6, mat.pin, -7.5 + i * 2.5, RAIL_Y + 13, 74));
+cart.add(as5600);
+const pole = new THREE.Group();
+pole.position.set(0, RAIL_Y, 56);
+pole.add(cyl(4.5, 10, mat.magnet ?? M('#b8bec8', .3, .6), 0, 0, 14, 'z'));
+pole.add(cyl(5, 30, mat.metal, 0, 0, 0, 'z'));
+pole.add(box(16, 22, 12, mat.orange, 0, -6, 0));
+const rod = cyl(4, 300, mat.alu, 0, -160, 0, 'y'); pole.add(rod);
+pole.add(cyl(16, 42, mat.lead, 0, -300, 0, 'y'));
+pole.add(cyl(17, 6, mat.orange, 0, -276, 0, 'y'));
+pole.add(cyl(17, 6, mat.orange, 0, -324, 0, 'y'));
+cart.add(pole);
+part('cart', cart, { name: 'AS5600 · I²C', color: '#2aa38d', anchor: () => cart.localToWorld(new THREE.Vector3(0, RAIL_Y + 36, 79)) });
+pole.traverse(o => { if (o.isMesh) o.userData.pole = true; });
+parts.pole = { group: pole, name: 'Pole', color: '#6c6f78', tag: false };
+
+// limit switches (SS-5GL2) on end-stop mounts
+function limitSwitch(x, side) {
+  const g = new THREE.Group();
+  g.add(box(30, 14, 24, mat.orange, x, RAIL_Y + 27, 0));
+  g.add(box(20, 10, 6.4, mat.black, x, RAIL_Y + 39, 0));
+  for (const dx of [-7, 0, 7]) g.add(box(1.2, 4, 1.2, mat.metal, x + dx, RAIL_Y + 32, 0));
+  const lever = new THREE.Group();
+  lever.position.set(x + side * 8, RAIL_Y + 44, 0);
+  lever.add(box(26, .8, 4, mat.metal, -side * 13, 0, 0));
+  lever.add(cyl(2.4, 4, mat.metal, -side * 26, -1.6, 0, 'z'));
+  lever.rotation.z = side * .32;
+  g.add(lever);
+  g.userData.lever = lever; g.userData.side = side;
+  return g;
+}
+const SW_X = 470;
+const swR = part('swRight', limitSwitch(SW_X, 1), { name: 'Limit · GPIO 27', color: '#f0a53a', anchor: () => new THREE.Vector3(SW_X, RAIL_Y + 50, 0) });
+const swL = part('swLeft', limitSwitch(-SW_X, -1), { name: 'Limit · GPIO 13', color: '#f0b53a', anchor: () => new THREE.Vector3(-SW_X, RAIL_Y + 50, 0) });
+
+// breadboard, ESP32, A4988, capacitor
+const BB = { x: 20, z: 230, w: 165, d: 55, h: 9 };
+const bbTex = canvasTex(660, 220, (c, w, h) => {
+  c.fillStyle = '#f3eee4'; c.fillRect(0, 0, w, h);
+  c.fillStyle = '#e8392e'; c.fillRect(0, 10, w, 2); c.fillRect(0, h - 12, w, 2);
+  c.fillStyle = '#3d7be0'; c.fillRect(0, 34, w, 2); c.fillRect(0, h - 36, w, 2);
+  c.fillStyle = '#dcd3c4'; c.fillRect(0, h / 2 - 5, w, 10);
+  c.fillStyle = '#8d8578';
+  for (let i = 0; i < 64; i++) { const x = 12 + i * 10; for (const y of [18, 26, h - 28, h - 20]) if (i % 6 !== 5) c.fillRect(x, y, 4, 4); for (let j = 0; j < 5; j++) { c.fillRect(x, 48 + j * 10, 4, 4); c.fillRect(x, h / 2 + 14 + j * 10, 4, 4); } }
+});
+const bench = new THREE.Group();
+bench.add(new THREE.Mesh(new THREE.BoxGeometry(BB.w, BB.h, BB.d), [mat.board, mat.board, M('#ffffff', .6, 0, { map: bbTex }), mat.board, mat.board, mat.board]));
+bench.children[0].position.set(BB.x, BB.h / 2, BB.z); bench.children[0].castShadow = bench.children[0].receiveShadow = true;
+scene.add(bench);
+
+const esp = new THREE.Group();
+const EX = -22, EZ = BB.z, EY = BB.h + 9;
+esp.add(box(52, 1.6, 28, mat.pcb, EX, EY, EZ));
+esp.add(box(18, 3.2, 16, mat.shield, EX - 10, EY + 2.4, EZ));
+esp.add(box(6, 1.2, 18, mat.pcb, EX - 23, EY + 1.4, EZ));
+esp.add(box(8, 3, 7, mat.metal, EX + 25, EY + 2.2, EZ));
+for (const dz of [-6, 6]) esp.add(box(3.5, 2, 3, mat.black, EX + 18, EY + 1.8, EZ + dz));
+esp.add(box(2, 1, 1.2, M('#3d7be0', .4, 0, { emissive: '#1d4bb0', emissiveIntensity: .6 }), EX + 12, EY + 1.2, EZ + 9));
+for (const dz of [-12.7, 12.7]) { esp.add(box(38.1, 8.5, 2.5, mat.header, EX - 1, EY - 5, EZ + dz)); for (let i = 0; i < 15; i++) esp.add(box(.7, 2, .7, mat.pin, EX - 18.8 + i * 2.54, EY + 1.6, EZ + dz)); }
+part('esp', esp, { name: 'ESP32', color: '#f86b1d', anchor: () => new THREE.Vector3(EX, EY + 6, EZ) });
+
+const drv = new THREE.Group();
+const DX = 66, DZ = BB.z, DY = BB.h + 10;
+drv.add(box(20, 1.6, 15.2, mat.green, DX, DY, DZ));
+for (const dz of [-6.35, 6.35]) drv.add(box(20.3, 8.5, 2.5, mat.header, DX, DY - 5, DZ + dz));
+const sink = new THREE.Group();
+sink.add(box(9, 2, 9, mat.shield, DX - 1, DY + 1.8, DZ));
+for (let i = 0; i < 4; i++) sink.add(box(9, 5, 1, mat.shield, DX - 1, DY + 5, DZ - 3.6 + i * 2.4));
+drv.add(sink);
+drv.add(cyl(1.8, 1.4, mat.white, DX + 7, DY + 1.4, DZ + 4));
+drv.add(box(1.6, 1, 3, mat.chip, DX - 8, DY + 1, DZ - 4));
+part('drv', drv, { name: 'A4988', color: '#8a63c9', anchor: () => new THREE.Vector3(DX, DY + 10, DZ) });
+
+const cap = new THREE.Group();
+cap.add(cyl(5, 12, mat.black, DX + 22, BB.h + 9, DZ - 10, 'y'));
+cap.add(cyl(4.6, .6, mat.metal, DX + 22, BB.h + 15.2, DZ - 10, 'y'));
+cap.add(box(1.4, 12, 3, M('#c9ccd2', .5), DX + 26.6, BB.h + 9, DZ - 10));
+scene.add(cap);
+const res = new THREE.Group();
+res.add(cyl(1.4, 7, mat.tan, 30, BB.h + 4, DZ + 18, 'x'));
+for (const c of ['#8a5a2c', '#25272f', '#f07a3a']) res.children.length && res.add(cyl(1.5, .8, M(c, .5), 30 - 2 + res.children.length * 1.4, BB.h + 4, DZ + 18, 'x'));
+scene.add(res);
+
+// 24 V supply brick
+const psu = new THREE.Group();
+const PX = -240, PZ = 250;
+psu.add(box(120, 34, 62, mat.black, PX, 17, PZ));
+psu.add(box(70, .8, 36, M('#c8c1b4', .6), PX, 34.5, PZ));
+psu.add(cyl(4, 14, mat.black, PX + 66, 14, PZ, 'x'));
+part('psu', psu, { name: '24 V supply', color: '#d64a3a', anchor: () => new THREE.Vector3(PX, 36, PZ) });
+
+/* ---------- wires ---------- */
+const wireMat = c => M(c, .55);
+function tube(points, color, r = 1.3) {
+  const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), false, 'centripetal');
+  const m = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(24, points.length * 16), r, 6, false), wireMat(color));
+  m.castShadow = true; return m;
+}
+const wires = new THREE.Group(); scene.add(wires);
+const pinE = (i, side) => [EX - 18.8 + i * 2.54, EY + 2.6, EZ + side * 12.7];
+const pinD = (i, side) => [DX - 8.9 + i * 2.54, DY + 2.6, DZ + side * 6.35];
+// ESP32 -> A4988 (EN, STEP, DIR)
+wires.add(tube([pinE(14, 1), [EX + 30, EY + 18, EZ + 22], [DX - 20, DY + 18, DZ + 14], pinD(0, 1)], '#ef8a3a'));
+wires.add(tube([pinE(13, 1), [EX + 30, EY + 24, EZ + 18], [DX - 22, DY + 22, DZ + 12], pinD(6, 1)], '#8a63c9'));
+wires.add(tube([pinE(12, 1), [EX + 28, EY + 30, EZ + 16], [DX - 18, DY + 26, DZ + 10], pinD(7, 1)], '#3d6fc4'));
+// VIN / GND to driver logic
+wires.add(tube([pinE(0, -1), [EX - 10, EY + 22, EZ - 30], [DX + 4, DY + 20, DZ - 20], pinD(6, -1)], '#d64a3a', 1.1));
+wires.add(tube([pinE(1, -1), [EX - 6, EY + 18, EZ - 34], [DX + 8, DY + 16, DZ - 22], pinD(7, -1)], '#2b2d35', 1.1));
+// 24 V into the breadboard
+wires.add(tube([[PX + 74, 14, PZ], [PX + 140, 4, PZ - 10], [BB.x - BB.w / 2 + 6, BB.h + 2, BB.z - 22]], '#25272f', 2.4));
+// motor leads
+const mLead = ['#25272f', '#3fae6a', '#e8392e', '#3d7be0'];
+mLead.forEach((c, i) => wires.add(tube([pinD(2 + i, -1), [DX + 10 + i * 3, DY + 40, DZ - 70], [MX + 140, RAIL_Y - 120, -80], [MX + 20, RAIL_Y - 60, BELT_Z - 60], [MX + 4, RAIL_Y + 22, BELT_Z - 44 + i * 2]], c, 1.1)));
+// limit switch leads
+wires.add(tube([pinE(9, -1), [EX + 20, 70, EZ - 70], [300, 160, 60], [430, 330, 30], [SW_X, RAIL_Y + 34, 10]], '#f0a53a', 1.1));
+wires.add(tube([pinE(3, -1), [EX - 40, 70, EZ - 70], [-300, 160, 60], [-430, 330, 30], [-SW_X, RAIL_Y + 34, 10]], '#f0b53a', 1.1));
+// encoder leads follow the cart
+const encWires = new THREE.Group(); scene.add(encWires);
+const encColors = ['#d64a3a', '#2b2d35', '#2aa38d', '#3fae6a'];
+function buildEncWires(cx) {
+  for (const c of encWires.children) c.geometry.dispose();
+  encWires.clear();
+  encColors.forEach((c, i) => {
+    const sag = 90 + Math.abs(cx) * .12;
+    encWires.add(tube([[EX - 18.8 + (5 + i) * 2.54, EY + 2.6, EZ + 12.7], [EX - 30 + i * 3, 90, EZ + 40], [cx * .45, RAIL_Y - sag - 140, 170], [cx + 10 + i * 2, RAIL_Y - 30, 110], [cx - 7.5 + i * 2.5, RAIL_Y + 16, 76]], c, 1));
+  });
+}
+
+/* ---------- camera and controls ---------- */
+const view = { azimuth: 36 * Math.PI / 180, elevation: 43 * Math.PI / 180, zoom: 1, target: new THREE.Vector3(0, 170, 60) };
+const HOME = { azimuth: view.azimuth, elevation: view.elevation, zoom: 0, target: view.target.clone() };
+let size = { w: 1, h: 1 }, needsRender = true;
+function fitHome() {
+  camera.updateMatrixWorld();
+  const r = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), u = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+  const bb = new THREE.Box3();
+  for (const p of Object.values(parts)) bb.expandByObject(p.group);
+  bb.expandByObject(wires);
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (let i = 0; i < 8; i++) {
+    const c = new THREE.Vector3(i & 1 ? bb.max.x : bb.min.x, i & 2 ? bb.max.y : bb.min.y, i & 4 ? bb.max.z : bb.min.z);
+    const a = c.dot(r), b = c.dot(u);
+    x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b);
+  }
+  const zoom = Math.min((size.w - 250) / (x1 - x0), (size.h - 80) / (y1 - y0));
+  const center = bb.getCenter(new THREE.Vector3());
+  center.addScaledVector(r, (x0 + x1) / 2 - center.dot(r)).addScaledVector(u, (y0 + y1) / 2 - center.dot(u));
+  center.addScaledVector(r, 112 / zoom).addScaledVector(u, -24 / zoom);
+  HOME.zoom = view.zoom = zoom; HOME.target.copy(center); view.target.copy(center);
+  updateCamera();
+}
+function updateCamera() {
+  const { azimuth: a, elevation: e } = view, R = 2500;
+  camera.position.set(view.target.x + R * Math.sin(a) * Math.cos(e), view.target.y + R * Math.sin(e), view.target.z + R * Math.cos(a) * Math.cos(e));
+  camera.lookAt(view.target);
+  const hw = size.w / 2 / view.zoom, hh = size.h / 2 / view.zoom;
+  Object.assign(camera, { left: -hw, right: hw, top: hh, bottom: -hh });
+  camera.updateProjectionMatrix();
+  needsRender = true;
+}
+function resize() {
+  const r = stage.getBoundingClientRect(), s = parseFloat(appEl.dataset.scale || 1);
+  size = { w: r.width / s, h: r.height / s };
+  const pr = Math.min(1.5, window.devicePixelRatio * s);
+  renderer.setPixelRatio(pr); renderer.setSize(size.w, size.h, false);
+  composer.setSize(size.w, size.h, pr);
+  updateCamera();
+  if (!HOME.zoom) fitHome();
+}
+addEventListener('resize', () => requestAnimationFrame(resize));
+
+const tweens = [];
+function tweenView(to, ms = 600) {
+  const from = { azimuth: view.azimuth, elevation: view.elevation, zoom: view.zoom, target: view.target.clone() }, t0 = performance.now();
+  tweens.length = 0;
+  tweens.push(now => {
+    const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    if (to.azimuth !== undefined) view.azimuth = from.azimuth + (to.azimuth - from.azimuth) * e;
+    if (to.elevation !== undefined) view.elevation = from.elevation + (to.elevation - from.elevation) * e;
+    if (to.zoom !== undefined) view.zoom = from.zoom + (to.zoom - from.zoom) * e;
+    if (to.target) view.target.lerpVectors(from.target, to.target, e);
+    updateCamera();
+    return k < 1;
+  });
+}
+document.getElementById('vb-left').onclick = () => tweenView({ azimuth: view.azimuth - Math.PI / 6 });
+document.getElementById('vb-right').onclick = () => tweenView({ azimuth: view.azimuth + Math.PI / 6 });
+document.getElementById('vb-in').onclick = () => tweenView({ zoom: Math.min(view.zoom * 1.4, 12) });
+document.getElementById('vb-out').onclick = () => tweenView({ zoom: Math.max(view.zoom / 1.4, HOME.zoom * .6) });
+const vbTags = document.getElementById('vb-tags');
+vbTags.onclick = () => { const on = vbTags.getAttribute('aria-pressed') !== 'true'; vbTags.setAttribute('aria-pressed', on); tagsEl.classList.toggle('is-off', !on); };
+
+const raycaster = new THREE.Raycaster(); raycaster.layers.set(0);
+const ndc = new THREE.Vector2();
+function stagePoint(e) { const r = stage.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * size.w, y: (e.clientY - r.top) / r.height * size.h }; }
+function pick(e) {
+  const p = stagePoint(e); ndc.set(p.x / size.w * 2 - 1, -(p.y / size.h) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const hit = raycaster.intersectObjects(scene.children, true).find(h => h.object.userData.part || h.object.userData.pole);
+  return hit;
+}
+let drag = null;
+stage.addEventListener('pointerdown', e => {
+  document.getElementById('hint').style.opacity = 0;
+  if (e.target.closest('.viewbar, .schematic-card, .tag')) return;
+  const hit = pick(e);
+  stage.setPointerCapture(e.pointerId);
+  if (hit?.object.userData.pole) { drag = { mode: 'pole' }; sim.grabbed = true; }
+  else drag = { mode: e.shiftKey || e.button === 2 ? 'pan' : 'rotate', x: e.clientX, y: e.clientY, moved: 0, hit };
+  stage.dataset.drag = drag.mode;
+});
+stage.addEventListener('contextmenu', e => e.preventDefault());
+const polePlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -56);
+stage.addEventListener('pointermove', e => {
+  if (!drag) { const h = pick(e); stage.classList.toggle('is-pointing', !!h); setHot(h ? (h.object.userData.pole ? 'cart' : h.object.userData.part) : null); return; }
+  const s = parseFloat(appEl.dataset.scale || 1);
+  if (drag.mode === 'pole') {
+    const p = stagePoint(e); ndc.set(p.x / size.w * 2 - 1, -(p.y / size.h) * 2 + 1);
+    raycaster.setFromCamera(ndc, camera);
+    const at = new THREE.Vector3();
+    if (raycaster.ray.intersectPlane(polePlane, at)) {
+      const px = at.x - cart.position.x, py = at.y - RAIL_Y;
+      const th = Math.atan2(px, -py);
+      sim.omega = (th - sim.theta) / Math.max(.008, sim.lastDt);
+      sim.theta = th;
+    }
+    return;
+  }
+  const dx = (e.clientX - drag.x) / s, dy = (e.clientY - drag.y) / s;
+  drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy);
+  if (drag.mode === 'rotate') {
+    view.azimuth -= dx * .006;
+    view.elevation = Math.min(80 * Math.PI / 180, Math.max(12 * Math.PI / 180, view.elevation + dy * .004));
+  } else {
+    const right = new THREE.Vector3(Math.cos(view.azimuth), 0, -Math.sin(view.azimuth));
+    const fwd = new THREE.Vector3(-Math.sin(view.azimuth), 0, -Math.cos(view.azimuth));
+    view.target.addScaledVector(right, -dx / view.zoom).addScaledVector(fwd, dy / view.zoom / Math.sin(view.elevation));
+  }
+  tweens.length = 0; updateCamera();
+});
+function endDrag(e) {
+  if (!drag) return;
+  if (drag.mode === 'pole') sim.grabbed = false;
+  else if (drag.moved < 4 && drag.hit) focusPart(drag.hit.object.userData.pole ? 'cart' : drag.hit.object.userData.part);
+  drag = null; stage.dataset.drag = '';
+}
+stage.addEventListener('pointerup', endDrag);
+stage.addEventListener('pointercancel', endDrag);
+stage.addEventListener('wheel', e => {
+  e.preventDefault();
+  view.zoom = Math.min(12, Math.max(HOME.zoom * .6, view.zoom * Math.exp(-e.deltaY * .0015)));
+  tweens.length = 0; updateCamera();
+}, { passive: false });
+addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea')) return;
+  const right = new THREE.Vector3(Math.cos(view.azimuth), 0, -Math.sin(view.azimuth)), fwd = new THREE.Vector3(-Math.sin(view.azimuth), 0, -Math.cos(view.azimuth)), step = 40 / view.zoom;
+  const k = e.key.toLowerCase();
+  if (k === 'w') view.target.addScaledVector(fwd, step); else if (k === 's') view.target.addScaledVector(fwd, -step);
+  else if (k === 'a') view.target.addScaledVector(right, -step); else if (k === 'd') view.target.addScaledVector(right, step);
+  else if (k === 'q') view.azimuth -= .08; else if (k === 'e') view.azimuth += .08;
+  else return;
+  updateCamera();
+});
+
+/* ---------- tags ---------- */
+const tagEls = {};
+for (const [k, p] of Object.entries(parts)) {
+  if (p.tag === false) continue;
+  const leg = document.createElement('div'); leg.className = 'tag-leg';
+  const pin = document.createElement('div'); pin.className = 'tag-pin'; pin.style.setProperty('--c', p.color);
+  const tag = document.createElement('button'); tag.className = 'tag'; tag.style.setProperty('--c', p.color); tag.textContent = p.name;
+  tag.addEventListener('click', () => focusPart(k));
+  tagsEl.append(leg, pin, tag);
+  tagEls[k] = { tag, pin, leg };
+}
+const TAG_OFF = { esp: [-40, -46], drv: [26, -44], psu: [-30, -40], motor: [-26, 34], cart: [30, -56], swRight: [24, -42], swLeft: [-30, -44] };
+function placeTags() {
+  for (const [k, els] of Object.entries(tagEls)) {
+    const v = parts[k].anchor().project(camera);
+    const x = (v.x + 1) / 2 * size.w, y = (1 - v.y) / 2 * size.h;
+    const [ox, oy] = TAG_OFF[k] || [24, -40];
+    const tw = els.tag.offsetWidth || 100;
+    const tx = ox < 0 ? x + ox - tw : x + ox, ty = y + oy - 13;
+    els.pin.style.transform = `translate(${x}px, ${y}px)`;
+    els.tag.style.transform = `translate(${tx}px, ${ty}px)`;
+    const ex = ox < 0 ? tx + tw : tx, ey = ty + 13, len = Math.hypot(ex - x, ey - y), ang = Math.atan2(ey - y, ex - x);
+    els.leg.style.width = `${len}px`;
+    els.leg.style.transform = `translate(${x}px, ${y}px) rotate(${ang}rad)`;
+    const hidden = v.z > 1 || x < -40 || x > size.w + 40 || y < -40 || y > size.h + 40;
+    els.tag.style.visibility = els.pin.style.visibility = els.leg.style.visibility = hidden ? 'hidden' : '';
+  }
+}
+let hot = null;
+function setHot(k) {
+  if (k === hot) return;
+  tagEls[hot]?.tag.classList.remove('is-hot');
+  hot = k;
+  tagEls[hot]?.tag.classList.add('is-hot');
+}
+
+/* ---------- parts strip with rendered thumbnails ---------- */
+const STRIP = [
+  ['esp', '1. ESP32 DevKit'], ['drv', '2. A4988 driver'], ['motor', '3. NEMA 17 stepper'], ['swRight', '4. SS-5GL2 switches'],
+  ['cart', '5. AS5600 encoder'], ['psu', '6. 24 V supply'], ['rail', '7. V-slot rail'],
+];
+const strip = document.getElementById('strip');
+strip.innerHTML = STRIP.map(([k, label]) => `<button class="part-card" data-part="${k}"><span class="ph" id="thumb-${k}"></span><span>${label}</span><i></i></button>`).join('');
+strip.querySelectorAll('.part-card').forEach(b => b.addEventListener('click', () => focusPart(b.dataset.part)));
+document.getElementById('strip-prev').onclick = () => strip.scrollBy({ left: -260 });
+document.getElementById('strip-next').onclick = () => strip.scrollBy({ left: 260 });
+function focusPart(k) {
+  if (!parts[k]) return;
+  strip.querySelectorAll('.part-card').forEach(b => b.classList.toggle('is-active', b.dataset.part === k || (k === 'swLeft' && b.dataset.part === 'swRight')));
+  const bb = new THREE.Box3().setFromObject(parts[k].group), c = bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3());
+  const span = Math.max(s.x, s.y, s.z) * 1.9;
+  tweenView({ target: k === 'rail' ? HOME.target.clone() : c, zoom: k === 'rail' ? HOME.zoom : Math.min(10, Math.min(size.w, size.h) / span) });
+  const card = strip.querySelector(`[data-part="${k === 'swLeft' ? 'swRight' : k}"]`);
+  card?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+}
+function renderThumbs() {
+  try {
+    const c2 = document.createElement('canvas');
+    const r2 = new THREE.WebGLRenderer({ canvas: c2, antialias: false, alpha: true, preserveDrawingBuffer: true });
+    r2.outputColorSpace = THREE.SRGBColorSpace; r2.setClearColor(0, 0);
+    const W = 192, H = 120; r2.setPixelRatio(1); r2.setSize(W, H, false);
+    const oc = new Outline(r2, { thickness: 1.1 }); oc.setSize(W, H, 1); oc.material.uniforms.depthThreshold.value = .6;
+    const tscene = new THREE.Scene(); tscene.environment = scene.environment; tscene.environmentIntensity = .4;
+    tscene.add(new THREE.HemisphereLight('#fffaf3', '#c2ae90', .5)); const k2 = key.clone(); tscene.add(k2);
+    const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 1, 6000);
+    for (const [k] of STRIP) {
+      const src = parts[k].group, clone = src.clone(true);
+      if (k === 'cart') clone.position.set(0, 0, 0);
+      tscene.add(clone);
+      const bb = new THREE.Box3().setFromObject(clone), c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+      const a = 36 * Math.PI / 180, e = 30 * Math.PI / 180, R = 3000;
+      cam.position.set(c.x + R * Math.sin(a) * Math.cos(e), c.y + R * Math.sin(e), c.z + R * Math.cos(a) * Math.cos(e)); cam.lookAt(c);
+      const span = Math.max(sz.x, sz.y, sz.z) * .62, asp = W / H;
+      Object.assign(cam, { left: -span * asp, right: span * asp, top: span, bottom: -span }); cam.updateProjectionMatrix();
+      oc.render(tscene, cam);
+      const img = new Image(); img.alt = ''; img.src = c2.toDataURL();
+      document.getElementById(`thumb-${k}`).replaceWith(img);
+      tscene.remove(clone);
+    }
+    r2.dispose();
+  } catch (err) { /* thumbnails are optional */ }
+}
+
+/* ---------- the sketch, running ---------- */
+const STEPS_PER_MM = 5;             // GT2 belt on a 20-tooth pulley: 40 mm a turn, 200 steps a turn
+const CART_HALF = 40, HOME_RAW = 686, LIMIT_DEBOUNCE = 5;
+const LEVER_REACH = SW_X - 8 - 26 + 2;   // where the cart's edge first meets a lever tip
+const LIMIT_CLOSE = 7;              // mm of lever travel before the switch clicks
+const POLE_L = 260, G = 9810, DAMP = .25;
+const DIR_RIGHT = 0, DIR_LEFT = 1;
+const MODE_NAMES = ['Start', 'Reset', 'Homing right', 'Homing left', 'Going home', 'Ready'];
+const L_ = s => lineOf(s);
+const LINES = {
+  homing: L_('Serial.println("Homing")'), stop: L_('Serial.println("Stop")'), reset: L_('Serial.println("Reset")'), start: L_('Serial.println("Start")'),
+  lim1: L_('Serial.println("Limit 1 hit")'), lim2: L_('Serial.println("Limit 2 hit")'), width: L_('Serial.println(String("Width: ")'), home: L_('Serial.println("Home")'),
+  angle: L_('Serial.print("Raw: ")'), resetting: L_('Serial.println("Resetting")'), step: L_('digitalWrite(STEP_PIN, HIGH)'), setup: L_('delay(2000)'),
+};
+const sim = {
+  running: false, bootAt: 0, t: 0, queue: [], mode: 0, direction: -1, pos: -1, dest: -1, width: -1,
+  enabled: false, lim1: 0, lim2: 0, last: 0, lastAngle: -1e9,
+  phys: -140 * STEPS_PER_MM, theta: 0, omega: 0, grabbed: false, lastDt: .016, v: 0,
+};
+function println(s, line) { serial(s); markLine(line); }
+function cartX() { return sim.phys / STEPS_PER_MM; }
+function switchDepth(side) { const edge = side > 0 ? cartX() + CART_HALF : -(cartX() - CART_HALF); return Math.max(0, edge - LEVER_REACH); }
+function switchLow(side) { return switchDepth(side) >= LIMIT_CLOSE; }
+function stopMotor() { println('Stop', LINES.stop); sim.enabled = false; sim.direction = -1; }
+function resetState() { println('Reset', LINES.reset); Object.assign(sim, { mode: 1, direction: -1, dest: -1, pos: -1, width: -1 }); }
+function startMotor() { println('Start', LINES.start); sim.enabled = true; sim.last = sim.t; }
+function readCommand() {
+  const c = sim.queue.shift();
+  if (c === 'r') { println('Resetting', LINES.resetting); stopMotor(); resetState(); return true; }
+  if (c === 'h') { println('Homing', LINES.homing); stopMotor(); resetState(); startMotor(); sim.direction = DIR_RIGHT; sim.mode = 2; return true; }
+  return false;
+}
+function move() {
+  if (sim.direction === -1) return;
+  if (sim.enabled) {
+    const next = sim.phys + (sim.direction === DIR_RIGHT ? 1 : -1);
+    const side = sim.direction === DIR_RIGHT ? 1 : -1;
+    if (switchDepth(side) < LIMIT_CLOSE + 4 || Math.sign(next - sim.phys) !== side) sim.phys = next;   // the switch body is a hard stop
+  }
+  sim.pos += sim.direction === DIR_LEFT ? -1 : 1;
+}
+function loopOnce() {
+  if (readCommand()) return;
+  if (sim.direction === DIR_RIGHT && switchLow(1)) {
+    if (++sim.lim1 >= LIMIT_DEBOUNCE) {
+      println('Limit 1 hit', LINES.lim1);
+      if (sim.mode === 2) { sim.width = 0; sim.direction = DIR_LEFT; sim.mode = 3; } else stopMotor();
+      return;
+    }
+  } else sim.lim1 = 0;
+  if (sim.direction === DIR_LEFT && switchLow(-1)) {
+    if (++sim.lim2 >= LIMIT_DEBOUNCE) {
+      println('Limit 2 hit', LINES.lim2);
+      if (sim.mode === 3) { println(`Width: ${sim.width}`, LINES.width); sim.direction = DIR_RIGHT; sim.mode = 4; sim.pos = 0; sim.dest = Math.trunc(sim.width / 2); }
+      else stopMotor();
+      return;
+    }
+  } else sim.lim2 = 0;
+  if (sim.t - sim.lastAngle >= 150000) {
+    const raw = rawAngle();
+    if (raw !== HOME_RAW) { sim.lastAngle = sim.t; println(`Raw: ${raw}   Angle: ${(raw * 360 / 4096).toFixed(2)} deg`, LINES.angle); }
+  }
+  const moving = sim.mode === 2 || sim.mode === 3 || sim.mode === 4;
+  if (moving && sim.t - sim.last >= 1000) {
+    sim.last = sim.t;
+    move();
+    if (sim.mode === 3) sim.width++;
+    if (sim.pos > 0 && sim.pos === sim.dest) { stopMotor(); if (sim.mode === 4) { println('Home', LINES.home); sim.mode = 5; } }
+  }
+}
+function rawAngle() { return ((Math.round(HOME_RAW + sim.theta * 4096 / (2 * Math.PI)) % 4096) + 4096) % 4096; }
+function simulate(dt) {
+  sim.lastDt = dt;
+  const us = Math.min(dt, .05) * 1e6, LOOP_US = 100;
+  let x0 = cartX();
+  for (let t = 0; t < us; t += LOOP_US) {
+    sim.t += LOOP_US;
+    if (sim.running && sim.t >= sim.bootAt) {
+      if (!sim.booted) { sim.booted = true; setCodeState('running'); }
+      loopOnce();
+    }
+    // pendulum, integrated every millisecond of sim time
+    if (sim.t % 1000 < LOOP_US) {
+      const x1 = cartX(), v = (x1 - x0) / .001, a = (v - sim.v) / .001;
+      sim.v = v; x0 = x1;
+      if (!sim.grabbed) {
+        sim.omega += (-(G / POLE_L) * Math.sin(sim.theta) - (a / POLE_L) * Math.cos(sim.theta) - DAMP * sim.omega) * .001;
+        sim.theta += sim.omega * .001;
+        if (Math.abs(sim.theta) < 4e-4 && Math.abs(sim.omega) < 4e-3) { sim.theta = 0; sim.omega = 0; }
+      }
+    }
+  }
+}
+const codeCard = document.getElementById('code-card'), runIcon = document.getElementById('run-icon');
+function setCodeState(s) {
+  codeCard.dataset.state = s;
+  document.getElementById('console-state').textContent = { running: 'Serial · 115200 · running', booting: 'Serial · uploading', stopped: 'Serial · stopped' }[s];
+  runIcon.innerHTML = s === 'stopped' ? '<path d="M8 5l11 7-11 7z"/>' : '<rect x="6" y="6" width="12" height="12" rx="1.5"/>';
+}
+function runSketch(autoHome) {
+  Object.assign(sim, { running: true, booted: false, bootAt: sim.t + 2e6, queue: [], mode: 0, direction: -1, pos: -1, dest: -1, width: -1, enabled: false, lim1: 0, lim2: 0 });
+  consoleOut.innerHTML = '';
+  serial('ets Jun  8 2016 00:22:57  rst:0x1 (POWERON_RESET)', 'sys');
+  markLine(LINES.setup);
+  setCodeState('booting');
+  if (autoHome) setTimeout(() => sendCmd('h'), 2600);
+}
+function stopSketch() { sim.running = false; sim.enabled = false; sim.direction = -1; setCodeState('stopped'); serial('— stopped —', 'sys'); }
+function sendCmd(c) {
+  if (!sim.running) { serial('Press run to start the sketch.', 'sys'); return; }
+  serial(`> ${c}`, 'in'); sim.queue.push(c);
+}
+document.getElementById('code-run').onclick = () => sim.running ? stopSketch() : runSketch(false);
+document.getElementById('send-h').onclick = () => sendCmd('h');
+document.getElementById('send-r').onclick = () => sendCmd('r');
+
+/* ---------- status card ---------- */
+const stMode = document.getElementById('st-mode'), stBar = document.getElementById('st-bar'), stNum = document.getElementById('st-num');
+function updateStatus() {
+  stMode.textContent = !sim.running ? 'Stopped' : !sim.booted ? 'Booting' : MODE_NAMES[sim.mode];
+  const travel = 2 * (LEVER_REACH - CART_HALF + LIMIT_CLOSE);
+  const k = Math.min(1, Math.max(0, (cartX() + travel / 2) / travel));
+  stBar.style.left = `${k * 78}%`;
+  stNum.textContent = sim.mode >= 4 ? `${sim.pos}/${sim.width}` : sim.mode === 3 ? `w ${sim.width}` : `${cartX().toFixed(0)} mm`;
+}
+
+/* ---------- main loop ---------- */
+let lastT = performance.now(), lastEncX = null;
+function frame(now) {
+  const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+  for (let i = tweens.length - 1; i >= 0; i--) if (!tweens[i](now)) tweens.splice(i, 1);
+  simulate(dt);
+  if (cart.position.x !== cartX() || pole.rotation.z !== sim.theta || drag) needsRender = true;
+  cart.position.x = cartX();
+  pole.rotation.z = sim.theta;
+  pulley.rotation.y = sim.phys / 200 * Math.PI * 2;
+  for (const sw of [swR, swL]) { const d = switchDepth(sw.userData.side); sw.userData.lever.rotation.z = sw.userData.side * Math.max(0, .32 - d * .03); }
+  if (lastEncX === null || Math.abs(lastEncX - cart.position.x) > 1.5) { buildEncWires(cart.position.x); lastEncX = cart.position.x; }
+  if (needsRender) { composer.render(scene, camera); placeTags(); needsRender = false; }
+  updateStatus();
+  requestAnimationFrame(frame);
+}
+resize();
+buildEncWires(cartX());
+composer.render(scene, camera);
+renderThumbs();
+document.fonts?.ready.then(() => { needsRender = true; });
+requestAnimationFrame(t => { lastT = t; frame(t); });
+runSketch(true);
+</script>
