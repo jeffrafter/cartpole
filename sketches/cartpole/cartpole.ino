@@ -15,7 +15,7 @@ const int RAW_ANGLE_HIGH_BYTE = 0x0C;
 
 // This assumes that the DIR pin is set so that RAW goes negative as the pole rotates counter clockwise
 const int ANGLE_SIGN = 1;
-const int ANGLE_EVERY_MS = 8;
+const int ANGLE_EVERY_MS = 5;
 
 // Stepper
 const int DIR_PIN = 18;
@@ -72,7 +72,7 @@ void setup() {
 
   Serial.begin(115200);
 
-  Wire.begin(AS5600_SDA_PIN, AS5600_SCL_PIN, 400000);
+  Wire.begin(AS5600_SDA_PIN, AS5600_SCL_PIN);
 
   // Wait 2 seconds
   delay(2000);
@@ -137,13 +137,6 @@ int readCommand() {
   return 0;
 }
 
-unsigned long worstAngleDt = 0;
-unsigned long angleErrCount1 = 0;
-unsigned long angleErrCount2 = 0;
-unsigned long angleErrCount3 = 0;
-unsigned long angleErrCount4 = 0;
-unsigned long angleErrCount5 = 0;
-
 bool readAngle() {
   // Only read the angle every N milliseconds because it is a slow operation
   if ((millis() - lastAngleMs) < ANGLE_EVERY_MS) return false;
@@ -152,19 +145,11 @@ bool readAngle() {
   Wire.beginTransmission(AS5600_ADDR);
   Wire.write(RAW_ANGLE_HIGH_BYTE);  // RAW ANGLE high byte
 
-  unsigned long t0 = micros();
-  uint8_t err = Wire.endTransmission(false);   // 0 = OK, 2/3 = NACK, 5 = timeout
-  uint8_t n = Wire.requestFrom(AS5600_ADDR, 2);
-  unsigned long dt = micros() - t0;
-
-  if (dt > worstAngleDt) worstAngleDt = dt;
-  if (err == 1) angleErrCount1++;
-  if (err == 2) angleErrCount2++;
-  if (err == 3) angleErrCount3++;
-  if (err == 4) angleErrCount4++;
-  if (err == 5) angleErrCount5++;
+  Wire.endTransmission(false);
+  Wire.requestFrom(AS5600_ADDR, 2);
 
   if (Wire.available() < 2) {
+    Serial.println("Available < 2");
     return 0;
   }
 
@@ -283,12 +268,6 @@ void loop() {
 
       if (mode == MODE_HOMING) {
         Serial.println("Home");
-        Serial.println(String("Worst dt: ") + worstAngleDt);
-        Serial.println(String("err 1: ") + angleErrCount1);
-        Serial.println(String("err 2: ") + angleErrCount2);
-        Serial.println(String("err 3: ") + angleErrCount3);
-        Serial.println(String("err 4: ") + angleErrCount4);
-        Serial.println(String("err 5: ") + angleErrCount5);
         mode = MODE_READY;
         // Home is pos 0
         pos = 0;
