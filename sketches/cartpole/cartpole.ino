@@ -1,4 +1,5 @@
 #include <Wire.h>
+#include <FastAccelStepper.h>
 
 const int LED_PIN = 2;
 
@@ -21,8 +22,15 @@ const int ANGLE_EVERY_MS = 5;
 const int DIR_PIN = 18;
 const int STEP_PIN = 19;
 const int ENABLE_PIN = 21;
-const int STEP_DURATION = 5;  // Minimum
-const int STEP_DELAY = 1000;
+// const int MS1 = D6;
+// const int MS2 = D5;
+// const int MS3 = D4;
+
+const uint32_t STP_MAX_SPEED     = 30000;
+const uint32_t STP_ACCELERATION  = 60000;
+const uint16_t STP_STEPS_PER_ROT = 200;
+const float    MAX_STEPPER_ABS_DEG = 360.0f;   // electrical travel guard
+const int DIV_PER_STEP = 16;
 
 const float HOME_ANGLE = 60.29;
 const int HOME_RAW = 686;
@@ -36,17 +44,13 @@ const int MODE_HOMING_RIGHT = 2;
 const int MODE_HOMING_LEFT = 3;
 const int MODE_HOMING = 4;
 const int MODE_READY = 5;
+const int MODE_ERROR = 99;
 
-const int DIR_RIGHT = LOW;
-const int DIR_LEFT = HIGH;
 
 int mode = 0;
-int direction = -1;
 int speed = 0;
-int pos = -1;
-int lastPos = -1;
 int dest = -1;
-int width = -1;
+int width = 0;
 
 int limitPin1Count = 0;
 int limitPin2Count = 0;
@@ -59,6 +63,9 @@ float degrees = 0;
 unsigned long lastAngleMs = 0;
 
 int down_raw = -1;
+
+FastAccelStepperEngine engine;
+FastAccelStepper *stepper = NULL;
 
 void setup() {
   digitalWrite(ENABLE_PIN, HIGH);  // Motor disabled
@@ -74,9 +81,25 @@ void setup() {
 
   Wire.begin(AS5600_SDA_PIN, AS5600_SCL_PIN);
 
+  // digitalWrite(MS1,HIGH);
+  // digitalWrite(MS2,HIGH);
+  // digitalWrite(MS3,HIGH);
+
+  engine.init();
+  stepper = engine.stepperConnectToPin(STEP_PIN);
+  stepper->setDirectionPin(DIR_PIN, false);  // false: DIR LOW counts up, so right = +
+  stepper->setEnablePin(ENABLE_PIN);         // active-low, matches the A4988
+  stepper->setAutoEnable(false);             // you control EN; no flicker
+  stepper->setSpeedInHz(1000);               // same as STEP_DELAY = 1000
+  stepper->setAcceleration(4000);            // steps/s², about 0.25 s to full speed
+
   // Wait 2 seconds
   delay(2000);
 }
+
+inline long roundLong(float x){ return (x >= 0.0f) ? (long)(x + 0.5f) : (long)(x - 0.5f); }
+inline long degToSteps(float deg){ const float s_per_deg=(float)(DIV_PER_STEP*STP_STEPS_PER_ROT)/360.0f; return roundLong(s_per_deg*deg); }
+inline float stepsToDeg(long s){ const float deg_per_step=360.0f/(float)(DIV_PER_STEP*STP_STEPS_PER_ROT); return (float)s*deg_per_step; }
 
 int checkLimits() {
   const int hitLimit1 = digitalRead(LIMIT_PIN_1) == LOW;
@@ -115,7 +138,6 @@ int readCommand() {
 
     if (value == RESET_COMMAND) {
       Serial.println("Resetting");
-      stop();
       reset();
 
       return RESET_COMMAND;
@@ -123,11 +145,10 @@ int readCommand() {
 
     if (value == HOME_COMMAND) {
       Serial.println("Homing");
-      stop();
       reset();
       start();
 
-      direction = DIR_RIGHT;
+      stepper->runForward();
       mode = MODE_HOMING_RIGHT;
 
       return HOME_COMMAND;
@@ -169,47 +190,22 @@ bool readAngle() {
   return true;
 }
 
-void stop() {
-  Serial.println("Stop");
-  digitalWrite(ENABLE_PIN, HIGH);  // Motor released
-  speed = 0;
-}
-
 void reset() {
+  // digitalWrite(ENABLE_PIN, HIGH);  // Motor disabled
+  stepper->forceStopAndNewPosition(0);
+  stepper->disableOutputs();
   Serial.println("Reset");
   mode = MODE_RESET;
-  direction = -1;
   speed = 0;
   dest = -1;
-  pos = -1;
-  width = -1;
 }
 
 void start() {
   Serial.println("Start");
-  digitalWrite(ENABLE_PIN, LOW);  // Motor enabled
+  // digitalWrite(ENABLE_PIN, LOW);  // Motor enabled
+  stepper->enableOutputs();
   last = micros();
   speed = 1;
-}
-
-void move() {
-  if (direction == -1) return;
-
-  digitalWrite(DIR_PIN, direction);
-  digitalWrite(STEP_PIN, HIGH);
-  delayMicroseconds(STEP_DURATION);
-  digitalWrite(STEP_PIN, LOW);
-
-  if (direction == DIR_LEFT) {
-    pos -= 1;
-  } else if (direction == DIR_RIGHT) {
-    pos += 1;
-  }
-
-  // if (lastPos != pos) {
-  //   Serial.println(String("Moved: ") + pos);
-  // }
-  lastPos = pos;
 }
 
 void loop() {
@@ -221,57 +217,40 @@ void loop() {
     return;
   }
 
-  readAngle();
+  if (mode == MODE_READY) {
+    readAngle();
+  }
 
   // Moving right, hit the right stop
-  if (direction == DIR_RIGHT && limit == 1) {
-    if (mode == MODE_HOMING_RIGHT) {
-      width = 0;
-      direction = DIR_LEFT;
-      mode = MODE_HOMING_LEFT;
-    } else {
-      stop();
-    }
-
+  if (mode == MODE_HOMING_RIGHT && limit == 1) {
+    width = 0;
+    stepper->forceStopAndNewPosition(0);
+    stepper->runBackward();
+    mode = MODE_HOMING_LEFT;
     return;
   }
 
   // Moving left, hit the left stop
-  if (direction == DIR_LEFT && limit == 2) {
-    if (mode == MODE_HOMING_LEFT) {
-      Serial.println(String("Width: ") + width);
-
-      direction = DIR_RIGHT;
-      mode = MODE_HOMING;
-      pos = 0;
-      dest = width / 2;
-    } else {
-      stop();
-    }
+  if (mode == MODE_HOMING_LEFT && limit == 2) {
+    width = -stepper->getCurrentPosition();
+    Serial.println(String("Width: ") + width);
+    stepper->forceStopAndNewPosition(0);
+    stepper->moveTo(width / 2);
+    mode = MODE_HOMING;
+    dest = width / 2;
     return;
   }
 
-  // Handle moves
-  const bool moving = mode == MODE_HOMING_RIGHT || mode == MODE_HOMING_LEFT || mode == MODE_HOMING;
-  const unsigned long now = micros();
-  if (moving && (now - last >= STEP_DELAY)) {
-    // last += STEP_DELAY;
-    last = now;
-    move();
-
-    if (mode == MODE_HOMING_LEFT) {
-      width++;
+  // Handle homing
+  if (mode == MODE_HOMING && !stepper->isRunning()) {
+    if (limit > 0) {
+      stepper->forceStop();
+      mode = MODE_ERROR;
+      return;
     }
-
-    if (pos > 0 && pos == dest) {
-      stop();
-
-      if (mode == MODE_HOMING) {
-        Serial.println("Home");
-        mode = MODE_READY;
-        // Home is pos 0
-        pos = 0;
-      }
-    }
+    stepper->setCurrentPosition(0);
+    Serial.println("Home");
+    mode = MODE_READY;
+    reset();
   }
 }
