@@ -15,8 +15,22 @@ const int AS5600_SCL_PIN = 22;
 const int RAW_ANGLE_HIGH_BYTE = 0x0C;
 
 // This assumes that the DIR pin is set so that RAW goes negative as the pole rotates counter clockwise
-const int ANGLE_SIGN = 1;
+const int ANGLE_SIGN = -1;
 const int ANGLE_EVERY_MS = 5;
+
+// PID constants (RUNTIME-TUNABLE)
+volatile float K_P  = 0.09f;
+volatile float K_I  = 2.00f; // 2.00
+volatile float K_D  = 0.00f;
+volatile float BIAS = 0.00f;
+
+// Fixed setpoint & circular guard (± window around setpoint)
+const float SETPOINT_DEG     = 180.0f;
+const float GUARD_HALF_WIDTH = 20.0f;
+
+// Safety
+const float MOVE_DEG_CLAMP  = 20.0f;
+const float INTEGRAL_CLAMP  = 2000.0f;
 
 // Stepper
 const int DIR_PIN = 18;
@@ -37,6 +51,7 @@ const int HOME_RAW = 686;
 
 const char RESET_COMMAND = 'r';
 const char HOME_COMMAND = 'h';
+const char CONTROL_COMMAND = 'b';
 
 const int MODE_START = 0;
 const int MODE_RESET = 1;
@@ -44,6 +59,7 @@ const int MODE_HOMING_RIGHT = 2;
 const int MODE_HOMING_LEFT = 3;
 const int MODE_HOMING = 4;
 const int MODE_READY = 5;
+const int MODE_CONTROL = 6;
 const int MODE_ERROR = 99;
 
 
@@ -51,18 +67,22 @@ int mode = 0;
 int speed = 0;
 int dest = -1;
 int width = 0;
+bool home = false;
 
 int limitPin1Count = 0;
 int limitPin2Count = 0;
 
 unsigned long last = 0;
 unsigned long loops = 0;
+float integral = 0.0f;
+float prevError = 0.0f;
+
 
 uint16_t rawAngle = 0;
 float degrees = 0;
 unsigned long lastAngleMs = 0;
 
-int down_raw = -1;
+int downRaw = -1;
 
 FastAccelStepperEngine engine;
 FastAccelStepper *stepper = NULL;
@@ -90,8 +110,6 @@ void setup() {
   stepper->setDirectionPin(DIR_PIN, false);  // false: DIR LOW counts up, so right = +
   stepper->setEnablePin(ENABLE_PIN);         // active-low, matches the A4988
   stepper->setAutoEnable(false);             // you control EN; no flicker
-  stepper->setSpeedInHz(1000);               // same as STEP_DELAY = 1000
-  stepper->setAcceleration(4000);            // steps/s², about 0.25 s to full speed
 
   // Wait 2 seconds
   delay(2000);
@@ -100,6 +118,13 @@ void setup() {
 inline long roundLong(float x){ return (x >= 0.0f) ? (long)(x + 0.5f) : (long)(x - 0.5f); }
 inline long degToSteps(float deg){ const float s_per_deg=(float)(DIV_PER_STEP*STP_STEPS_PER_ROT)/360.0f; return roundLong(s_per_deg*deg); }
 inline float stepsToDeg(long s){ const float deg_per_step=360.0f/(float)(DIV_PER_STEP*STP_STEPS_PER_ROT); return (float)s*deg_per_step; }
+inline float shortestAngleError(float sp, float pv){
+  // pv provided already wrapped [0,360)
+  float e = sp - pv;
+  while (e > 180.0f)   e -= 360.0f;
+  while (e <= -180.0f) e += 360.0f;
+  return e;
+}
 
 int checkLimits() {
   const int hitLimit1 = digitalRead(LIMIT_PIN_1) == LOW;
@@ -138,20 +163,53 @@ int readCommand() {
 
     if (value == RESET_COMMAND) {
       Serial.println("Resetting");
+
+      if (home) {
+        stepper->moveTo(0);
+        Serial.println("Home");
+        return RESET_COMMAND;
+      }
+
       reset();
+      mode = MODE_RESET;
 
       return RESET_COMMAND;
     }
 
     if (value == HOME_COMMAND) {
       Serial.println("Homing");
+
+      readAngle();
+      if (downRaw == -1) downRaw = rawAngle;
+      Serial.println(String("Down: ") + downRaw);
+
+      home = false;
       reset();
       start();
 
+      stepper->setSpeedInHz(1000);               // same as STEP_DELAY = 1000
+      stepper->setAcceleration(4000);            // steps/s², about 0.25 s to full speed
       stepper->runForward();
       mode = MODE_HOMING_RIGHT;
 
       return HOME_COMMAND;
+    }
+
+    if (value == CONTROL_COMMAND) {
+      if (!home) {
+        Serial.println("No home, stopping");
+        return -1;
+      }
+      Serial.println("Balancing");
+      start();
+      mode = MODE_CONTROL;
+      integral = 0;
+      prevError = 0;
+      last = micros();
+      stepper->setSpeedInHz(STP_MAX_SPEED);
+      stepper->setAcceleration(STP_ACCELERATION);
+
+      return CONTROL_COMMAND;
     }
   }
 
@@ -177,7 +235,10 @@ bool readAngle() {
   uint16_t high = Wire.read();
   uint16_t low = Wire.read();
   rawAngle = ((high << 8) | low) & 0x0FFF;
-  degrees = rawAngle * 360.0 / 4096.0;
+  if (downRaw == -1) return false;
+  float rel = ANGLE_SIGN * (rawAngle - downRaw) * 360.0f / 4096.0f;   // 0 = hanging, 180 = upright
+  if (rel < 0) rel += 360.0f;
+  degrees = rel;
 
   // Serial.print("Raw: ");
   // Serial.print(raw);
@@ -195,7 +256,6 @@ void reset() {
   stepper->forceStopAndNewPosition(0);
   stepper->disableOutputs();
   Serial.println("Reset");
-  mode = MODE_RESET;
   speed = 0;
   dest = -1;
 }
@@ -204,21 +264,21 @@ void start() {
   Serial.println("Start");
   // digitalWrite(ENABLE_PIN, LOW);  // Motor enabled
   stepper->enableOutputs();
-  last = micros();
   speed = 1;
 }
 
 void loop() {
   loops++;
 
+  // Find now in us
+  unsigned long now = micros();
+  // Find the interval in seconds
+  float interval = (now - last) / 1000000.0f;
+
   const int limit = checkLimits();
 
   if (readCommand()) {
     return;
-  }
-
-  if (mode == MODE_READY) {
-    readAngle();
   }
 
   // Moving right, hit the right stop
@@ -250,7 +310,40 @@ void loop() {
     }
     stepper->setCurrentPosition(0);
     Serial.println("Home");
+    home = true;
     mode = MODE_READY;
     reset();
+  }
+
+  if (mode == MODE_CONTROL) {
+    if (limit > 0) {
+      Serial.println(String("Stopped: hit limit while controlling: ") + limit);
+      stepper->forceStop();
+      mode = MODE_ERROR;
+      return;
+    }
+
+    if (!readAngle()) return;
+    if (interval <= 0.0f) return;
+    last = now;
+
+    float error = shortestAngleError(SETPOINT_DEG, degrees);
+
+    integral += (error * interval);
+    if (integral > INTEGRAL_CLAMP) integral = INTEGRAL_CLAMP;
+    if (integral < -INTEGRAL_CLAMP) integral = -INTEGRAL_CLAMP;
+    float derivative = (error - prevError) / interval;
+
+    float moveDeg = (K_P * error) + (K_I * integral) + (K_D * derivative) + BIAS;
+    if (moveDeg > MOVE_DEG_CLAMP) moveDeg = MOVE_DEG_CLAMP;
+    if (moveDeg < -MOVE_DEG_CLAMP) moveDeg = -MOVE_DEG_CLAMP;
+
+    long deltaSteps = degToSteps(moveDeg);
+    stepper->moveTo(stepper->getCurrentPosition() + deltaSteps);
+
+    prevError = error;
+    if (loops % 20 == 0) {
+      Serial.printf("ang:%.1f err:%.1f int:%.1f mv:%.1f\n", degrees, error, integral, moveDeg);
+    }
   }
 }
