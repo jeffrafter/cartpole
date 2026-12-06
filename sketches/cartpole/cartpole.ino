@@ -24,11 +24,37 @@ volatile float K_I  = 2.00f; // 2.00
 volatile float K_D  = 0.00f;
 volatile float BIAS = 0.00f;
 
+// At microsteps
+// volatile float K_TH = 52000.0f;   // steps/s² per degree
+// volatile float K_OM = 12700.0f;   // steps/s² per deg/s
+// volatile float K_X  = 1.5f;       // steps/s² per step
+// volatile float K_V  = 3.6f;       // steps/s² per step/s
+// const uint32_t STP_MAX_SPEED     = 30000;
+// const uint32_t STP_ACCELERATION  = 60000;
+// const uint16_t STP_STEPS_PER_ROT = 200;
+// const float MAX_CONTROL_ACCEL = 400000.0f;
+// const int DIV_PER_STEP = 16;
+// const float SOFT_MARGIN = 2000.0f;
+
+// At Full Steps
+volatile float K_TH = 3280.0f;   // steps/s² per degree
+volatile float K_OM = 790.0f;   // steps/s² per deg/s
+volatile float K_X  = 1.5f;       // steps/s² per step
+volatile float K_V  = 3.6f;       // steps/s² per step/s
+const float MAX_CONTROL_ACCEL = 25000.0f;
+const uint32_t STP_MAX_SPEED     = 3200;
+const float SOFT_MARGIN = 125.0f;
+const uint32_t STP_ACCELERATION  = 60000;
+const uint16_t STP_STEPS_PER_ROT = 200;
+const int DIV_PER_STEP = 1;
+
+
 // Fixed setpoint & circular guard (± window around setpoint)
-const float SETPOINT_DEG     = 180.0f;
+const float SETPOINT_DEG     = 180.25f;
 const float GUARD_HALF_WIDTH = 20.0f;
 
 // Safety
+const float MAX_STEPPER_ABS_DEG = 360.0f;   // electrical travel guard
 const float MOVE_DEG_CLAMP  = 20.0f;
 const float INTEGRAL_CLAMP  = 2000.0f;
 
@@ -40,18 +66,15 @@ const int ENABLE_PIN = 21;
 // const int MS2 = D5;
 // const int MS3 = D4;
 
-const uint32_t STP_MAX_SPEED     = 30000;
-const uint32_t STP_ACCELERATION  = 60000;
-const uint16_t STP_STEPS_PER_ROT = 200;
-const float    MAX_STEPPER_ABS_DEG = 360.0f;   // electrical travel guard
-const int DIV_PER_STEP = 16;
 
 const float HOME_ANGLE = 60.29;
 const int HOME_RAW = 686;
+const int HOMING_SPEED = 4000;
 
 const char RESET_COMMAND = 'r';
 const char HOME_COMMAND = 'h';
 const char CONTROL_COMMAND = 'b';
+const char THETA_COMMAND = 't';
 
 const int MODE_START = 0;
 const int MODE_RESET = 1;
@@ -60,10 +83,11 @@ const int MODE_HOMING_LEFT = 3;
 const int MODE_HOMING = 4;
 const int MODE_READY = 5;
 const int MODE_CONTROL = 6;
+const int MODE_THETA = 7;
 const int MODE_ERROR = 99;
 
 
-int mode = 0;
+volatile int mode = 0;
 int speed = 0;
 int dest = -1;
 int width = 0;
@@ -76,16 +100,40 @@ unsigned long last = 0;
 unsigned long loops = 0;
 float integral = 0.0f;
 float prevError = 0.0f;
+float prevTheta = 0.0f;
+float omega = 0.0f;
+bool firstTick = false;
+
+float thetaEst = 0.0f;
+float omegaEst = 0.0f;
+const float AB_ALPHA = 0.3f;   // how much to trust a new angle reading
+const float AB_BETA  = 0.05f;  // how much a surprise changes the speed estimate
 
 
 uint16_t rawAngle = 0;
 float degrees = 0;
 unsigned long lastAngleMs = 0;
+unsigned long lastGoodAngleMs = 0;
 
 int downRaw = -1;
 
 FastAccelStepperEngine engine;
 FastAccelStepper *stepper = NULL;
+
+volatile int limitTrippedPin = 0;
+
+void IRAM_ATTR onLimit1() {
+  if (mode == MODE_CONTROL && digitalRead(LIMIT_PIN_1) == LOW) {
+    stepper->forceStop();
+    limitTrippedPin = 1;
+  }
+}
+void IRAM_ATTR onLimit2() {
+  if (mode == MODE_CONTROL && digitalRead(LIMIT_PIN_2) == LOW) {
+    stepper->forceStop();
+    limitTrippedPin = 2;
+  }
+}
 
 void setup() {
   digitalWrite(ENABLE_PIN, HIGH);  // Motor disabled
@@ -100,6 +148,10 @@ void setup() {
   Serial.begin(115200);
 
   Wire.begin(AS5600_SDA_PIN, AS5600_SCL_PIN);
+  Wire.setClock(400000);   // shorter transactions, less time exposed to noise
+  Wire.setTimeOut(5);      // ms; give up instead of hanging
+  attachInterrupt(digitalPinToInterrupt(LIMIT_PIN_1), onLimit1, FALLING);
+  attachInterrupt(digitalPinToInterrupt(LIMIT_PIN_2), onLimit2, FALLING);
 
   // digitalWrite(MS1,HIGH);
   // digitalWrite(MS2,HIGH);
@@ -125,6 +177,7 @@ inline float shortestAngleError(float sp, float pv){
   while (e <= -180.0f) e += 360.0f;
   return e;
 }
+
 
 int checkLimits() {
   const int hitLimit1 = digitalRead(LIMIT_PIN_1) == LOW;
@@ -187,7 +240,7 @@ int readCommand() {
       reset();
       start();
 
-      stepper->setSpeedInHz(1000);               // same as STEP_DELAY = 1000
+      stepper->setSpeedInHz(HOMING_SPEED);
       stepper->setAcceleration(4000);            // steps/s², about 0.25 s to full speed
       stepper->runForward();
       mode = MODE_HOMING_RIGHT;
@@ -205,12 +258,38 @@ int readCommand() {
       mode = MODE_CONTROL;
       integral = 0;
       prevError = 0;
+      prevTheta = 0;
+      omega = 0;
+      firstTick = true;
       last = micros();
+      lastGoodAngleMs = millis();
+      limitTrippedPin = 0;
       stepper->setSpeedInHz(STP_MAX_SPEED);
       stepper->setAcceleration(STP_ACCELERATION);
 
       return CONTROL_COMMAND;
     }
+
+    if (value == THETA_COMMAND) {
+      if (!home) {
+        Serial.println("No home, stopping");
+        return -1;
+      }
+      Serial.println("Finding theta");
+      start();
+      mode = MODE_THETA;
+      integral = 0;
+      prevError = 0;
+      prevTheta = 0;
+      omega = 0;
+      firstTick = true;
+      last = micros();
+      lastGoodAngleMs = millis();
+      limitTrippedPin = 0;
+
+      return THETA_COMMAND;
+    }
+
   }
 
   return 0;
@@ -248,6 +327,7 @@ bool readAngle() {
 
   // Serial.println(" deg");
 
+  lastGoodAngleMs = millis();
   return true;
 }
 
@@ -316,8 +396,16 @@ void loop() {
   }
 
   if (mode == MODE_CONTROL) {
-    if (limit > 0) {
-      Serial.println(String("Stopped: hit limit while controlling: ") + limit);
+    if (limitTrippedPin || limit > 0) {
+      Serial.println(String("Stopped: hit limit while controlling: ") + limitTrippedPin);
+      stepper->forceStop();
+      mode = MODE_ERROR;
+      return;
+    }
+
+    // Angle brake check
+    if (millis() - lastGoodAngleMs > 20) {
+      Serial.println(String("Angle stall, braking"));
       stepper->forceStop();
       mode = MODE_ERROR;
       return;
@@ -327,6 +415,7 @@ void loop() {
     if (interval <= 0.0f) return;
     last = now;
 
+    /* old
     float error = shortestAngleError(SETPOINT_DEG, degrees);
 
     integral += (error * interval);
@@ -344,6 +433,82 @@ void loop() {
     prevError = error;
     if (loops % 20 == 0) {
       Serial.printf("ang:%.1f err:%.1f int:%.1f mv:%.1f\n", degrees, error, integral, moveDeg);
+    }
+
+    */
+
+    float theta = shortestAngleError(SETPOINT_DEG, degrees); // + when leaning the "+" way
+    if (firstTick) {
+      prevTheta = theta;
+      firstTick = false;
+      thetaEst = theta;
+      omegaEst = 0;
+      return;
+    }
+    float rawOmega = (theta - prevTheta) / interval;
+    omega = 0.7f * omega + 0.3f * rawOmega; // omega kept as a global
+
+    float pred = thetaEst + omegaEst * interval;   // where it should be by now
+    float r    = theta - pred;                     // the surprise
+    thetaEst   = pred + AB_ALPHA * r;
+    omegaEst  += (AB_BETA / interval) * r;
+
+    long  x = stepper->getCurrentPosition(); // 0 = center after homing
+    float v = stepper->getCurrentSpeedInMilliHz() / 1000.0f;
+
+    // Safety
+    if (fabsf(theta) > GUARD_HALF_WIDTH) {
+      stepper->setAcceleration(MAX_CONTROL_ACCEL);
+      stepper->applySpeedAcceleration();
+      stepper->stopMove();
+      mode = MODE_ERROR;
+      Serial.println("Fell");
+      return;
+    }
+    if (labs(x) > width / 2 - SOFT_MARGIN) {
+      stepper->setAcceleration(MAX_CONTROL_ACCEL);
+      stepper->applySpeedAcceleration();
+      stepper->stopMove();
+      mode = MODE_ERROR;
+      Serial.println("Soft limit");
+      return;
+    }
+
+    float accel = K_TH*thetaEst + K_OM*omegaEst + K_X*x + K_V*v; // steps/s²
+    if (accel > MAX_CONTROL_ACCEL) accel = MAX_CONTROL_ACCEL;
+    if (accel < -MAX_CONTROL_ACCEL) accel = -MAX_CONTROL_ACCEL;
+    stepper->moveByAcceleration((int32_t)accel, true);
+    prevTheta = theta;
+
+    if (loops % 20 == 0) {
+      Serial.printf("ang:%.1f theta:%.1f omega:%.1f x:%ld v:%.1f accel:%.1f\n", degrees,
+        theta, omega, x, v, accel);
+    }
+  }
+
+  if (mode == MODE_THETA) {
+    if (!readAngle()) return;
+    if (interval <= 0.0f) return;
+    last = now;
+
+    float theta = shortestAngleError(SETPOINT_DEG, degrees); // + when leaning the "+" way
+    if (firstTick) {
+      prevTheta = theta;
+      firstTick = false;
+      return;
+    }
+    float rawOmega = (theta - prevTheta) / interval;
+    omega = 0.7f * omega + 0.3f * rawOmega; // omega kept as a global
+    long  x = stepper->getCurrentPosition(); // 0 = center after homing
+    float v = stepper->getCurrentSpeedInMilliHz() / 1000.0f;
+    float accel = K_TH*theta + K_OM*omega + K_X*x + K_V*v; // steps/s²
+    if (accel > MAX_CONTROL_ACCEL) accel = MAX_CONTROL_ACCEL;
+    if (accel < -MAX_CONTROL_ACCEL) accel = -MAX_CONTROL_ACCEL;
+    prevTheta = theta;
+
+    if (loops % 2000 == 0) {
+      Serial.printf("ang:%.1f theta:%.1f omega:%.1f x:%ld v:%.1f accel:%.1f\n", degrees,
+        theta, omega, x, v, accel);
     }
   }
 }
