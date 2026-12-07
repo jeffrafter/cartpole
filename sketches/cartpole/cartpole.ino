@@ -26,30 +26,21 @@ volatile float K_I  = 2.00f; // 2.00
 volatile float K_D  = 0.00f;
 volatile float BIAS = 0.00f;
 
-// At microsteps
-// volatile float K_TH = 52000.0f;   // steps/s² per degree
-// volatile float K_OM = 12700.0f;   // steps/s² per deg/s
-// volatile float K_X  = 1.5f;       // steps/s² per step
-// volatile float K_V  = 3.6f;       // steps/s² per step/s
-// const uint32_t STP_MAX_SPEED     = 30000;
-// const uint32_t STP_ACCELERATION  = 60000;
-// const uint16_t STP_STEPS_PER_ROT = 200;
-// const float MAX_CONTROL_ACCEL = 400000.0f;
-// const int DIV_PER_STEP = 16;
-// const float SOFT_MARGIN = 2000.0f;
 
-// At Full Steps
-volatile float K_TH = 3280.0f;   // steps/s² per degree
-volatile float K_OM = 790.0f;   // steps/s² per deg/s
-volatile float K_X  = 1.5f;       // steps/s² per step
-volatile float K_V  = 9.0f;       // steps/s² per step/s
-const float MAX_CONTROL_ACCEL = 25000.0f;
-const uint32_t STP_MAX_SPEED     = 3200;
-const float SOFT_MARGIN = 125.0f;
-const uint32_t STP_ACCELERATION  = 60000;
-const uint16_t STP_STEPS_PER_ROT = 200;
-const int DIV_PER_STEP = 1;
-
+// const int DIV_PER_STEP = 1; // Full step
+const int DIV_PER_STEP = 16; // Microsteps
+volatile float K_TH = 3280.0f * DIV_PER_STEP;   // steps/s² per degree
+volatile float K_OM = 790.0f * DIV_PER_STEP;   // steps/s² per deg/s
+volatile float K_X  = 1.5f; // steps/s² per step
+volatile float K_V  = 9.0f; // steps/s² per step/s
+const float MAX_CONTROL_ACCEL = 25000.0f * DIV_PER_STEP;
+const uint32_t STP_MAX_SPEED     = 3200 * DIV_PER_STEP;
+const uint32_t STP_ACCELERATION  = 60000 * DIV_PER_STEP;
+const uint16_t STP_STEPS_PER_ROT = 200 * DIV_PER_STEP;
+const float MAX_ACCEL_STEP = 10000.0f  * DIV_PER_STEP; // per 5 ms tick → full swing in ~25 ms
+const float SOFT_MARGIN = 125.0f * DIV_PER_STEP;
+const int HOMING_SPEED = 1000 * DIV_PER_STEP;
+const int HOMING_ACCEL = 1000 * DIV_PER_STEP;
 
 // Fixed setpoint & circular guard (± window around setpoint)
 const float SETPOINT_DEG     = 180.0f;
@@ -59,19 +50,18 @@ const float GUARD_HALF_WIDTH = 20.0f;
 const float MAX_STEPPER_ABS_DEG = 360.0f;   // electrical travel guard
 const float MOVE_DEG_CLAMP  = 20.0f;
 const float INTEGRAL_CLAMP  = 2000.0f;
+const int ANGLE_READ_STALL_MAX_MS = 40;
 
 // Stepper
 const int DIR_PIN = 18;
 const int STEP_PIN = 19;
 const int ENABLE_PIN = 21;
-// const int MS1 = D6;
-// const int MS2 = D5;
-// const int MS3 = D4;
-
+const int MS1 = 17;
+const int MS2 = 16;
+const int MS3 = 4;
 
 const float HOME_ANGLE = 60.29;
 const int HOME_RAW = 686;
-const int HOMING_SPEED = 1000;
 
 const char RESET_COMMAND = 'r';
 const char HOME_COMMAND = 'h';
@@ -87,7 +77,6 @@ const int MODE_READY = 5;
 const int MODE_CONTROL = 6;
 const int MODE_THETA = 7;
 const int MODE_ERROR = 99;
-
 
 volatile int mode = 0;
 int speed = 0;
@@ -111,7 +100,6 @@ float omegaEst = 0.0f;
 const float AB_ALPHA = 0.2f;   // how much to trust a new angle reading
 const float AB_BETA  = 0.02f;  // how much a surprise changes the speed estimate
 float accelCmd = 0.0f;
-const float MAX_ACCEL_STEP = 10000.0f; // per 5 ms tick → full swing in ~25 ms
 
 uint16_t rawAngle = 0;
 float degrees = 0;
@@ -121,9 +109,9 @@ unsigned long lastGoodAngleMs = 0;
 int downRaw = -1;
 // If these numbers are too low they will drift left otherwise right. These were found using the
 // MODE_THETA and balancing to find the vertical at multiple points.
-const int UPRIGHT_LEFT   = 2736;
-const int UPRIGHT_CENTER = 2746;
-const int UPRIGHT_RIGHT  = 2756;
+const int UPRIGHT_LEFT   = 2737;
+const int UPRIGHT_CENTER = 2741;
+const int UPRIGHT_RIGHT  = 2750;
 const int FAKE_DOWN_RAW = UPRIGHT_CENTER - 2048;
 
 FastAccelStepperEngine engine;
@@ -134,7 +122,6 @@ volatile int limitTrippedPin = 0;
 const uint8_t LIMIT_TIMER_DEBOUNCE = 3;   // consecutive 1 ms samples
 uint8_t limit1Count = 0, limit2Count = 0;
 esp_timer_handle_t limitTimer;
-
 
 void pollLimits(void*) {
   limit1Count = (digitalRead(LIMIT_PIN_1) == LOW) ? (limit1Count < 255 ? limit1Count + 1 : 255) : 0;
@@ -149,8 +136,8 @@ void pollLimits(void*) {
     limitTrippedPin = 2;
   }
 
-  if (mode == MODE_CONTROL && !angleStalled && millis() - lastGoodAngleMs > 20) {
-    // stepper->forceStop();
+  if (mode == MODE_CONTROL && !angleStalled && millis() - lastGoodAngleMs > ANGLE_READ_STALL_MAX_MS) {
+    stepper->forceStop();
     angleStalled = true;
   }
 }
@@ -164,16 +151,22 @@ void setup() {
   pinMode(DIR_PIN, OUTPUT);
   pinMode(STEP_PIN, OUTPUT);
   pinMode(ENABLE_PIN, OUTPUT);
+  pinMode(MS1, OUTPUT);
+  pinMode(MS2, OUTPUT);
+  pinMode(MS3, OUTPUT);
 
   Serial.begin(115200);
 
   Wire.begin(AS5600_SDA_PIN, AS5600_SCL_PIN);
-  Wire.setClock(400000);   // shorter transactions, less time exposed to noise
-  Wire.setTimeOut(5);      // ms; give up instead of hanging
+  Wire.setClock(100000);   // shorter transactions, less time exposed to noise
+  Wire.setTimeOut(38);      // ms; give up instead of hanging
 
-  // digitalWrite(MS1,HIGH);
-  // digitalWrite(MS2,HIGH);
-  // digitalWrite(MS3,HIGH);
+  // Microstep?
+  if (DIV_PER_STEP == 16) {
+    digitalWrite(MS1, HIGH);
+    digitalWrite(MS2, HIGH);
+    digitalWrite(MS3, HIGH);
+  }
 
   engine.init();
   stepper = engine.stepperConnectToPin(STEP_PIN);
@@ -192,8 +185,8 @@ void setup() {
 }
 
 inline long roundLong(float x){ return (x >= 0.0f) ? (long)(x + 0.5f) : (long)(x - 0.5f); }
-inline long degToSteps(float deg){ const float s_per_deg=(float)(DIV_PER_STEP*STP_STEPS_PER_ROT)/360.0f; return roundLong(s_per_deg*deg); }
-inline float stepsToDeg(long s){ const float deg_per_step=360.0f/(float)(DIV_PER_STEP*STP_STEPS_PER_ROT); return (float)s*deg_per_step; }
+inline long degToSteps(float deg){ const float s_per_deg=(float)(STP_STEPS_PER_ROT)/360.0f; return roundLong(s_per_deg*deg); }
+inline float stepsToDeg(long s){ const float deg_per_step=360.0f/(float)(STP_STEPS_PER_ROT); return (float)s*deg_per_step; }
 inline float shortestAngleError(float sp, float pv){
   // pv provided already wrapped [0,360)
   float e = sp - pv;
@@ -242,6 +235,7 @@ int readCommand() {
 
     if (value == RESET_COMMAND) {
       Serial.println("Resetting");
+      mode = MODE_RESET;
 
       if (home) {
         stepper->moveTo(0);
@@ -250,8 +244,6 @@ int readCommand() {
       }
 
       reset();
-      mode = MODE_RESET;
-
       return RESET_COMMAND;
     }
 
@@ -267,7 +259,7 @@ int readCommand() {
       start();
 
       stepper->setSpeedInHz(HOMING_SPEED);
-      stepper->setAcceleration(1000);            // steps/s², about 0.25 s to full speed
+      stepper->setAcceleration(HOMING_ACCEL);            // steps/s², about 0.25 s to full speed
       stepper->runForward();
       mode = MODE_HOMING_RIGHT;
 
@@ -290,6 +282,7 @@ int readCommand() {
       last = micros();
       lastGoodAngleMs = millis();
       limitTrippedPin = 0;
+      angleStalled = false;
       accelCmd = 0;
       stepper->setSpeedInHz(STP_MAX_SPEED);
       stepper->setAcceleration(STP_ACCELERATION);
@@ -428,6 +421,15 @@ void loop() {
     reset();
   }
 
+  if (mode == MODE_RESET && !stepper->isRunning()) {
+    Serial.println("Home");
+    home = true;
+    mode = MODE_READY;
+    reset();
+//           stepper->forceStop();
+
+  }
+
   if (mode == MODE_CONTROL) {
     if (limitTrippedPin || limit > 0) {
       Serial.println(String("Stopped: hit limit while controlling: ") + limitTrippedPin);
@@ -438,8 +440,7 @@ void loop() {
 
     if (angleStalled) {
       Serial.println(String("Stopped: angle stalled"));
-      // stepper->forceStop();
-      // mode = MODE_ERROR;
+      mode = MODE_ERROR;
       return;
     }
 
