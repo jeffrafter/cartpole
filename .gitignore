@@ -34,3 +34,8 @@ build/
 *.bdy.assets
 
 venv
+# Reproducible native part library (other project CAD stays local)
+!boundary/hardware/*.bdy
+
+# Local Amazon media and listing text
+boundary/.product-cache/
