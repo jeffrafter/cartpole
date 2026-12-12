@@ -273,6 +273,94 @@ def board(key):
             add("solder", box(1.7, 0.28, 0.05, 1.6, 3.7, y))
 
 
+def seekliny(k):
+    # Packing-list photos establish shape and counts only. Nominal slot hardware.
+    if k == "rail-angle":
+        body = box(18, 20, 3).union(box(18, 3, 17, 3, 0, 8.5))
+        for x in (-9, 7):
+            web = (
+                cq.Workplane("YZ")
+                .polyline([(-10, 3), (7, 3), (7, 20)])
+                .close()
+                .extrude(2)
+            )
+            body = body.union(web.translate((x, 0, 0)))
+        side = (
+            cq.Workplane("XZ").center(0, 11).slot2D(8, 5.6, 90).extrude(12, both=True)
+        )
+        base = cq.Workplane().center(0, -1).slot2D(8, 5.6, 90).extrude(4)
+        add("black anodized aluminum", body.cut(base).cut(side))
+    elif k == "rail-inside":
+        body = box(6, 27, 5).union(box(6, 5, 22, 5, 0, 11))
+        side = cq.Workplane("XZ").center(0, 17).circle(2.1).extrude(16, both=True)
+        add(B, body.edges("|X").fillet(0.45).cut(disk(4.2, 6, 0, 0, -4)).cut(side))
+    elif k == "rail-button-screw":
+        cap = disk(9.5, 2.8, 8).faces(">Z").fillet(2.2)
+        add(B, disk(5, 8).faces("<Z").chamfer(0.35).union(cap).cut(hexagon(3, 3, 9)))
+    elif k == "rail-set-screw":
+        add(B, bevel(disk(5, 5), 0.35).cut(hexagon(2.5, 3, 2.6)).cut(disk(3, 0.5)))
+    elif k == "rail-key":
+        path = (
+            cq.Workplane("YZ")
+            .moveTo(-20, 0)
+            .lineTo(-4, 0)
+            .radiusArc((0, 4), -4)
+            .lineTo(0, 55)
+        )
+        add(
+            B,
+            cq.Workplane("XZ", origin=(0, -20, 0))
+            .polygon(6, 3 * 2 / math.sqrt(3))
+            .sweep(path),
+        )
+    elif k == "rail-t-nut":
+        add(
+            "zinc",
+            box(10, 10, 3)
+            .edges("|Y and <Z")
+            .chamfer(1.5)
+            .union(box(5.8, 10, 1.4, 3))
+            .cut(disk(5, 5)),
+        )
+    else:
+        raise ValueError(k)
+
+
+def qwork():
+    # Listing dimension drawing, wheel side up. Bore depths and spacing along
+    # the rail are estimated from the underside photo.
+    plate = box(50, 50, 6).edges("|Z").fillet(3)
+    for x, y in [(0, 0), (0, 10), (0, -10), (10, 0), (-10, 0)]:
+        plate = plate.cut(disk(4.5, 7, 0, x, y)).cut(disk(5, 0.5, 5.5, x, y))
+    for side in [-1, 1]:
+        slot = cq.Workplane().center(0, side * 21.5).slot2D(8.5, 2.5).extrude(7)
+        plate = plate.cut(slot).cut(box(6, 5, 2, 0, 0, side * 23.5))
+    for x in [-15, 15]:
+        for y in [-15, 15]:
+            plate = plate.cut(disk(5.2, 7, 0, x, y)).cut(
+                disk(11.8 if x < 0 else 10, 2.8, 0, x, y)
+            )
+
+            def at(shape):
+                return shape.translate((x, y, 0))
+
+            spacer = hexagon(9, 6) if x < 0 else disk(10, 6)
+            add(A, at(spacer.cut(disk(5, 7)).translate((0, 0, 6))))
+            head = bevel(disk(8, 2.5, 0.3), 0.18).cut(hexagon(3, 1.9))
+            add(B, at(head.union(disk(5, 23.7, 2.8).faces(">Z").chamfer(0.28))))
+            add(K, at(bevel(disk(15, 8, 12.5), 1.6).cut(disk(10, 9, 12))))
+            add(P, at(ring(8, 5, 0.5, 12)))
+            add(
+                S,
+                at(ring(10, 5, 8, 12.5)),
+                at(ring(9, 5, 0.7, 20.5)),
+                at(bevel(hexagon(8, 3.5, 21.2).cut(disk(5, 4, 21)), 0.32)),
+                at(ring(7.6, 5.9, 1, 24.7)),
+            )
+            add("blue insulation", at(ring(5.9, 5, 0.8, 24.7)))
+    add("black anodized aluminum", plate)
+
+
 def generate(k):
     if k == "17hs4401":
         motor()
@@ -301,12 +389,14 @@ def generate(k):
         )
     elif k == "rail-2040":
         add(
-            A,
+            "black anodized aluminum",
             cq.importers.importStep(
                 str(root.parent / "step/V-Slot 20x40x1000 Linear Rail.step")
             ),
         )
-    elif k in ["rail-t-nut", "t-nut-m5"]:
+    elif k.startswith("rail-"):
+        seekliny(k)
+    elif k == "t-nut-m5":
         add(
             "zinc",
             box(10, 6, 2).edges("|Z").chamfer(1).union(box(6, 6, 2, 2)).cut(disk(5, 5)),
@@ -366,6 +456,14 @@ def build():
         rec["note"] = (
             "Illustrative dimensions · verify before fabrication · " + ", ".join(bodies)
         )
+        if k == "unit-b0bghm898b":
+            rec["note"] = (
+                "50 × 50 × 6 mm plate · Ø15 mm wheels · 26.5 mm overall · verify hole and spacer details"
+            )
+        if k.startswith("rail-") and k != "rail-2040":
+            rec["note"] = "Photo-based estimate · verify size and fit · " + ", ".join(
+                bodies
+            )
         snap = dict(
             version=4,
             features=fs,
@@ -387,8 +485,7 @@ def build():
             ),
         )
         print(k, len(fs), flush=True)
-    if len(sys.argv) == 1:
-        write(out / "boundary-library.json", library)
+    write(out / "boundary-library.json", library)
 
 
 def accessories(k):
@@ -511,19 +608,7 @@ def accessories(k):
         for x in rows(3, 7):
             add(P, box(0.5, 3, 5, -5, x))
     elif k == "unit-b0bghm898b":
-        plate = box(65, 65, 3).edges("|Z").fillet(4)
-        for x in rows(5, 10):
-            for y in rows(3, 20):
-                plate = plate.cut(disk(5.2, 4, 0, x, y))
-        add("black anodized aluminum", plate)
-        for x in [-25, 25]:
-            for y in [-25, 25]:
-                add(K, bevel(ring(23, 14, 10, 5), 2).translate((x, y, 0)))
-                add(
-                    S,
-                    ring(14, 5, 10, 5).translate((x, y, 0)),
-                    disk(8, 2, 15, x, y).cut(hexagon(4, 2, 16).translate((x, y, 0))),
-                )
+        qwork()
     elif k == "unit-b08sk2lnnv":
         add(
             S,

@@ -115,3 +115,17 @@ test('every library model has colored Boundary geometry and a STEP-derived viewe
     expect(handleRegistry(new Request('http://localhost/cad/' + path)).status).toBe(404)
   }
 })
+
+test('Seekliny includes the packing-list kit and QWORK supplies two assembled plates', () => {
+  const kit = bySku.get('B0DY7FKZSV')!
+  expect(Object.fromEntries(kit.map((c) => [c.id, c.quantity]))).toEqual({
+    '@hardware/rail-2040': 4,
+    '@hardware/rail-inside': 8,
+    '@hardware/rail-angle': 8,
+    '@hardware/rail-set-screw': 16,
+    '@hardware/rail-button-screw': 16,
+    '@hardware/rail-t-nut': 16,
+    '@hardware/rail-key': 2,
+  })
+  expect(sources('@hardware/unit-b0bghm898b')).toEqual([{ sku: 'B0BGHM898B', perPack: 2 }])
+})

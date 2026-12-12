@@ -83,7 +83,13 @@ product('B07D7P2DC3',(part('nema17-l','NEMA 17 · 42 mm motor L-bracket','Onyehn
 product('B09QMGVX45',(part('ender-mount','Ender 3 · 2040 motor mount','NEMA 17;stepper'),None))
 product('B0CCJC73D5',(part('nema23-l','NEMA 23 · steel motor bracket','stepper mount'),4))
 product('B0DY7FKZSV',(part('rail-2040','2040 · 1,000 mm V-slot extrusion','Seekliny;rail;20x40',[block(20,40,1000)],'Envelope only · no slots, unsuitable for mass calculation'),4),
- (part('rail-t-nut','T-nut · supplied with extrusion','rail;t nuts;t-slot',note='Thread and profile unknown. Compare with the separate Taiss kit.'),None))
+ (bundle('seekliny-corners',
+    (part('rail-inside','Concealed L connector','Seekliny;inside corner;slot bracket'),8),
+    (part('rail-angle','Gusseted corner bracket','Seekliny;right angle;2040'),8),
+    (part('rail-set-screw','Socket set screw','Seekliny;grub screw'),16),
+    (part('rail-button-screw','Button head socket screw','Seekliny;rail fastener'),16),
+    (part('rail-t-nut','Sliding T-nut · supplied with extrusion','Seekliny;rail;t nuts;t-slot'),16),
+    (part('rail-key','L-shaped hex key','Seekliny;Allen wrench'),2)),1))
 product('B088B756MY',(part('17hs4401','NEMA 17 · 17HS4401 stepper motor','motor;42mm',[block(42,42,38)],'42 × 42 × 38 mm motor body only · shaft omitted'),5))
 for sku,key,name,qty,shape in [
  ('B0BNL57QGL','pivot-shaft','8 × 150 mm · shaft',2,[cyl(8,150)]),
@@ -98,7 +104,7 @@ product('B0BN6MBR7X',*[(part('wago-'+v,'WAGO 221-'+v+' · lever connector','spli
 product('B07H5G7GC6',*[(part(f'terminal-{n}',f'{n}-pin · 5 mm PCB screw terminal','connector'),qty) for n,qty in [(2,50),(3,10)]])
 product('B01MQ48T2V',*[(part('header-'+g,'2.54 mm · '+g+' breakaway header','connector;40 pin'),None) for g in ['male','female']])
 product('B0C6PM9KGY',(part('dupont','Dupont · connector','2.54 mm'),None),(part('jst-xh','JST XH · connector','crimp'),None))
-for sku,name,count in [('B07FZBZGZD','Omron SS-5GL2 · roller microswitch',5),('B0CM3C8KFT','AS5600 · magnetic encoder',4),('B07BND65C8','A4988 · StepStick driver',5),('B0B3884KGS','DRV8825 · stepper driver',5),('B08D5ZD528','ESP32 · development board',None),('B0BGHM898B','V-wheel gantry plate',2),('B08SK2LNNV','8 mm shaft collar',10),('B096F1BJ7C','¼ oz adhesive weight',720)]:
+for sku,name,count in [('B07FZBZGZD','Omron SS-5GL2 · roller microswitch',5),('B0CM3C8KFT','AS5600 · magnetic encoder',4),('B07BND65C8','A4988 · StepStick driver',5),('B0B3884KGS','DRV8825 · stepper driver',5),('B08D5ZD528','ESP32 · development board',None),('B0BGHM898B','QWORK · 50 × 50 mm mini gantry with four V-wheels',2),('B08SK2LNNV','8 mm shaft collar',10),('B096F1BJ7C','¼ oz adhesive weight',720)]:
     product(sku,(part('unit-'+sku.lower(),name,';'.join(catalog[sku]['keywords'])),count))
 
 for sku,label in [('B07XG3RM58','Black PLA'),('B0GLZ1L676','Black ABS'),('B0DPMCPTWB','Gradient PLA')]:
