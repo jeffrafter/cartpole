@@ -1,0 +1,21 @@
+{
+  "name": "@local/cartpole",
+  "version": "0.1.0",
+  "components": [
+    {
+      "file": "end-stop-mount.bdy",
+      "name": "End-stop mount",
+      "keywords": ["limit switch", "rail", "bracket"]
+    },
+    {
+      "file": "pole-cap.bdy",
+      "name": "Pole cap",
+      "keywords": ["pendulum", "end cap"]
+    },
+    {
+      "file": "pole-mount.bdy",
+      "name": "Pole mount",
+      "keywords": ["pendulum", "pivot"]
+    }
+  ]
+}

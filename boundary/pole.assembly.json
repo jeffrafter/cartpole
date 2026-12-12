@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "instances": [
+    { "id": "mount", "source": "pole-mount.bdy" },
+    { "id": "weight-mount", "source": "pole-lead-weight-mount.bdy" },
+    { "id": "cap", "source": "pole-cap.bdy" }
+  ]
+}

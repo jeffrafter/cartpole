@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "instances": [
+    { "id": "left-stop", "source": "end-stop-mount.bdy" },
+    { "id": "right-stop", "source": "end-stop-mount.bdy" },
+    { "id": "pole", "source": "pole.assembly.json" }
+  ]
+}
