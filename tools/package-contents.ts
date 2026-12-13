@@ -1,3 +1,5 @@
+import motors from '../boundary/motors.json'
+export const motorFor=(id:string)=>Object.hasOwn(motors,id)?motors[id as keyof typeof motors]:undefined
 import graph from '../boundary/hardware-packages.json'
 import library from '../boundary/hardware/boundary-library.json'
 export type Packages = Record<string, { ref: string; quantity: number | null }[]>
@@ -25,6 +27,7 @@ export function contents(root: string, packages: Packages = graph.packages) {
   return Array.from(units, ([id, quantity]) => ({
     id: '@hardware/' + id,
     name: components.get(id)!.name,
+    ...(motorFor(id) ? { motor: motorFor(id) } : {}),
     quantity,
   }))
 }

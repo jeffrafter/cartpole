@@ -1,4 +1,6 @@
+import { boardView } from './shop-views.js'
 // Orthographic catalog views. Geometry for entries without CAD is illustrative only.
+import { GLTFLoader } from '../../../boundary/client/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
 import * as T from '../../../boundary/client/node_modules/three/build/three.module.js'
 import {
   initGeometryKernel,
@@ -140,13 +142,14 @@ function chunk(type: string, data: Buffer) {
   const raw = Buffer.concat([Buffer.from(type), data])
   return Buffer.concat([word(data.length), raw, word(crc32(raw))])
 }
-function rasterize() {
+function rasterize(id: string) {
   const size = 320,
     scale = 3,
     N = size * scale
   const z = new Float32Array(N * N).fill(-Infinity),
     pixels = new Uint32Array(N * N)
-  const view = new T.Matrix4().lookAt(new V(4, -6, 4.8), new V(), new V(0, 0, 1)).invert()
+  const [x, y, zEye] = boardView(id) ?? [4, -6, 4.8]
+  const view = new T.Matrix4().lookAt(new V(x, y, zEye), new V(), new V(0, 0, 1)).invert()
   const bounds = new T.Box3()
   for (const { g } of pieces) {
     g.applyMatrix4(view)
@@ -233,7 +236,18 @@ await initGeometryKernel()
 for (const c of library.components) {
   if (process.argv.length > 2 && !process.argv.slice(2).includes(c.id)) continue
   pieces = []
-  if (c.file) {
+  if (c.id.startsWith('robstride-') || ['mj5208', 'moteus-c1', 'pi-zero-w', 'pi4-4gb', 'pi4-8gb', 'heatbed-mosfet', 'boost-150w'].includes(c.id)) {
+    // Reuse the STEP tessellation for detailed vendor assemblies.
+    const data = await Bun.file(resolve(dir, 'cad', c.id + '.glb')).arrayBuffer()
+    const { scene } = await new GLTFLoader().parseAsync(data, '')
+    scene.updateMatrixWorld(true)
+    scene.traverse((node: T.Object3D) => {
+      if (!(node as T.Mesh).isMesh) return
+      const mesh = node as T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>
+      const geometry = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld).rotateX(Math.PI / 2)
+      add(geometry, mesh.material.color.getHex())
+    })
+  } else if (c.file) {
     resetGeometrySession({ clearCaches: true })
     const f = linkedPartFeatures(await Bun.file(resolve(dir, c.file)).text())
     const r = await computeGeometry(f)
@@ -249,10 +263,13 @@ for (const c of library.components) {
       g.setAttribute('position', new T.BufferAttribute(mesh.positions, 3))
       g.setIndex(new T.BufferAttribute(mesh.indices, 1))
       if (['nema17-l', 'ender-mount', 'nema23-l', '17hs4401'].includes(c.id)) g.rotateZ(Math.PI)
+      if (/^gh\d+$/.test(c.id) || c.id === 'jst-xh') g.rotateZ(Math.PI)
+      if (['ph3-30cm', 'gh-wire-20cm', 'B08H7WZJND-female', 'B08H7WZJND-male'].includes(c.id))
+        g.rotateY(Math.PI / 2)
       add(g, material?.color?.reduce((v, c) => v * 256 + Math.round(c * 255), 0) ?? steel)
     }
   } else illustrative(c.id, c.name)
-  await Bun.write(resolve(dir, 'thumbnails', c.id + '.png'), rasterize())
+  await Bun.write(resolve(dir, 'thumbnails', c.id + '.png'), rasterize(c.id))
 }
 console.log('Rendered', library.components.length)
 

@@ -1,3 +1,4 @@
+import { boardView } from './shop-views.js'
 import * as T from '../../../boundary/client/node_modules/three/build/three.module.js'
 import { OrbitControls } from '../../../boundary/client/node_modules/three/examples/jsm/controls/OrbitControls.js'
 import { GLTFLoader } from '../../../boundary/client/node_modules/three/examples/jsm/loaders/GLTFLoader.js'
@@ -34,7 +35,8 @@ function fit() {
 }
 function reset() {
   camera.zoom = 1
-  camera.position.set(-4, 4.8, -6)
+  const [x, y, z] = boardView(dialog.dataset.component) ?? [-4, 6, 4.8]
+  camera.position.set(x, z, -y)
   controls.target.set(0, 0, 0)
   controls.update()
   fit()
@@ -61,6 +63,7 @@ document.addEventListener('click', async (e) => {
   const button = e.target.closest('[data-cad]')
   if (!button) return
   const id = button.dataset.cad
+  dialog.dataset.component = id
   const path = '/cad/' + encodeURIComponent(id)
   dialog.querySelector('h2').textContent = button.dataset.title
   dialog.querySelector('form').action = '/open-component/' + encodeURIComponent(id)

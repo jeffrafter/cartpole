@@ -1,0 +1,66 @@
+{
+  "moteus-c1": {
+    "metrics": {
+      "riseMs": 122.0000000000001,
+      "settlingMs": 224.00000000000017,
+      "overshootPct": 1.0202499235704376,
+      "steadyError": 4.163336342344337e-17,
+      "dampingRatio": 0.8249378587997639
+    },
+    "passed": {
+      "riseMs": true,
+      "settlingMs": true,
+      "overshootPct": true,
+      "steadyError": true,
+      "dampingRatio": true
+    }
+  },
+  "robstride-02": {
+    "metrics": {
+      "riseMs": 122.0000000000001,
+      "settlingMs": 224.00000000000017,
+      "overshootPct": 1.0202499235704376,
+      "steadyError": 4.163336342344337e-17,
+      "dampingRatio": 0.8249378587997639
+    },
+    "passed": {
+      "riseMs": true,
+      "settlingMs": true,
+      "overshootPct": true,
+      "steadyError": true,
+      "dampingRatio": true
+    }
+  },
+  "robstride-03": {
+    "metrics": {
+      "riseMs": 122.0000000000001,
+      "settlingMs": 224.00000000000017,
+      "overshootPct": 1.0202499235704376,
+      "steadyError": 4.163336342344337e-17,
+      "dampingRatio": 0.8249378587997639
+    },
+    "passed": {
+      "riseMs": true,
+      "settlingMs": true,
+      "overshootPct": true,
+      "steadyError": true,
+      "dampingRatio": true
+    }
+  },
+  "robstride-05": {
+    "metrics": {
+      "riseMs": 122.0000000000001,
+      "settlingMs": 224.00000000000017,
+      "overshootPct": 1.0202499235704376,
+      "steadyError": 4.163336342344337e-17,
+      "dampingRatio": 0.8249378587997639
+    },
+    "passed": {
+      "riseMs": true,
+      "settlingMs": true,
+      "overshootPct": true,
+      "steadyError": true,
+      "dampingRatio": true
+    }
+  }
+}

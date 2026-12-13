@@ -3,11 +3,12 @@ import { resolve } from 'node:path'
 import { shop, asset } from './shop'
 // Offline fixture for the current boms/bom/cli API. The catalog describes
 // supplier packs. A listing says nothing about stock or the installed count.
-import { bySku, sources } from './package-contents'
+import { bySku, sources, motorFor } from './package-contents'
 import library from '../boundary/hardware/boundary-library.json'
+import orders from '../boundary/shop-orders.json'
 import catalog from '../boundary/bom-catalog.json'
 
-const parts = catalog.parts.map(({ supplier, sku, name, keywords }) => ({
+const parts = [...catalog.parts, ...orders].map(({ supplier, sku, name, keywords }) => ({
   name: '@' + supplier + '/' + sku,
   version: '0.1.0',
   description: name,
@@ -20,7 +21,7 @@ const parts = catalog.parts.map(({ supplier, sku, name, keywords }) => ({
           {
             supplier,
             sku,
-            url: 'https://www.amazon.com/dp/' + sku,
+            url: orders.find((row) => row.sku === sku)?.url ?? 'https://www.amazon.com/dp/' + sku,
           },
         ],
 }))
@@ -60,8 +61,8 @@ export function handleRegistry(request: Request) {
   const url = new URL(request.url)
   if (url.pathname.startsWith('/open-component/')) return openComponent(request)
   if (request.method !== 'GET') return new Response(null, { status: 405 })
-  if (url.pathname === '/shop-photos.js')
-    return new Response(Bun.file(resolve(import.meta.dir, 'shop-photos.js')), {
+  if (url.pathname === '/shop-photos.js' || url.pathname === '/shop-search.js')
+    return new Response(Bun.file(resolve(import.meta.dir, url.pathname.slice(1))), {
       headers: { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' },
     })
   if (url.pathname === '/api/components') {
@@ -69,7 +70,7 @@ export function handleRegistry(request: Request) {
     return Response.json(
       library.components
         .filter((c) => [c.name, c.id, ...c.keywords].join(' ').toLowerCase().includes(query))
-        .map((c) => ({ ...c, id: '@hardware/' + c.id, sources: sources('@hardware/' + c.id) }))
+        .map((c) => ({ ...c, motor:motorFor(c.id), id: '@hardware/' + c.id, sources: sources('@hardware/' + c.id) }))
     )
   }
   if (url.pathname === '/shop') return shop(url, parts)
@@ -83,7 +84,7 @@ export function handleRegistry(request: Request) {
     const words = (url.searchParams.get('q') ?? '').toLowerCase().split(/\s+/)
     return Response.json(
       parts.filter((p) => {
-        const text = [p.name, p.description, ...p.keywords].join(' ').toLowerCase()
+        const text = [p.name, p.description, ...p.keywords, ...(p.contents ?? []).flatMap((c) => [c.id, c.name])].join(' ').toLowerCase()
         return words.every((word) => text.includes(word))
       })
     )

@@ -1,0 +1,263 @@
+{
+  "robotName": "moteus-c1",
+  "dof": 1,
+  "training": false,
+  "omitGeometry": true,
+  "inertiaOrder": "xx xy xz yy yz zz",
+  "links": [
+    {
+      "name": "fixture",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "id": "fixture",
+      "settings": {
+        "baseLink": true,
+        "massKg": 1,
+        "includeVisual": false,
+        "collisionMode": "none",
+        "simulation": {
+          "comMm": [
+            0,
+            0,
+            0
+          ],
+          "inertia": [
+            0.01,
+            0,
+            0,
+            0.01,
+            0,
+            0.01
+          ]
+        }
+      },
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 1,
+      "comMeters": [
+        0,
+        0,
+        0
+      ],
+      "inertiaKgM2": [
+        0.01,
+        0,
+        0,
+        0.01,
+        0,
+        0.01
+      ]
+    },
+    {
+      "name": "load",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "id": "load",
+      "settings": {
+        "massKg": 1,
+        "includeVisual": false,
+        "collisionMode": "none",
+        "simulation": {
+          "controller": {
+            "preset": "moteus C1",
+            "firmware": "",
+            "mode": "position",
+            "observations": [
+              "position",
+              "velocity"
+            ],
+            "ranges": {
+              "kp": [
+                8,
+                12
+              ],
+              "kd": [
+                0.6,
+                0.84
+              ],
+              "latencyMs": [
+                0,
+                3
+              ],
+              "effortScale": [
+                0.9,
+                1
+              ]
+            },
+            "kp": 10,
+            "kd": 0.72,
+            "ki": 0,
+            "maxKp": 20,
+            "maxKd": 1.2,
+            "feedforward": 0,
+            "holdLimit": 0,
+            "effortScale": 1,
+            "speed": 4,
+            "acceleration": 40,
+            "jerk": 0,
+            "deadband": 0,
+            "backlash": 0,
+            "rateHz": 500,
+            "latencyMs": 0,
+            "filterMs": 0,
+            "watchdogMs": 100,
+            "derateStart": 0,
+            "derateStop": 0,
+            "testLoad": 0.02,
+            "stepSize": 0.1,
+            "overshootPct": 5,
+            "settlingMs": 500,
+            "riseMs": 250,
+            "steadyError": 0.005,
+            "dampingRatio": 0.8
+          },
+          "joint": "hinge",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "effort": 2,
+          "velocity": 4,
+          "comMm": [
+            0,
+            0,
+            0
+          ],
+          "inertia": [
+            0.015,
+            0,
+            0,
+            0.015,
+            0,
+            0.02
+          ],
+          "metadata": {
+            "description": "Synthetic bench load, simulation only",
+            "controller": "moteus-c1"
+          }
+        }
+      },
+      "parent": "fixture",
+      "jointName": "fixture_to_load",
+      "policy": {
+        "actions": [
+          "position"
+        ],
+        "observations": [
+          "position",
+          "velocity"
+        ],
+        "controller": {
+          "preset": "moteus C1",
+          "firmware": "",
+          "mode": "position",
+          "observations": [
+            "position",
+            "velocity"
+          ],
+          "ranges": {
+            "kp": [
+              8,
+              12
+            ],
+            "kd": [
+              0.6,
+              0.84
+            ],
+            "latencyMs": [
+              0,
+              3
+            ],
+            "effortScale": [
+              0.9,
+              1
+            ]
+          },
+          "kp": 10,
+          "kd": 0.72,
+          "ki": 0,
+          "maxKp": 20,
+          "maxKd": 1.2,
+          "feedforward": 0,
+          "holdLimit": 0,
+          "effortScale": 1,
+          "speed": 4,
+          "acceleration": 40,
+          "jerk": 0,
+          "deadband": 0,
+          "backlash": 0,
+          "rateHz": 500,
+          "latencyMs": 0,
+          "filterMs": 0,
+          "watchdogMs": 100,
+          "derateStart": 0,
+          "derateStop": 0,
+          "testLoad": 0.02,
+          "stepSize": 0.1,
+          "overshootPct": 5,
+          "settlingMs": 500,
+          "riseMs": 250,
+          "steadyError": 0.005,
+          "dampingRatio": 0.8
+        }
+      },
+      "kind": "hinge",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "effort": 2,
+      "velocity": 4,
+      "motor": true,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 1,
+      "comMeters": [
+        0,
+        0,
+        0
+      ],
+      "inertiaKgM2": [
+        0.015,
+        0,
+        0,
+        0.015,
+        0,
+        0.02
+      ]
+    }
+  ],
+  "warnings": []
+}

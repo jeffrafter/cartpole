@@ -25,7 +25,10 @@ for rec in json.loads((root / "boundary-library.json").read_text())["components"
     saved.export(
         str(out / (key + ".glb")),
         exportType="GLTF",
-        tolerance=0.025,
-        angularTolerance=0.13,
+        tolerance=0.09 if key == "mj5208" else 0.025,
+        angularTolerance=0.42 if key == "mj5208" else 0.13,
     )
     print(key, flush=True)
+
+import subprocess
+subprocess.run(["bun", str(Path(__file__).with_name("sync-motors.ts")), *sys.argv[1:]], check=True)

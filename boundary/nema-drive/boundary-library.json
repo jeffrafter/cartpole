@@ -1,0 +1,132 @@
+{
+  "name": "@local/nema-drive",
+  "version": "1.0.0",
+  "components": [
+    {
+      "file": "short-insert.bdy",
+      "name": "M4 short brass insert \u00b7 4.4 mm",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    },
+    {
+      "file": "bracket-bolt.bdy",
+      "name": "M4 \u00d7 7 bracket screw",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    },
+    {
+      "file": "rail-bolt.bdy",
+      "name": "M5 \u00d7 9 rail screw",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    },
+    {
+      "file": "clamp-bolt.bdy",
+      "name": "M4 \u00d7 12 clamp screw",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    },
+    {
+      "file": "idler-axle.bdy",
+      "name": "Idler shoulder screw",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    },
+    {
+      "file": "idler-spacer.bdy",
+      "name": "Idler spacer",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    },
+    {
+      "file": "idler-nut.bdy",
+      "name": "M3 idler lock nut",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    },
+    {
+      "file": "belt-run.bdy",
+      "name": "GT2 \u00b7 open belt between clamp jaws",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    },
+    {
+      "file": "roller-stop.bdy",
+      "name": "Roller microswitch \u00b7 carrier fit",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    },
+    {
+      "file": "heat-sink.bdy",
+      "name": "StepStick heat sink",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    },
+    {
+      "file": "capacitor.bdy",
+      "name": "Electrolytic capacitor",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    },
+    {
+      "file": "breadboard.bdy",
+      "name": "Solderless breadboard",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    },
+    {
+      "file": "esp-breakout.bdy",
+      "name": "ESP32 terminal breakout",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    },
+    {
+      "file": "magnet-seat.bdy",
+      "name": "Shaft cap \u00b7 magnet pocket",
+      "keywords": [
+        "cartpole",
+        "drive"
+      ],
+      "note": "Estimated fit \u00b7 verify against installed hardware"
+    }
+  ]
+}

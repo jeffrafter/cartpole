@@ -41,7 +41,9 @@ document.addEventListener('click', (e) => {
   strip.replaceChildren(
     ...links.map((item) => {
       const button = document.createElement('button')
-      button.append(item.querySelector('img').cloneNode())
+      const thumb = item.querySelector('img').cloneNode()
+      thumb.loading = 'eager'
+      button.append(thumb)
       return button
     })
   )

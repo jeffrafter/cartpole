@@ -1,0 +1,195 @@
+{
+  "name": "@local/cartpole-parts",
+  "version": "1.0.0",
+  "components": [
+    {
+      "file": "controller-bracket.bdy",
+      "name": "MC_DKB_11_20200417",
+      "keywords": [
+        "cartpole",
+        "controller-bracket"
+      ],
+      "note": "cart-pole-5.bdy"
+    },
+    {
+      "file": "moteus-r45.bdy",
+      "name": "20210124-moteus-controller-r45-mechanical",
+      "keywords": [
+        "cartpole",
+        "moteus-r45"
+      ],
+      "note": "cart-pole-5.bdy"
+    },
+    {
+      "file": "mj5208.bdy",
+      "name": "MJ5208",
+      "keywords": [
+        "cartpole",
+        "mj5208"
+      ],
+      "note": "cart-pole-5.bdy"
+    },
+    {
+      "file": "rail.bdy",
+      "name": "V-Slot 20x40x1000 Linear Rail",
+      "keywords": [
+        "cartpole",
+        "rail"
+      ],
+      "note": "cart-pole-5.bdy"
+    },
+    {
+      "file": "mini-v-gantry.bdy",
+      "name": "Mini V Gantry Kit",
+      "keywords": [
+        "cartpole",
+        "mini-v-gantry"
+      ],
+      "note": "cart-pole-5.bdy"
+    },
+    {
+      "file": "timing-pulley-mount.bdy",
+      "name": "Timing Pulley Mount",
+      "keywords": [
+        "cartpole",
+        "timing-pulley-mount"
+      ],
+      "note": "cart-pole-5.bdy"
+    },
+    {
+      "file": "gt2-16t.bdy",
+      "name": "GT2_16T Pulley",
+      "keywords": [
+        "cartpole",
+        "gt2-16t"
+      ],
+      "note": "cart-pole-5.bdy"
+    },
+    {
+      "file": "extrusion-cap.bdy",
+      "name": "Extrusion Cap",
+      "keywords": [
+        "cartpole",
+        "extrusion-cap"
+      ],
+      "note": "cart-pole-5.bdy"
+    },
+    {
+      "file": "motor-base.bdy",
+      "name": "Motor Mount Base",
+      "keywords": [
+        "cartpole",
+        "motor-base"
+      ],
+      "note": "cart-pole-5.bdy"
+    },
+    {
+      "file": "belt.bdy",
+      "name": "Belt",
+      "keywords": [
+        "cartpole",
+        "belt"
+      ],
+      "note": "cart-pole-5.bdy"
+    },
+    {
+      "file": "outer-cap.bdy",
+      "name": "Outer Extrusion Cap",
+      "keywords": [
+        "cartpole",
+        "outer-cap"
+      ],
+      "note": "cart-pole-5.bdy"
+    },
+    {
+      "file": "cart-base-v5.bdy",
+      "name": "Cart base · v5 alternative",
+      "keywords": [
+        "cartpole",
+        "cart-base-v5"
+      ],
+      "note": "cart-pole-5.bdy"
+    },
+    {
+      "file": "cart-base.bdy",
+      "name": "Cart Base",
+      "keywords": [
+        "cartpole",
+        "cart-base"
+      ],
+      "note": "cart.bdy"
+    },
+    {
+      "file": "bearing-mount.bdy",
+      "name": "Bearing Mount",
+      "keywords": [
+        "cartpole",
+        "bearing-mount"
+      ],
+      "note": "cart.bdy"
+    },
+    {
+      "file": "end-stop-mount.bdy",
+      "name": "end stop mount",
+      "keywords": [
+        "cartpole",
+        "end-stop-mount"
+      ],
+      "note": "end-stop-mount.bdy"
+    },
+    {
+      "file": "pole-cap.bdy",
+      "name": "pole cap",
+      "keywords": [
+        "cartpole",
+        "pole-cap"
+      ],
+      "note": "pole-cap.bdy"
+    },
+    {
+      "file": "pole-cap-short.bdy",
+      "name": "pole cap short",
+      "keywords": [
+        "cartpole",
+        "pole-cap-short"
+      ],
+      "note": "pole-cap-short.bdy"
+    },
+    {
+      "file": "pole-mount.bdy",
+      "name": "pole mount",
+      "keywords": [
+        "cartpole",
+        "pole-mount"
+      ],
+      "note": "pole-mount.bdy"
+    },
+    {
+      "file": "pole-lead-weight-mount.bdy",
+      "name": "pole lead weight mount",
+      "keywords": [
+        "cartpole",
+        "pole-lead-weight-mount"
+      ],
+      "note": "pole-lead-weight-mount.bdy"
+    },
+    {
+      "file": "three-hole-bearing-test.bdy",
+      "name": "three hole bearing test",
+      "keywords": [
+        "cartpole",
+        "three-hole-bearing-test"
+      ],
+      "note": "three-hole-bearing-test.bdy"
+    },
+    {
+      "file": "pole-weight.bdy",
+      "name": "Bored pole weight holder",
+      "keywords": [
+        "cartpole",
+        "pole-weight"
+      ],
+      "note": "pole-lead-weight.step"
+    }
+  ]
+}

@@ -1,0 +1,1502 @@
+<?xml version="1.0"?>
+<robot name="Cartpole">
+  <link name="Seekliny_black_anodized_2040">
+    <inertial>
+      <origin xyz="1.7763568394002505e-18 -1.5987211554602256e-17 0.5" rpy="0 0 0" />
+      <mass value="0.810113888" />
+      <inertia ixx="0.067639545" ixy="0" ixz="0" iyy="0.067542715" iyz="-8.10473718142047e-18" izz="0.000163278" />
+    </inertial>
+  </link>
+  <link name="Cart_Base">
+    <inertial>
+      <origin xyz="1.7010730601896285e-11 0.00441766 0.010377222" rpy="0 0 0" />
+      <mass value="0.036523588" />
+      <inertia ixx="0.000015137" ixy="1.3985716453487088e-16" ixz="7.159694851362689e-14" iyy="0.000022536" iyz="-3.120780423140364e-8" izz="0.000007927" />
+    </inertial>
+  </link>
+  <joint name="Cart_travel" type="prismatic">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Cart_Base" />
+    <origin xyz="9.947598300641403e-17 -0.0355 0.5" rpy="0 -1.570796306 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.35" upper="0.35" effort="10" velocity="1" />
+  </joint>
+  <link name="Bearing_Mount">
+    <inertial>
+      <origin xyz="1.950201877747304e-7 -0.026234014 0.000192582" rpy="0 0 0" />
+      <mass value="0.118350556" />
+      <inertia ixx="0.000050661" ixy="2.600273788652146e-10" ixz="-1.6785393512761618e-11" iyy="0.000055258" iyz="-5.734450262177309e-7" izz="0.000051337" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bearing_Mount" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Bearing_Mount" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="Outer_608_bearing">
+    <inertial>
+      <origin xyz="-9.012204316150018e-13 -9.328254185863212e-13 0.0035" rpy="0 0 0" />
+      <mass value="0.012617345" />
+      <inertia ixx="5.081592515252484e-7" ixy="3.1549067008745257e-17" ixz="2.2585038356202488e-17" iyy="5.081592513010984e-7" iyz="-1.876797896398642e-17" izz="9.13629154159651e-7" />
+    </inertial>
+  </link>
+  <joint name="Mount_Outer_608_bearing" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Outer_608_bearing" />
+    <origin xyz="0 -0.05 0" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Inner_608_bearing">
+    <inertial>
+      <origin xyz="-9.012204316150018e-13 -9.328254185863212e-13 0.0035" rpy="0 0 0" />
+      <mass value="0.012617345" />
+      <inertia ixx="5.081592515252484e-7" ixy="3.1549067008745257e-17" ixz="2.2585038356202488e-17" iyy="5.081592513010984e-7" iyz="-1.876797896398642e-17" izz="9.13629154159651e-7" />
+    </inertial>
+  </link>
+  <joint name="Mount_Inner_608_bearing" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Inner_608_bearing" />
+    <origin xyz="0 -0.027 0" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Pivot_shaft_150_mm_stock">
+    <inertial>
+      <origin xyz="-2.785327524179593e-15 2.0877904491424532e-15 0.075" rpy="0 0 0" />
+      <mass value="0.059065623" />
+      <inertia ixx="0.00011096" ixy="0" ixz="-1.179486912066348e-17" iyy="0.00011096" iyz="5.998182721524521e-18" izz="4.7155443689761316e-7" />
+    </inertial>
+  </link>
+  <joint name="Pole_pivot" type="continuous">
+    <parent link="Cart_Base" />
+    <child link="Pivot_shaft_150_mm_stock" />
+    <origin xyz="0 -0.01 0" rpy="1.570796327 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit effort="1" velocity="1" />
+  </joint>
+  <link name="Pole_clamp">
+    <inertial>
+      <origin xyz="0.000456041 0.007199753 0.006918352" rpy="0 0 0" />
+      <mass value="0.009265391" />
+      <inertia ixx="0.000001116" ixy="-3.350849941130975e-8" ixz="-2.050974142628142e-9" iyy="6.588476065498948e-7" iyz="-1.4235420087118419e-9" izz="0.000001385" />
+    </inertial>
+  </link>
+  <joint name="Mount_Pole_clamp" type="fixed">
+    <parent link="Pivot_shaft_150_mm_stock" />
+    <child link="Pole_clamp" />
+    <origin xyz="0.007 0.007 0.138375" rpy="0 1.570796306 0" />
+  </joint>
+  <link name="Carbon_tube_600_mm_stock">
+    <inertial>
+      <origin xyz="-3.5260683262094973e-16 1.0603060666511174e-15 0.300000001" rpy="0 0 0" />
+      <mass value="0.021067959" />
+      <inertia ixx="0.000632034" ixy="0" ixz="3.42985423950178e-18" iyy="0.000632034" iyz="1.2150572175465401e-17" izz="2.6283412985325734e-7" />
+    </inertial>
+  </link>
+  <joint name="Mount_Carbon_tube_600_mm_stock" type="fixed">
+    <parent link="Pivot_shaft_150_mm_stock" />
+    <child link="Carbon_tube_600_mm_stock" />
+    <origin xyz="0 -0.0041 0.1383" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Bored_pole_weight_holder">
+    <inertial>
+      <origin xyz="-0.000018484 -0.02105 7.261381398393497e-10" rpy="0 0 0" />
+      <mass value="0.030343713" />
+      <inertia ixx="0.000013204" ixy="1.6010123627088743e-15" ixz="2.0928609456256654e-15" iyy="0.000009805" iyz="0" izz="0.000005551" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bored_pole_weight_holder" type="fixed">
+    <parent link="Pivot_shaft_150_mm_stock" />
+    <child link="Bored_pole_weight_holder" />
+    <origin xyz="0 -0.5721 0.11725" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Inner_lock_collar">
+    <inertial>
+      <origin xyz="5.761175500218485e-9 0.00004491 0.003500005" rpy="0 0 0" />
+      <mass value="0.005590732" />
+      <inertia ixx="1.1254561143027922e-7" ixy="1.589828578158811e-13" ixz="-3.4026896832081476e-14" iyy="1.1394848764859413e-7" iyz="1.3742478515609157e-13" izz="1.8121711181922325e-7" />
+    </inertial>
+  </link>
+  <joint name="Mount_Inner_lock_collar" type="fixed">
+    <parent link="Pivot_shaft_150_mm_stock" />
+    <child link="Inner_lock_collar" />
+    <origin xyz="0 -3.552713678800501e-18 0.01" rpy="3.141592654 0 0" />
+  </joint>
+  <link name="Outer_lock_collar">
+    <inertial>
+      <origin xyz="5.761175500218485e-9 0.00004491 0.003500005" rpy="0 0 0" />
+      <mass value="0.005590732" />
+      <inertia ixx="1.1254561143027922e-7" ixy="1.589828578158811e-13" ixz="-3.4026896832081476e-14" iyy="1.1394848764859413e-7" iyz="1.3742478515609157e-13" izz="1.8121711181922325e-7" />
+    </inertial>
+  </link>
+  <joint name="Mount_Outer_lock_collar" type="fixed">
+    <parent link="Pivot_shaft_150_mm_stock" />
+    <child link="Outer_lock_collar" />
+    <origin xyz="0 -1.0658141036401503e-17 0.047" rpy="3.141592654 0 0" />
+  </joint>
+  <link name="Pivot_magnet_cap">
+    <inertial>
+      <origin xyz="2.3846702390528663e-13 5.801637708395353e-13 0.002666779" rpy="0 0 0" />
+      <mass value="0.000710027" />
+      <inertia ixx="1.2213760522906372e-8" ixy="0" ixz="0" iyy="1.2213760083525385e-8" iyz="0" izz="2.1449478307232233e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Pivot_magnet_cap" type="fixed">
+    <parent link="Pivot_shaft_150_mm_stock" />
+    <child link="Pivot_magnet_cap" />
+    <origin xyz="0 -3.552713678800501e-18 0.003" rpy="3.141592654 0 0" />
+  </joint>
+  <link name="AS5600_press-fit_magnet">
+    <inertial>
+      <origin xyz="2.4500401707427955e-14 3.0849021618069214e-14 0.001" rpy="0 0 0" />
+      <mass value="0.000293204" />
+      <inertia ixx="5.534015045395827e-10" ixy="0" ixz="0" iyy="5.534015158685562e-10" iyz="0" izz="9.122482306937419e-10" />
+    </inertial>
+  </link>
+  <joint name="Mount_AS5600_press-fit_magnet" type="fixed">
+    <parent link="Pivot_shaft_150_mm_stock" />
+    <child link="AS5600_press-fit_magnet" />
+    <origin xyz="0 0 0" rpy="3.141592654 0 0" />
+  </joint>
+  <link name="Ballast_oz_1">
+    <inertial>
+      <origin xyz="-1.7763568394002505e-18 0 0.001937075" rpy="0 0 0" />
+      <mass value="0.00708738" />
+      <inertia ixx="9.320413647304503e-8" ixy="0" ixz="0" iyy="2.2357846306085146e-7" iyz="0" izz="2.988299632355041e-7" />
+    </inertial>
+  </link>
+  <joint name="Mount_Ballast_oz_1" type="fixed">
+    <parent link="Pivot_shaft_150_mm_stock" />
+    <child link="Ballast_oz_1" />
+    <origin xyz="0 -0.585725 0.15085" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Ballast_oz_2">
+    <inertial>
+      <origin xyz="-1.7763568394002505e-18 0 0.001937075" rpy="0 0 0" />
+      <mass value="0.00708738" />
+      <inertia ixx="9.320413647304503e-8" ixy="0" ixz="0" iyy="2.2357846306085146e-7" iyz="0" izz="2.988299632355041e-7" />
+    </inertial>
+  </link>
+  <joint name="Mount_Ballast_oz_2" type="fixed">
+    <parent link="Pivot_shaft_150_mm_stock" />
+    <child link="Ballast_oz_2" />
+    <origin xyz="0 -0.579725 0.15085" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Ballast_oz_3">
+    <inertial>
+      <origin xyz="-1.7763568394002505e-18 0 0.001937075" rpy="0 0 0" />
+      <mass value="0.00708738" />
+      <inertia ixx="9.320413647304503e-8" ixy="0" ixz="0" iyy="2.2357846306085146e-7" iyz="0" izz="2.988299632355041e-7" />
+    </inertial>
+  </link>
+  <joint name="Mount_Ballast_oz_3" type="fixed">
+    <parent link="Pivot_shaft_150_mm_stock" />
+    <child link="Ballast_oz_3" />
+    <origin xyz="0 -0.573725 0.15085" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Ballast_oz_4">
+    <inertial>
+      <origin xyz="-1.7763568394002505e-18 0 0.001937075" rpy="0 0 0" />
+      <mass value="0.00708738" />
+      <inertia ixx="9.320413647304503e-8" ixy="0" ixz="0" iyy="2.2357846306085146e-7" iyz="0" izz="2.988299632355041e-7" />
+    </inertial>
+  </link>
+  <joint name="Mount_Ballast_oz_4" type="fixed">
+    <parent link="Pivot_shaft_150_mm_stock" />
+    <child link="Ballast_oz_4" />
+    <origin xyz="0 -0.567725 0.15085" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Ballast_oz_5">
+    <inertial>
+      <origin xyz="-1.7763568394002505e-18 0 0.001937075" rpy="0 0 0" />
+      <mass value="0.00708738" />
+      <inertia ixx="9.320413647304503e-8" ixy="0" ixz="0" iyy="2.2357846306085146e-7" iyz="0" izz="2.988299632355041e-7" />
+    </inertial>
+  </link>
+  <joint name="Mount_Ballast_oz_5" type="fixed">
+    <parent link="Pivot_shaft_150_mm_stock" />
+    <child link="Ballast_oz_5" />
+    <origin xyz="0 -0.561725 0.15085" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="QWORK_mini_V-wheel_carriage">
+    <inertial>
+      <origin xyz="0.000186543 -3.1153213342349774e-13 0.007881094" rpy="0 0 0" />
+      <mass value="0.05885988" />
+      <inertia ixx="0.000015598" ixy="1.8578373171877852e-16" ixz="4.073283227483397e-8" iyy="0.000015973" iyz="7.37580904189901e-17" izz="0.000025916" />
+    </inertial>
+  </link>
+  <joint name="Mount_QWORK_mini_V-wheel_carriage" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="QWORK_mini_V-wheel_carriage" />
+    <origin xyz="0 0.009 0" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Bearing_block_threaded_insert">
+    <inertial>
+      <origin xyz="-1.6488144183313125e-14 -1.141975347637661e-13 0.004337233" rpy="0 0 0" />
+      <mass value="0.000949166" />
+      <inertia ixx="7.733943343950199e-9" ixy="0" ixz="0" iyy="7.733943391738856e-9" iyz="0" izz="5.975302577697546e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bearing_block_threaded_insert" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Bearing_block_threaded_insert" />
+    <origin xyz="-0.015 0 -0.01516" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Bearing_block_M4_bolt">
+    <inertial>
+      <origin xyz="3.8269387658829145e-14 7.074845907087494e-14 0.019483491" rpy="0 0 0" />
+      <mass value="0.00401045" />
+      <inertia ixx="4.5046766005450934e-7" ixy="0" ixz="-1.2300282004172732e-18" iyy="4.5046765990998514e-7" iyz="-3.917439970438738e-18" izz="1.301384605861053e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bearing_block_M4_bolt" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Bearing_block_M4_bolt" />
+    <origin xyz="-0.015 0.005 -0.01516" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Bearing_block_threaded_insert_2">
+    <inertial>
+      <origin xyz="-1.6488144183313125e-14 -1.141975347637661e-13 0.004337233" rpy="0 0 0" />
+      <mass value="0.000949166" />
+      <inertia ixx="7.733943343950199e-9" ixy="0" ixz="0" iyy="7.733943391738856e-9" iyz="0" izz="5.975302577697546e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bearing_block_threaded_insert_2" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Bearing_block_threaded_insert_2" />
+    <origin xyz="-0.015 0 0.01595" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Bearing_block_M4_bolt_2">
+    <inertial>
+      <origin xyz="3.8269387658829145e-14 7.074845907087494e-14 0.019483491" rpy="0 0 0" />
+      <mass value="0.00401045" />
+      <inertia ixx="4.5046766005450934e-7" ixy="0" ixz="-1.2300282004172732e-18" iyy="4.5046765990998514e-7" iyz="-3.917439970438738e-18" izz="1.301384605861053e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bearing_block_M4_bolt_2" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Bearing_block_M4_bolt_2" />
+    <origin xyz="-0.015 0.005 0.01595" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Bearing_block_threaded_insert_3">
+    <inertial>
+      <origin xyz="-1.6488144183313125e-14 -1.141975347637661e-13 0.004337233" rpy="0 0 0" />
+      <mass value="0.000949166" />
+      <inertia ixx="7.733943343950199e-9" ixy="0" ixz="0" iyy="7.733943391738856e-9" iyz="0" izz="5.975302577697546e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bearing_block_threaded_insert_3" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Bearing_block_threaded_insert_3" />
+    <origin xyz="0.015 0 -0.01516" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Bearing_block_M4_bolt_3">
+    <inertial>
+      <origin xyz="3.8269387658829145e-14 7.074845907087494e-14 0.019483491" rpy="0 0 0" />
+      <mass value="0.00401045" />
+      <inertia ixx="4.5046766005450934e-7" ixy="0" ixz="-1.2300282004172732e-18" iyy="4.5046765990998514e-7" iyz="-3.917439970438738e-18" izz="1.301384605861053e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bearing_block_M4_bolt_3" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Bearing_block_M4_bolt_3" />
+    <origin xyz="0.015 0.005 -0.01516" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Bearing_block_threaded_insert_4">
+    <inertial>
+      <origin xyz="-1.6488144183313125e-14 -1.141975347637661e-13 0.004337233" rpy="0 0 0" />
+      <mass value="0.000949166" />
+      <inertia ixx="7.733943343950199e-9" ixy="0" ixz="0" iyy="7.733943391738856e-9" iyz="0" izz="5.975302577697546e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bearing_block_threaded_insert_4" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Bearing_block_threaded_insert_4" />
+    <origin xyz="0.015 0 0.01595" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Bearing_block_M4_bolt_4">
+    <inertial>
+      <origin xyz="3.8269387658829145e-14 7.074845907087494e-14 0.019483491" rpy="0 0 0" />
+      <mass value="0.00401045" />
+      <inertia ixx="4.5046766005450934e-7" ixy="0" ixz="-1.2300282004172732e-18" iyy="4.5046765990998514e-7" iyz="-3.917439970438738e-18" izz="1.301384605861053e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bearing_block_M4_bolt_4" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Bearing_block_M4_bolt_4" />
+    <origin xyz="0.015 0.005 0.01595" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Rear_plate_threaded_insert">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Rear_plate_threaded_insert" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Rear_plate_threaded_insert" />
+    <origin xyz="-0.01 0.009 0" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Gantry_rear_bolt">
+    <inertial>
+      <origin xyz="-5.270450742500543e-15 -7.238618147912678e-14 0.008589762" rpy="0 0 0" />
+      <mass value="0.002041387" />
+      <inertia ixx="3.8075340449002495e-8" ixy="0" ixz="0" iyy="3.8075340323450196e-8" iyz="0" izz="9.083414218401717e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Gantry_rear_bolt" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Gantry_rear_bolt" />
+    <origin xyz="-0.01 0.005 0" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Rear_plate_threaded_insert_2">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Rear_plate_threaded_insert_2" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Rear_plate_threaded_insert_2" />
+    <origin xyz="0.01 0.009 0" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Gantry_rear_bolt_2">
+    <inertial>
+      <origin xyz="-5.270450742500543e-15 -7.238618147912678e-14 0.008589762" rpy="0 0 0" />
+      <mass value="0.002041387" />
+      <inertia ixx="3.8075340449002495e-8" ixy="0" ixz="0" iyy="3.8075340323450196e-8" iyz="0" izz="9.083414218401717e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Gantry_rear_bolt_2" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Gantry_rear_bolt_2" />
+    <origin xyz="0.01 0.005 0" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Rear_plate_threaded_insert_3">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Rear_plate_threaded_insert_3" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Rear_plate_threaded_insert_3" />
+    <origin xyz="0 0.009 -0.01" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Gantry_rear_bolt_3">
+    <inertial>
+      <origin xyz="-5.270450742500543e-15 -7.238618147912678e-14 0.008589762" rpy="0 0 0" />
+      <mass value="0.002041387" />
+      <inertia ixx="3.8075340449002495e-8" ixy="0" ixz="0" iyy="3.8075340323450196e-8" iyz="0" izz="9.083414218401717e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Gantry_rear_bolt_3" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Gantry_rear_bolt_3" />
+    <origin xyz="0 0.005 -0.01" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="Rear_plate_threaded_insert_4">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Rear_plate_threaded_insert_4" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Rear_plate_threaded_insert_4" />
+    <origin xyz="0 0.009 0.01" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Gantry_rear_bolt_4">
+    <inertial>
+      <origin xyz="-5.270450742500543e-15 -7.238618147912678e-14 0.008589762" rpy="0 0 0" />
+      <mass value="0.002041387" />
+      <inertia ixx="3.8075340449002495e-8" ixy="0" ixz="0" iyy="3.8075340323450196e-8" iyz="0" izz="9.083414218401717e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Gantry_rear_bolt_4" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Gantry_rear_bolt_4" />
+    <origin xyz="0 0.005 0.01" rpy="-1.570796327 0 0" />
+  </joint>
+  <link name="AS5600_pivot_encoder">
+    <inertial>
+      <origin xyz="-0.000013237 9.769962616701377e-18 0.000842379" rpy="0 0 0" />
+      <mass value="0.001529354" />
+      <inertia ixx="6.55433685574756e-8" ixy="0" ixz="-2.3411432659486756e-12" iyy="6.369207933984859e-8" iyz="0" izz="1.2844648024147e-7" />
+    </inertial>
+  </link>
+  <joint name="Mount_AS5600_pivot_encoder" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="AS5600_pivot_encoder" />
+    <origin xyz="0 -0.004 0" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Encoder_post_screw">
+    <inertial>
+      <origin xyz="6.245715384878281e-10 -1.8450639687650917e-14 0.007233599" rpy="0 0 0" />
+      <mass value="0.000582655" />
+      <inertia ixx="6.765380688986564e-9" ixy="-4.230005264973503e-15" ixz="-1.584521605526437e-15" iyy="6.765411568654639e-9" iyz="0" izz="1.0508109205919604e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Encoder_post_screw" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Encoder_post_screw" />
+    <origin xyz="-0.0075 0.0044 -0.0075" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Encoder_post_screw_2">
+    <inertial>
+      <origin xyz="6.245715384878281e-10 -1.8450639687650917e-14 0.007233599" rpy="0 0 0" />
+      <mass value="0.000582655" />
+      <inertia ixx="6.765380688986564e-9" ixy="-4.230005264973503e-15" ixz="-1.584521605526437e-15" iyy="6.765411568654639e-9" iyz="0" izz="1.0508109205919604e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Encoder_post_screw_2" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Encoder_post_screw_2" />
+    <origin xyz="-0.0075 0.0044 0.0075" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Encoder_post_screw_3">
+    <inertial>
+      <origin xyz="6.245715384878281e-10 -1.8450639687650917e-14 0.007233599" rpy="0 0 0" />
+      <mass value="0.000582655" />
+      <inertia ixx="6.765380688986564e-9" ixy="-4.230005264973503e-15" ixz="-1.584521605526437e-15" iyy="6.765411568654639e-9" iyz="0" izz="1.0508109205919604e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Encoder_post_screw_3" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Encoder_post_screw_3" />
+    <origin xyz="0.0075 0.0044 -0.0075" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Encoder_post_screw_4">
+    <inertial>
+      <origin xyz="6.245715384878281e-10 -1.8450639687650917e-14 0.007233599" rpy="0 0 0" />
+      <mass value="0.000582655" />
+      <inertia ixx="6.765380688986564e-9" ixy="-4.230005264973503e-15" ixz="-1.584521605526437e-15" iyy="6.765411568654639e-9" iyz="0" izz="1.0508109205919604e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Encoder_post_screw_4" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Encoder_post_screw_4" />
+    <origin xyz="0.0075 0.0044 0.0075" rpy="1.570796327 0 0" />
+  </joint>
+  <link name="Cart_clamp_insert">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Cart_clamp_insert" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="Cart_clamp_insert" />
+    <origin xyz="0 0.0045 0.0406" rpy="0 0 0" />
+  </joint>
+  <link name="GT2_lower_clamp_jaw">
+    <inertial>
+      <origin xyz="7.709388682997087e-15 -5.505818023721076e-15 0.001147093" rpy="0 0 0" />
+      <mass value="0.000774642" />
+      <inertia ixx="5.769037482914448e-9" ixy="0" ixz="0" iyy="1.1237609073603757e-7" iyz="0" izz="1.1741397731209358e-7" />
+    </inertial>
+  </link>
+  <joint name="Mount_GT2_lower_clamp_jaw" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="GT2_lower_clamp_jaw" />
+    <origin xyz="0 0.0045 0.045" rpy="0 0 0" />
+  </joint>
+  <link name="GT2_upper_clamp_jaw">
+    <inertial>
+      <origin xyz="7.709388682997087e-15 -5.505818023721076e-15 0.001147093" rpy="0 0 0" />
+      <mass value="0.000774642" />
+      <inertia ixx="5.769037482914448e-9" ixy="0" ixz="0" iyy="1.1237609073603757e-7" iyz="0" izz="1.1741397731209358e-7" />
+    </inertial>
+  </link>
+  <joint name="Mount_GT2_upper_clamp_jaw" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="GT2_upper_clamp_jaw" />
+    <origin xyz="0 0.0045 0.0509" rpy="3.141592654 0 0" />
+  </joint>
+  <link name="GT2_center_screw">
+    <inertial>
+      <origin xyz="-5.270450742500543e-15 -7.238618147912678e-14 0.008589762" rpy="0 0 0" />
+      <mass value="0.002041387" />
+      <inertia ixx="3.8075340449002495e-8" ixy="0" ixz="0" iyy="3.8075340323450196e-8" iyz="0" izz="9.083414218401717e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_GT2_center_screw" type="fixed">
+    <parent link="Cart_Base" />
+    <child link="GT2_center_screw" />
+    <origin xyz="0 0.0045 0.0409" rpy="0 0 0" />
+  </joint>
+  <link name="Return_mounting_plate">
+    <inertial>
+      <origin xyz="0.000134187 -1.2805178906205585e-7 0.959400539" rpy="0 0 0" />
+      <mass value="0.072414065" />
+      <inertia ixx="0.000071803" ixy="-1.1947352558665083e-10" ixz="2.241672751594642e-7" iyy="0.000059157" iyz="-3.559808411041961e-10" izz="0.000029871" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_mounting_plate" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_mounting_plate" />
+    <origin xyz="2.1316282072803005e-16 0 0.995" rpy="3.141592654 0 0" />
+  </joint>
+  <link name="Return_stop_carrier">
+    <inertial>
+      <origin xyz="-0.00021768 1.6342482922482304e-16 0.015067921" rpy="0 0 0" />
+      <mass value="0.023743059" />
+      <inertia ixx="0.000010233" ixy="0" ixz="7.734384136976675e-8" iyy="0.000004832" iyz="0" izz="0.000008942" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_stop_carrier" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_stop_carrier" />
+    <origin xyz="0.015 0 0.11" rpy="0 1.570796306 0" />
+  </joint>
+  <link name="Return_NEMA_17_bracket">
+    <inertial>
+      <origin xyz="-4.6185277824406516e-17 -0.017134632 -0.010736612" rpy="0 0 0" />
+      <mass value="0.013772382" />
+      <inertia ixx="0.000006711" ixy="0" ixz="0" iyy="0.000006837" iyz="-0.000001869" izz="0.000006711" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_NEMA_17_bracket" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_NEMA_17_bracket" />
+    <origin xyz="-0.045 -0.02 0.041" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="Return_slot_nut">
+    <inertial>
+      <origin xyz="-4.9549419429695265e-9 6.661338147750939e-18 0.001930635" rpy="0 0 0" />
+      <mass value="0.00012627" />
+      <inertia ixx="6.578723744387194e-10" ixy="0" ixz="-1.9787150063247337e-16" iyy="1.3216453762387704e-9" iyz="0" izz="1.6655876702340179e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_slot_nut" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_slot_nut" />
+    <origin xyz="-0.0056 -0.01 0.074" rpy="-1.570796327 0 1.570796327" />
+  </joint>
+  <link name="Return_rail_washer">
+    <inertial>
+      <origin xyz="2.2632207219430711e-13 1.7116453992844995e-13 0.0005" rpy="0 0 0" />
+      <mass value="0.000056195" />
+      <inertia ixx="4.534275713178607e-10" ixy="0" ixz="0" iyy="4.534275831313426e-10" iyz="0" izz="8.975402073081511e-10" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_rail_washer" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_rail_washer" />
+    <origin xyz="-0.015 -0.01 0.074" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_rail_screw">
+    <inertial>
+      <origin xyz="1.3894440176187573e-10 -8.764905671218842e-14 0.007631787" rpy="0 0 0" />
+      <mass value="0.00267561" />
+      <inertia ixx="4.625669727551018e-8" ixy="0" ixz="-1.0198793243413061e-15" iyy="4.6256697795371145e-8" iyz="0" izz="1.68176835271173e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_rail_screw" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_rail_screw" />
+    <origin xyz="-0.006 -0.01 0.074" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_slot_nut_2">
+    <inertial>
+      <origin xyz="-4.9549419429695265e-9 6.661338147750939e-18 0.001930635" rpy="0 0 0" />
+      <mass value="0.00012627" />
+      <inertia ixx="6.578723744387194e-10" ixy="0" ixz="-1.9787150063247337e-16" iyy="1.3216453762387704e-9" iyz="0" izz="1.6655876702340179e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_slot_nut_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_slot_nut_2" />
+    <origin xyz="-0.0056 -0.01 0.102" rpy="-1.570796327 0 1.570796327" />
+  </joint>
+  <link name="Return_rail_washer_2">
+    <inertial>
+      <origin xyz="2.2632207219430711e-13 1.7116453992844995e-13 0.0005" rpy="0 0 0" />
+      <mass value="0.000056195" />
+      <inertia ixx="4.534275713178607e-10" ixy="0" ixz="0" iyy="4.534275831313426e-10" iyz="0" izz="8.975402073081511e-10" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_rail_washer_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_rail_washer_2" />
+    <origin xyz="-0.015 -0.01 0.102" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_rail_screw_2">
+    <inertial>
+      <origin xyz="1.3894440176187573e-10 -8.764905671218842e-14 0.007631787" rpy="0 0 0" />
+      <mass value="0.00267561" />
+      <inertia ixx="4.625669727551018e-8" ixy="0" ixz="-1.0198793243413061e-15" iyy="4.6256697795371145e-8" iyz="0" izz="1.68176835271173e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_rail_screw_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_rail_screw_2" />
+    <origin xyz="-0.006 -0.01 0.102" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_foot_insert">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_foot_insert" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_foot_insert" />
+    <origin xyz="-0.0106 -0.01 0.026" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_foot_screw">
+    <inertial>
+      <origin xyz="-5.839329020318474e-15 -8.011377799777867e-14 0.007395439" rpy="0 0 0" />
+      <mass value="0.00184448" />
+      <inertia ixx="2.5399284502501574e-8" ixy="0" ixz="0" iyy="2.539928437869389e-8" iyz="0" izz="8.690371027163933e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_foot_screw" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_foot_screw" />
+    <origin xyz="-0.01 -0.01 0.026" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_foot_insert_2">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_foot_insert_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_foot_insert_2" />
+    <origin xyz="-0.0106 -0.01 0.056" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_foot_screw_2">
+    <inertial>
+      <origin xyz="-5.839329020318474e-15 -8.011377799777867e-14 0.007395439" rpy="0 0 0" />
+      <mass value="0.00184448" />
+      <inertia ixx="2.5399284502501574e-8" ixy="0" ixz="0" iyy="2.539928437869389e-8" iyz="0" izz="8.690371027163933e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_foot_screw_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_foot_screw_2" />
+    <origin xyz="-0.01 -0.01 0.056" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_underside_insert">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_underside_insert" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_underside_insert" />
+    <origin xyz="0.015 -0.01 0.0285" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_underside_insert_2">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_underside_insert_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_underside_insert_2" />
+    <origin xyz="0.015 -0.01 0.0044" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_slot_nut_3">
+    <inertial>
+      <origin xyz="-4.9549419429695265e-9 6.661338147750939e-18 0.001930635" rpy="0 0 0" />
+      <mass value="0.00012627" />
+      <inertia ixx="6.578723744387194e-10" ixy="0" ixz="-1.9787150063247337e-16" iyy="1.3216453762387704e-9" iyz="0" izz="1.6655876702340179e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_slot_nut_3" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_slot_nut_3" />
+    <origin xyz="-0.0056 0.01 0.074" rpy="-1.570796327 0 1.570796327" />
+  </joint>
+  <link name="Return_rail_washer_3">
+    <inertial>
+      <origin xyz="2.2632207219430711e-13 1.7116453992844995e-13 0.0005" rpy="0 0 0" />
+      <mass value="0.000056195" />
+      <inertia ixx="4.534275713178607e-10" ixy="0" ixz="0" iyy="4.534275831313426e-10" iyz="0" izz="8.975402073081511e-10" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_rail_washer_3" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_rail_washer_3" />
+    <origin xyz="-0.015 0.01 0.074" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_rail_screw_3">
+    <inertial>
+      <origin xyz="1.3894440176187573e-10 -8.764905671218842e-14 0.007631787" rpy="0 0 0" />
+      <mass value="0.00267561" />
+      <inertia ixx="4.625669727551018e-8" ixy="0" ixz="-1.0198793243413061e-15" iyy="4.6256697795371145e-8" iyz="0" izz="1.68176835271173e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_rail_screw_3" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_rail_screw_3" />
+    <origin xyz="-0.006 0.01 0.074" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_slot_nut_4">
+    <inertial>
+      <origin xyz="-4.9549419429695265e-9 6.661338147750939e-18 0.001930635" rpy="0 0 0" />
+      <mass value="0.00012627" />
+      <inertia ixx="6.578723744387194e-10" ixy="0" ixz="-1.9787150063247337e-16" iyy="1.3216453762387704e-9" iyz="0" izz="1.6655876702340179e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_slot_nut_4" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_slot_nut_4" />
+    <origin xyz="-0.0056 0.01 0.102" rpy="-1.570796327 0 1.570796327" />
+  </joint>
+  <link name="Return_rail_washer_4">
+    <inertial>
+      <origin xyz="2.2632207219430711e-13 1.7116453992844995e-13 0.0005" rpy="0 0 0" />
+      <mass value="0.000056195" />
+      <inertia ixx="4.534275713178607e-10" ixy="0" ixz="0" iyy="4.534275831313426e-10" iyz="0" izz="8.975402073081511e-10" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_rail_washer_4" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_rail_washer_4" />
+    <origin xyz="-0.015 0.01 0.102" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_rail_screw_4">
+    <inertial>
+      <origin xyz="1.3894440176187573e-10 -8.764905671218842e-14 0.007631787" rpy="0 0 0" />
+      <mass value="0.00267561" />
+      <inertia ixx="4.625669727551018e-8" ixy="0" ixz="-1.0198793243413061e-15" iyy="4.6256697795371145e-8" iyz="0" izz="1.68176835271173e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_rail_screw_4" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_rail_screw_4" />
+    <origin xyz="-0.006 0.01 0.102" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_foot_insert_3">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_foot_insert_3" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_foot_insert_3" />
+    <origin xyz="-0.0106 0.01 0.026" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_foot_screw_3">
+    <inertial>
+      <origin xyz="-5.839329020318474e-15 -8.011377799777867e-14 0.007395439" rpy="0 0 0" />
+      <mass value="0.00184448" />
+      <inertia ixx="2.5399284502501574e-8" ixy="0" ixz="0" iyy="2.539928437869389e-8" iyz="0" izz="8.690371027163933e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_foot_screw_3" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_foot_screw_3" />
+    <origin xyz="-0.01 0.01 0.026" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_foot_insert_4">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_foot_insert_4" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_foot_insert_4" />
+    <origin xyz="-0.0106 0.01 0.056" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_foot_screw_4">
+    <inertial>
+      <origin xyz="-5.839329020318474e-15 -8.011377799777867e-14 0.007395439" rpy="0 0 0" />
+      <mass value="0.00184448" />
+      <inertia ixx="2.5399284502501574e-8" ixy="0" ixz="0" iyy="2.539928437869389e-8" iyz="0" izz="8.690371027163933e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_foot_screw_4" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_foot_screw_4" />
+    <origin xyz="-0.01 0.01 0.056" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_underside_insert_3">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_underside_insert_3" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_underside_insert_3" />
+    <origin xyz="0.015 0.01 0.0285" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_underside_insert_4">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_underside_insert_4" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_underside_insert_4" />
+    <origin xyz="0.015 0.01 0.0044" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_roller_switch">
+    <inertial>
+      <origin xyz="0.000572061 -2.2204460492503132e-17 0.005601926" rpy="0 0 0" />
+      <mass value="0.001349802" />
+      <inertia ixx="2.2353234192879547e-8" ixy="0" ixz="-6.678386277132403e-9" iyy="7.028005228135226e-8" iyz="0" izz="5.688806761970565e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_roller_switch" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_roller_switch" />
+    <origin xyz="-0.02225 -0.0135 0.113" rpy="0 0 -1.570796327" />
+  </joint>
+  <link name="Return_switch_screw">
+    <inertial>
+      <origin xyz="6.245715384878281e-10 -1.8450639687650917e-14 0.007233599" rpy="0 0 0" />
+      <mass value="0.000582655" />
+      <inertia ixx="6.765380688986564e-9" ixy="-4.230005264973503e-15" ixz="-1.584521605526437e-15" iyy="6.765411568654639e-9" iyz="0" izz="1.0508109205919604e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_switch_screw" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_switch_screw" />
+    <origin xyz="-0.0155 -0.018 0.116" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Return_switch_screw_2">
+    <inertial>
+      <origin xyz="6.245715384878281e-10 -1.8450639687650917e-14 0.007233599" rpy="0 0 0" />
+      <mass value="0.000582655" />
+      <inertia ixx="6.765380688986564e-9" ixy="-4.230005264973503e-15" ixz="-1.584521605526437e-15" iyy="6.765411568654639e-9" iyz="0" izz="1.0508109205919604e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_switch_screw_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_switch_screw_2" />
+    <origin xyz="-0.0155 -0.009 0.116" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_mounting_plate">
+    <inertial>
+      <origin xyz="0.000134187 -1.2805178906205585e-7 0.959400539" rpy="0 0 0" />
+      <mass value="0.072414065" />
+      <inertia ixx="0.000071803" ixy="-1.1947352558665083e-10" ixz="2.241672751594642e-7" iyy="0.000059157" iyz="-3.559808411041961e-10" izz="0.000029871" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_mounting_plate" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_mounting_plate" />
+    <origin xyz="0 0 0.005" rpy="0 0 0" />
+  </joint>
+  <link name="Drive_stop_carrier">
+    <inertial>
+      <origin xyz="-0.00021768 1.6342482922482304e-16 0.015067921" rpy="0 0 0" />
+      <mass value="0.023743059" />
+      <inertia ixx="0.000010233" ixy="0" ixz="7.734384136976675e-8" iyy="0.000004832" iyz="0" izz="0.000008942" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_stop_carrier" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_stop_carrier" />
+    <origin xyz="0.015 0 0.89" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_NEMA_17_bracket">
+    <inertial>
+      <origin xyz="-4.6185277824406516e-17 -0.017134632 -0.010736612" rpy="0 0 0" />
+      <mass value="0.013772382" />
+      <inertia ixx="0.000006711" ixy="0" ixz="0" iyy="0.000006837" iyz="-0.000001869" izz="0.000006711" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_NEMA_17_bracket" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_NEMA_17_bracket" />
+    <origin xyz="-0.045 -0.02 0.959" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="Drive_slot_nut">
+    <inertial>
+      <origin xyz="-4.9549419429695265e-9 6.661338147750939e-18 0.001930635" rpy="0 0 0" />
+      <mass value="0.00012627" />
+      <inertia ixx="6.578723744387194e-10" ixy="0" ixz="-1.9787150063247337e-16" iyy="1.3216453762387704e-9" iyz="0" izz="1.6655876702340179e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_slot_nut" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_slot_nut" />
+    <origin xyz="-0.0056 -0.01 0.926" rpy="-1.570796327 0 1.570796327" />
+  </joint>
+  <link name="Drive_rail_washer">
+    <inertial>
+      <origin xyz="2.2632207219430711e-13 1.7116453992844995e-13 0.0005" rpy="0 0 0" />
+      <mass value="0.000056195" />
+      <inertia ixx="4.534275713178607e-10" ixy="0" ixz="0" iyy="4.534275831313426e-10" iyz="0" izz="8.975402073081511e-10" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_rail_washer" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_rail_washer" />
+    <origin xyz="-0.015 -0.01 0.926" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_rail_screw">
+    <inertial>
+      <origin xyz="1.3894440176187573e-10 -8.764905671218842e-14 0.007631787" rpy="0 0 0" />
+      <mass value="0.00267561" />
+      <inertia ixx="4.625669727551018e-8" ixy="0" ixz="-1.0198793243413061e-15" iyy="4.6256697795371145e-8" iyz="0" izz="1.68176835271173e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_rail_screw" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_rail_screw" />
+    <origin xyz="-0.006 -0.01 0.926" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_slot_nut_2">
+    <inertial>
+      <origin xyz="-4.9549419429695265e-9 6.661338147750939e-18 0.001930635" rpy="0 0 0" />
+      <mass value="0.00012627" />
+      <inertia ixx="6.578723744387194e-10" ixy="0" ixz="-1.9787150063247337e-16" iyy="1.3216453762387704e-9" iyz="0" izz="1.6655876702340179e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_slot_nut_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_slot_nut_2" />
+    <origin xyz="-0.0056 -0.01 0.898" rpy="-1.570796327 0 1.570796327" />
+  </joint>
+  <link name="Drive_rail_washer_2">
+    <inertial>
+      <origin xyz="2.2632207219430711e-13 1.7116453992844995e-13 0.0005" rpy="0 0 0" />
+      <mass value="0.000056195" />
+      <inertia ixx="4.534275713178607e-10" ixy="0" ixz="0" iyy="4.534275831313426e-10" iyz="0" izz="8.975402073081511e-10" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_rail_washer_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_rail_washer_2" />
+    <origin xyz="-0.015 -0.01 0.898" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_rail_screw_2">
+    <inertial>
+      <origin xyz="1.3894440176187573e-10 -8.764905671218842e-14 0.007631787" rpy="0 0 0" />
+      <mass value="0.00267561" />
+      <inertia ixx="4.625669727551018e-8" ixy="0" ixz="-1.0198793243413061e-15" iyy="4.6256697795371145e-8" iyz="0" izz="1.68176835271173e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_rail_screw_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_rail_screw_2" />
+    <origin xyz="-0.006 -0.01 0.898" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_foot_insert">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_foot_insert" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_foot_insert" />
+    <origin xyz="-0.0106 -0.01 0.944" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_foot_screw">
+    <inertial>
+      <origin xyz="-5.839329020318474e-15 -8.011377799777867e-14 0.007395439" rpy="0 0 0" />
+      <mass value="0.00184448" />
+      <inertia ixx="2.5399284502501574e-8" ixy="0" ixz="0" iyy="2.539928437869389e-8" iyz="0" izz="8.690371027163933e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_foot_screw" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_foot_screw" />
+    <origin xyz="-0.01 -0.01 0.944" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_foot_insert_2">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_foot_insert_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_foot_insert_2" />
+    <origin xyz="-0.0106 -0.01 0.974" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_foot_screw_2">
+    <inertial>
+      <origin xyz="-5.839329020318474e-15 -8.011377799777867e-14 0.007395439" rpy="0 0 0" />
+      <mass value="0.00184448" />
+      <inertia ixx="2.5399284502501574e-8" ixy="0" ixz="0" iyy="2.539928437869389e-8" iyz="0" izz="8.690371027163933e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_foot_screw_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_foot_screw_2" />
+    <origin xyz="-0.01 -0.01 0.974" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_underside_insert">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_underside_insert" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_underside_insert" />
+    <origin xyz="0.015 -0.01 0.9715" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_underside_insert_2">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_underside_insert_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_underside_insert_2" />
+    <origin xyz="0.015 -0.01 0.9956" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_slot_nut_3">
+    <inertial>
+      <origin xyz="-4.9549419429695265e-9 6.661338147750939e-18 0.001930635" rpy="0 0 0" />
+      <mass value="0.00012627" />
+      <inertia ixx="6.578723744387194e-10" ixy="0" ixz="-1.9787150063247337e-16" iyy="1.3216453762387704e-9" iyz="0" izz="1.6655876702340179e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_slot_nut_3" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_slot_nut_3" />
+    <origin xyz="-0.0056 0.01 0.926" rpy="-1.570796327 0 1.570796327" />
+  </joint>
+  <link name="Drive_rail_washer_3">
+    <inertial>
+      <origin xyz="2.2632207219430711e-13 1.7116453992844995e-13 0.0005" rpy="0 0 0" />
+      <mass value="0.000056195" />
+      <inertia ixx="4.534275713178607e-10" ixy="0" ixz="0" iyy="4.534275831313426e-10" iyz="0" izz="8.975402073081511e-10" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_rail_washer_3" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_rail_washer_3" />
+    <origin xyz="-0.015 0.01 0.926" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_rail_screw_3">
+    <inertial>
+      <origin xyz="1.3894440176187573e-10 -8.764905671218842e-14 0.007631787" rpy="0 0 0" />
+      <mass value="0.00267561" />
+      <inertia ixx="4.625669727551018e-8" ixy="0" ixz="-1.0198793243413061e-15" iyy="4.6256697795371145e-8" iyz="0" izz="1.68176835271173e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_rail_screw_3" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_rail_screw_3" />
+    <origin xyz="-0.006 0.01 0.926" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_slot_nut_4">
+    <inertial>
+      <origin xyz="-4.9549419429695265e-9 6.661338147750939e-18 0.001930635" rpy="0 0 0" />
+      <mass value="0.00012627" />
+      <inertia ixx="6.578723744387194e-10" ixy="0" ixz="-1.9787150063247337e-16" iyy="1.3216453762387704e-9" iyz="0" izz="1.6655876702340179e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_slot_nut_4" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_slot_nut_4" />
+    <origin xyz="-0.0056 0.01 0.898" rpy="-1.570796327 0 1.570796327" />
+  </joint>
+  <link name="Drive_rail_washer_4">
+    <inertial>
+      <origin xyz="2.2632207219430711e-13 1.7116453992844995e-13 0.0005" rpy="0 0 0" />
+      <mass value="0.000056195" />
+      <inertia ixx="4.534275713178607e-10" ixy="0" ixz="0" iyy="4.534275831313426e-10" iyz="0" izz="8.975402073081511e-10" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_rail_washer_4" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_rail_washer_4" />
+    <origin xyz="-0.015 0.01 0.898" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_rail_screw_4">
+    <inertial>
+      <origin xyz="1.3894440176187573e-10 -8.764905671218842e-14 0.007631787" rpy="0 0 0" />
+      <mass value="0.00267561" />
+      <inertia ixx="4.625669727551018e-8" ixy="0" ixz="-1.0198793243413061e-15" iyy="4.6256697795371145e-8" iyz="0" izz="1.68176835271173e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_rail_screw_4" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_rail_screw_4" />
+    <origin xyz="-0.006 0.01 0.898" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_foot_insert_3">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_foot_insert_3" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_foot_insert_3" />
+    <origin xyz="-0.0106 0.01 0.944" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_foot_screw_3">
+    <inertial>
+      <origin xyz="-5.839329020318474e-15 -8.011377799777867e-14 0.007395439" rpy="0 0 0" />
+      <mass value="0.00184448" />
+      <inertia ixx="2.5399284502501574e-8" ixy="0" ixz="0" iyy="2.539928437869389e-8" iyz="0" izz="8.690371027163933e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_foot_screw_3" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_foot_screw_3" />
+    <origin xyz="-0.01 0.01 0.944" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_foot_insert_4">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_foot_insert_4" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_foot_insert_4" />
+    <origin xyz="-0.0106 0.01 0.974" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_foot_screw_4">
+    <inertial>
+      <origin xyz="-5.839329020318474e-15 -8.011377799777867e-14 0.007395439" rpy="0 0 0" />
+      <mass value="0.00184448" />
+      <inertia ixx="2.5399284502501574e-8" ixy="0" ixz="0" iyy="2.539928437869389e-8" iyz="0" izz="8.690371027163933e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_foot_screw_4" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_foot_screw_4" />
+    <origin xyz="-0.01 0.01 0.974" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_underside_insert_3">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_underside_insert_3" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_underside_insert_3" />
+    <origin xyz="0.015 0.01 0.9715" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_underside_insert_4">
+    <inertial>
+      <origin xyz="-2.3656632208712837e-14 1.3872272771062171e-13 0.002195168" rpy="0 0 0" />
+      <mass value="0.000396825" />
+      <inertia ixx="1.7544018546160928e-9" ixy="0" ixz="0" iyy="1.7544018704249784e-9" iyz="0" izz="2.2769343146029986e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_underside_insert_4" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_underside_insert_4" />
+    <origin xyz="0.015 0.01 0.9956" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_roller_switch">
+    <inertial>
+      <origin xyz="0.000572061 -2.2204460492503132e-17 0.005601926" rpy="0 0 0" />
+      <mass value="0.001349802" />
+      <inertia ixx="2.2353234192879547e-8" ixy="0" ixz="-6.678386277132403e-9" iyy="7.028005228135226e-8" iyz="0" izz="5.688806761970565e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_roller_switch" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_roller_switch" />
+    <origin xyz="-0.02225 -0.0135 0.887" rpy="3.141592654 0 -1.570796327" />
+  </joint>
+  <link name="Drive_switch_screw">
+    <inertial>
+      <origin xyz="6.245715384878281e-10 -1.8450639687650917e-14 0.007233599" rpy="0 0 0" />
+      <mass value="0.000582655" />
+      <inertia ixx="6.765380688986564e-9" ixy="-4.230005264973503e-15" ixz="-1.584521605526437e-15" iyy="6.765411568654639e-9" iyz="0" izz="1.0508109205919604e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_switch_screw" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_switch_screw" />
+    <origin xyz="-0.0155 -0.018 0.884" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Drive_switch_screw_2">
+    <inertial>
+      <origin xyz="6.245715384878281e-10 -1.8450639687650917e-14 0.007233599" rpy="0 0 0" />
+      <mass value="0.000582655" />
+      <inertia ixx="6.765380688986564e-9" ixy="-4.230005264973503e-15" ixz="-1.584521605526437e-15" iyy="6.765411568654639e-9" iyz="0" izz="1.0508109205919604e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Drive_switch_screw_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Drive_switch_screw_2" />
+    <origin xyz="-0.0155 -0.009 0.884" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="17HS4401_NEMA_17_motor">
+    <inertial>
+      <origin xyz="-1.0774968153270947e-9 0.000089676 0.019279199" rpy="0 0 0" />
+      <mass value="0.065423637" />
+      <inertia ixx="0.000017528" ixy="4.810330836317759e-14" ixz="1.93393339610394e-12" iyy="0.0000174" iyz="8.794925589296498e-8" izz="0.000018132" />
+    </inertial>
+  </link>
+  <joint name="Mount_17HS4401_NEMA_17_motor" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="17HS4401_NEMA_17_motor" />
+    <origin xyz="-0.045 0.018 0.959" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="GT2_20T_drive_pulley">
+    <inertial>
+      <origin xyz="-0.000111904 0.000111763 0.008486761" rpy="0 0 0" />
+      <mass value="0.002067115" />
+      <inertia ixx="7.577365054418194e-8" ixy="-2.5864086625936017e-11" ixz="9.283188641050411e-10" iyy="7.577126695809351e-8" iyz="-9.271530282345198e-10" izz="6.340937912180755e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_GT2_20T_drive_pulley" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="GT2_20T_drive_pulley" />
+    <origin xyz="-0.045 -0.02625 0.959" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="Motor_flange_screw">
+    <inertial>
+      <origin xyz="-1.0801448624420118e-13 -2.9893656218666176e-14 0.006836396" rpy="0 0 0" />
+      <mass value="0.000921379" />
+      <inertia ixx="1.0565863813748926e-8" ixy="0" ixz="0" iyy="1.0565863807924324e-8" iyz="0" izz="2.5045841309979368e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Motor_flange_screw" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Motor_flange_screw" />
+    <origin xyz="-0.0295 -0.015 0.9435" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="Motor_flange_screw_2">
+    <inertial>
+      <origin xyz="-1.0801448624420118e-13 -2.9893656218666176e-14 0.006836396" rpy="0 0 0" />
+      <mass value="0.000921379" />
+      <inertia ixx="1.0565863813748926e-8" ixy="0" ixz="0" iyy="1.0565863807924324e-8" iyz="0" izz="2.5045841309979368e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Motor_flange_screw_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Motor_flange_screw_2" />
+    <origin xyz="-0.0605 -0.015 0.9435" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="Motor_flange_screw_3">
+    <inertial>
+      <origin xyz="-1.0801448624420118e-13 -2.9893656218666176e-14 0.006836396" rpy="0 0 0" />
+      <mass value="0.000921379" />
+      <inertia ixx="1.0565863813748926e-8" ixy="0" ixz="0" iyy="1.0565863807924324e-8" iyz="0" izz="2.5045841309979368e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Motor_flange_screw_3" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Motor_flange_screw_3" />
+    <origin xyz="-0.0295 -0.015 0.9745" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="Motor_flange_screw_4">
+    <inertial>
+      <origin xyz="-1.0801448624420118e-13 -2.9893656218666176e-14 0.006836396" rpy="0 0 0" />
+      <mass value="0.000921379" />
+      <inertia ixx="1.0565863813748926e-8" ixy="0" ixz="0" iyy="1.0565863807924324e-8" iyz="0" izz="2.5045841309979368e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Motor_flange_screw_4" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Motor_flange_screw_4" />
+    <origin xyz="-0.0605 -0.015 0.9745" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="GT2_return_idler">
+    <inertial>
+      <origin xyz="7.096545573404001e-15 -2.6971231104330277e-13 0.00475" rpy="0 0 0" />
+      <mass value="0.00107043" />
+      <inertia ixx="2.3890243588942093e-8" ixy="0" ixz="0" iyy="2.389024348710471e-8" iyz="0" izz="2.8049012465398434e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_GT2_return_idler" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="GT2_return_idler" />
+    <origin xyz="-0.0295 -0.0355 0.0255" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="Return_axle">
+    <inertial>
+      <origin xyz="-1.7181811529098922e-14 -1.1876462063685459e-14 0.006165394" rpy="0 0 0" />
+      <mass value="0.00040635" />
+      <inertia ixx="1.7035625841550296e-8" ixy="0" ixz="0" iyy="1.703562584896866e-8" iyz="0" izz="1.6778603192199584e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_axle" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_axle" />
+    <origin xyz="-0.0295 -0.0355 0.0255" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="Return_spacer">
+    <inertial>
+      <origin xyz="6.217248937900877e-18 0 0.0015" rpy="0 0 0" />
+      <mass value="0.000091712" />
+      <inertia ixx="5.779348866662516e-10" ixy="0" ixz="0" iyy="5.779348789287386e-10" iyz="0" izz="1.0183018321371053e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_spacer" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_spacer" />
+    <origin xyz="-0.0295 -0.026 0.0255" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="Return_lock_nut">
+    <inertial>
+      <origin xyz="1.5053336355208558e-13 -8.70621082701241e-14 0.0015" rpy="0 0 0" />
+      <mass value="0.000056788" />
+      <inertia ixx="1.929727593026337e-10" ixy="0" ixz="0" iyy="1.929727597291459e-10" iyz="0" izz="3.024952641997436e-10" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_lock_nut" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_lock_nut" />
+    <origin xyz="-0.0295 -0.02 0.0255" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="GT2_return_idler_2">
+    <inertial>
+      <origin xyz="7.096545573404001e-15 -2.6971231104330277e-13 0.00475" rpy="0 0 0" />
+      <mass value="0.00107043" />
+      <inertia ixx="2.3890243588942093e-8" ixy="0" ixz="0" iyy="2.389024348710471e-8" iyz="0" izz="2.8049012465398434e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_GT2_return_idler_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="GT2_return_idler_2" />
+    <origin xyz="-0.0605 -0.0355 0.0565" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="Return_axle_2">
+    <inertial>
+      <origin xyz="-1.7181811529098922e-14 -1.1876462063685459e-14 0.006165394" rpy="0 0 0" />
+      <mass value="0.00040635" />
+      <inertia ixx="1.7035625841550296e-8" ixy="0" ixz="0" iyy="1.703562584896866e-8" iyz="0" izz="1.6778603192199584e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_axle_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_axle_2" />
+    <origin xyz="-0.0605 -0.0355 0.0565" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="Return_spacer_2">
+    <inertial>
+      <origin xyz="6.217248937900877e-18 0 0.0015" rpy="0 0 0" />
+      <mass value="0.000091712" />
+      <inertia ixx="5.779348866662516e-10" ixy="0" ixz="0" iyy="5.779348789287386e-10" iyz="0" izz="1.0183018321371053e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_spacer_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_spacer_2" />
+    <origin xyz="-0.0605 -0.026 0.0565" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="Return_lock_nut_2">
+    <inertial>
+      <origin xyz="1.5053336355208558e-13 -8.70621082701241e-14 0.0015" rpy="0 0 0" />
+      <mass value="0.000056788" />
+      <inertia ixx="1.929727593026337e-10" ixy="0" ixz="0" iyy="1.929727597291459e-10" iyz="0" izz="3.024952641997436e-10" />
+    </inertial>
+  </link>
+  <joint name="Mount_Return_lock_nut_2" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Return_lock_nut_2" />
+    <origin xyz="-0.0605 -0.02 0.0565" rpy="0 -1.570796327 0" />
+  </joint>
+  <link name="GT2_6_mm_belt">
+    <inertial>
+      <origin xyz="0.54906323 -0.017 0.049294318" rpy="0 0 0" />
+      <mass value="0.016063074" />
+      <inertia ixx="0.000002364" ixy="0" ixz="-0.000002507" iyy="0.001248812" iyz="0" izz="0.001246544" />
+    </inertial>
+  </link>
+  <joint name="Mount_GT2_6_mm_belt" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="GT2_6_mm_belt" />
+    <origin xyz="-1.4210854715202004e-17 -0.014 -0.06" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Bench_breadboard">
+    <inertial>
+      <origin xyz="-8.775202786637237e-16 6.394884621840901e-16 0.004447159" rpy="0 0 0" />
+      <mass value="0.080430718" />
+      <inertia ixx="0.000183" ixy="-4.1330491133701006e-18" ixz="0" iyy="0.00002114" iyz="0" izz="0.000203068" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bench_breadboard" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Bench_breadboard" />
+    <origin xyz="0.015 0.162 0.84" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Bench_A4988">
+    <inertial>
+      <origin xyz="-0.000029826 -0.000026689 0.000218544" rpy="0 0 0" />
+      <mass value="0.000769203" />
+      <inertia ixx="2.7498269978507676e-8" ixy="8.202505011548387e-11" ixz="4.613852234413163e-11" iyy="2.0636512876353514e-8" iyz="3.9008642740337125e-11" izz="4.4481637128971746e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bench_A4988" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Bench_A4988" />
+    <origin xyz="0.004 0.162 0.84" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Bench_driver_heat_sink">
+    <inertial>
+      <origin xyz="0 0 0.002038462" rpy="0 0 0" />
+      <mass value="0.0001664" />
+      <inertia ixx="1.2754872489869e-9" ixy="0" ixz="0" iyy="1.2468153084351426e-9" iyz="0" izz="1.7462614904378256e-9" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bench_driver_heat_sink" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Bench_driver_heat_sink" />
+    <origin xyz="0.00138 0.162 0.84" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Bench_electrolytic_capacitor">
+    <inertial>
+      <origin xyz="1.361577517400292e-14 9.569376919152796e-15 0.010562" rpy="0 0 0" />
+      <mass value="0.002384327" />
+      <inertia ixx="1.1003847875872413e-7" ixy="0" ixz="0" iyy="1.1003847897649114e-7" iyz="0" izz="4.273218585207071e-8" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bench_electrolytic_capacitor" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Bench_electrolytic_capacitor" />
+    <origin xyz="0.006 0.202 0.855" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Bench_screw_terminal_breakout">
+    <inertial>
+      <origin xyz="-5.471179065352771e-16 -4.902744876744692e-16 0.003906258" rpy="0 0 0" />
+      <mass value="0.135946467" />
+      <inertia ixx="0.000048468" ixy="-2.0710134128614437e-18" ixz="0" iyy="0.000056318" iyz="0" izz="0.000101893" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bench_screw_terminal_breakout" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Bench_screw_terminal_breakout" />
+    <origin xyz="0.015 0.162 0.73" rpy="0 -1.570796306 0" />
+  </joint>
+  <link name="Bench_ESP32">
+    <inertial>
+      <origin xyz="-0.000032377 0.002450276 0.001219213" rpy="0 0 0" />
+      <mass value="0.003965794" />
+      <inertia ixx="7.95426441863919e-7" ixy="-1.7654154621187521e-9" ixz="1.8311305454005407e-10" iyy="2.6066418035112896e-7" iyz="-1.7109888632382328e-8" izz="0.000001036" />
+    </inertial>
+  </link>
+  <joint name="Mount_Bench_ESP32" type="fixed">
+    <parent link="Seekliny_black_anodized_2040" />
+    <child link="Bench_ESP32" />
+    <origin xyz="0.0034 0.162 0.73" rpy="0 -1.570796306 0" />
+  </joint>
+</robot>

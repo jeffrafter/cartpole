@@ -10,7 +10,7 @@ File → Export Hardware Components writes components.json. Each linked hardware
 
 From the cartpole checkout, run `bun tools/source-components.ts /path/to/components.json` to list supplier options and known units per pack. A box can cover multiple needs. Review shared contents before choosing packs.
 
-The [component manifest](boundary/hardware/boundary-library.json) describes 101 self-contained Boundary models with named material finishes. The [package graph](boundary/hardware-packages.json) maps product SKUs to nested groups of units. A null count is unknown. Groups for insert sizes are organizational and do not imply separate physical bags. The extrusion’s included T-nuts are kept distinct from the Taiss M5 kit until their dimensions are known. Filament and wire are stock references, with no installed length calculation.
+The [component manifest](boundary/hardware/boundary-library.json) describes 102 self-contained Boundary models with named material finishes. The [package graph](boundary/hardware-packages.json) maps product SKUs to nested groups of units. A null count is unknown. Groups for insert sizes are organizational and do not imply separate physical bags. The extrusion’s included T-nuts are kept distinct from the Taiss M5 kit until their dimensions are known. Filament and wire are stock references, with no installed length calculation.
 
 The Seekliny packing-list image shows four rails, eight inside connectors, eight gusseted brackets, sixteen each of the set screws, button screws and T-nuts, and two keys. The accessories collection photo shows other products sold separately. The kit hardware dimensions are estimates. QWORK's drawing gives a 50 × 50 × 6 mm plate, 15 mm wheels, 30 mm transverse wheel spacing, 8.5 × 2.5 mm slots and 26.5 mm assembled height. Verify the longitudinal spacing, hole details and spacer geometry against the purchased unit.
 
@@ -42,6 +42,8 @@ bun "$cli" shop
 The bundled fixture version 0.1.0 describes the catalog. It carries no supplier revision, price or availability guarantee. The current CLI displays unknown stock as unavailable. Build rewrites bom.lock and skips entries without listings. The CLI's shop URL passes part IDs only. Review pack quantities in bom.json. Nothing here places an order.
 
 ## Orders
+
+For the Amazon data export, run `python3 tools/purchase-report.py "/path/to/Your Orders.zip"`. The private HTML report is created alongside the archive. It includes shipped USD line totals before refunds and keeps possible electronics matches separate. Keep the archive and report outside the repository.
 
 Run `python3 tools/hardware-orders.py "/path/to/Amazon export folder"` against Orders.csv and Items.csv. The script creates a private Hardware orders.html alongside the exports and refuses to overwrite it. Each order contributes at most one total. Mixed baskets are shown separately. Without invoice lines, order-level prices cannot establish what one component cost. Do not publish these files. The mock registry never reads the order exports.
 

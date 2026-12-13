@@ -1,0 +1,20 @@
+<mujoco model="robstride-05">
+<compiler angle="radian" inertiafromgeom="false" fusestatic="false"/>
+<asset>
+</asset>
+<worldbody>
+<body name="fixture" pos="0 0 0" quat="1 0 0 0">
+<inertial pos="0 0 0" mass="1" fullinertia="0.01 0.01 0.01 0 0 0"/>
+<body name="load" pos="0 0 0" quat="1 0 0 0">
+<inertial pos="0 0 0" mass="1" fullinertia="0.015 0.015 0.02 0 0 0"/>
+<joint name="fixture_to_load" type="hinge" axis="0 0 1" armature="0" damping="0" frictionloss="0" />
+</body>
+</body>
+</worldbody>
+<actuator>
+<motor name="fixture_to_load" joint="fixture_to_load" ctrllimited="true" ctrlrange="-1.6 1.6"/>
+</actuator>
+<sensor>
+<jointpos name="fixture_to_load_jointpos" joint="fixture_to_load"/>
+<jointvel name="fixture_to_load_jointvel" joint="fixture_to_load"/>
+</sensor></mujoco>

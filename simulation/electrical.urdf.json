@@ -1,0 +1,6531 @@
+{
+  "robotName": "Cartpole",
+  "dof": 2,
+  "training": true,
+  "omitGeometry": true,
+  "inertiaOrder": "xx xy xz yy yz zz",
+  "links": [
+    {
+      "name": "Seekliny_black_anodized_2040",
+      "originMmXyzw": {
+        "translation": [
+          60,
+          14,
+          0
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:2:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "role": "base",
+            "status": "Uncalibrated simulation draft",
+            "densitySource": "nominal estimate, verify against measured mass"
+          },
+          "defaultTraining": true,
+          "defaultDynamicsOnly": true
+        },
+        "baseLink": true,
+        "collisionMode": "none",
+        "density": 2.7
+      },
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.8101138882763902,
+      "comMeters": [
+        1.7763568394002505e-18,
+        -1.5987211554602253e-17,
+        0.5000000000000013
+      ],
+      "inertiaKgM2": [
+        0.06763954498567211,
+        -5.7562053845315845e-21,
+        -1.841985723050107e-19,
+        0.06754271466446164,
+        -8.10473718142047e-18,
+        0.00016327827073614552
+      ]
+    },
+    {
+      "name": "Cart_Base",
+      "originMmXyzw": {
+        "translation": [
+          9.947598300641403e-14,
+          -35.5,
+          499.9999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:93:local",
+      "settings": {
+        "simulation": {
+          "controller": {
+            "preset": "A4988",
+            "firmware": "",
+            "mode": "velocity",
+            "observations": [
+              "position",
+              "velocity"
+            ],
+            "ranges": {
+              "effortScale": [
+                0.9,
+                1
+              ],
+              "latencyMs": [
+                0,
+                4
+              ],
+              "kp": [
+                72,
+                88
+              ]
+            },
+            "kp": 80,
+            "kd": 8,
+            "ki": 0,
+            "maxKp": 160,
+            "maxKd": 16,
+            "feedforward": 0,
+            "holdLimit": 0,
+            "effortScale": 1,
+            "speed": 1,
+            "acceleration": 5,
+            "jerk": 0,
+            "deadband": 0,
+            "backlash": 0,
+            "rateHz": 200,
+            "latencyMs": 0,
+            "filterMs": 0,
+            "watchdogMs": 100,
+            "derateStart": 0,
+            "derateStop": 0,
+            "testLoad": 0.44,
+            "stepSize": 0.02,
+            "overshootPct": 5,
+            "settlingMs": 500,
+            "riseMs": 250,
+            "steadyError": 0.001,
+            "dampingRatio": 0.8
+          },
+          "motor": true,
+          "effort": 10,
+          "velocity": 1,
+          "metadata": {
+            "role": "cart",
+            "modeGpio": {
+              "MS1": 17,
+              "MS2": 16,
+              "MS3": 4
+            },
+            "provisional": [
+              "range",
+              "effort",
+              "velocity",
+              "busV",
+              "currentA",
+              "efficiency"
+            ],
+            "motorComponentId": "component:299:nema-drive",
+            "transmission": {
+              "type": "timing belt",
+              "pulleyTeeth": 20,
+              "pitchMm": 2,
+              "verified": false
+            }
+          },
+          "drive": {
+            "sourceId": "component:299:nema-drive",
+            "mode": "electrical",
+            "pulleyTeeth": 20,
+            "pitchMm": 2,
+            "reduction": 1,
+            "efficiency": 1,
+            "driver": "A4988",
+            "microsteps": 16,
+            "busV": 12,
+            "currentA": 1.5
+          }
+        },
+        "collisionMode": "none",
+        "density": 1.24
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Cart_travel",
+      "policy": {
+        "actions": [
+          "velocity"
+        ],
+        "observations": [
+          "position",
+          "velocity"
+        ],
+        "controller": {
+          "preset": "A4988",
+          "firmware": "",
+          "mode": "velocity",
+          "observations": [
+            "position",
+            "velocity"
+          ],
+          "ranges": {
+            "effortScale": [
+              0.9,
+              1
+            ],
+            "latencyMs": [
+              0,
+              4
+            ],
+            "kp": [
+              72,
+              88
+            ]
+          },
+          "kp": 80,
+          "kd": 8,
+          "ki": 0,
+          "maxKp": 160,
+          "maxKd": 16,
+          "feedforward": 0,
+          "holdLimit": 0,
+          "effortScale": 1,
+          "speed": 1,
+          "acceleration": 5,
+          "jerk": 0,
+          "deadband": 0,
+          "backlash": 0,
+          "rateHz": 200,
+          "latencyMs": 0,
+          "filterMs": 0,
+          "watchdogMs": 100,
+          "derateStart": 0,
+          "derateStop": 0,
+          "testLoad": 0.44,
+          "stepSize": 0.02,
+          "overshootPct": 5,
+          "settlingMs": 500,
+          "riseMs": 250,
+          "steadyError": 0.001,
+          "dampingRatio": 0.8
+        }
+      },
+      "drive": {
+        "sourceId": "component:299:nema-drive",
+        "mode": "electrical",
+        "pulleyTeeth": 20,
+        "pitchMm": 2,
+        "reduction": 1,
+        "efficiency": 1,
+        "driver": "A4988",
+        "microsteps": 16,
+        "busV": 12,
+        "currentA": 1.5,
+        "spec": {
+          "id": "17hs4401",
+          "revision": 1,
+          "model": "SIMAX3D 17HS4401",
+          "kind": "stepper",
+          "sku": "B088B756MY",
+          "source": "https://www.ece.ucf.edu/seniordesign/fa2020sp2021/g07/Senior%20Design%201%20Final%20Doc.pdf#page=73",
+          "note": "Provisional secondary reference. PARTS.md lists 1.5 A versus 1.65 A in the comparison. Check your unit. Resistance estimated from rated voltage/current. Kt estimated for two energized phases.",
+          "ratio": 1,
+          "stepDeg": 1.8,
+          "ratedVoltageV": 2.8,
+          "phaseCurrentA": 1.65,
+          "inductanceH": 0.0032,
+          "resistanceOhm": 1.696969696969697,
+          "holdingNm": 0.3138,
+          "ktNmPerA": 0.1344788532947507
+        },
+        "resolution": {
+          "pins": "HHH",
+          "pulsesPerRevolution": 3200,
+          "mmPerPulse": 0.0125
+        },
+        "scale": 157.07963267948963,
+        "armature": 0,
+        "limit": 49.291588734823854
+      },
+      "kind": "slide",
+      "axis": [
+        1,
+        0,
+        0
+      ],
+      "range": [
+        -0.35,
+        0.35
+      ],
+      "effort": 10,
+      "velocity": 1,
+      "motor": true,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.036523588212514724,
+      "comMeters": [
+        1.7010730601896285e-11,
+        0.004417660419422368,
+        0.01037722242505253
+      ],
+      "inertiaKgM2": [
+        0.00001513691813312816,
+        1.3985716453487088e-16,
+        7.159694851362689e-14,
+        0.000022535801873433214,
+        -3.120780423140364e-8,
+        0.000007927293570915245
+      ]
+    },
+    {
+      "name": "Bearing_Mount",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "id": "component:96:local",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none",
+        "density": 1.24
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Bearing_Mount",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.11835055615482576,
+      "comMeters": [
+        1.950201877747304e-7,
+        -0.026234014077043767,
+        0.0001925824119835795
+      ],
+      "inertiaKgM2": [
+        0.00005066057365602658,
+        2.600273788652146e-10,
+        -1.6785393512761618e-11,
+        0.00005525817302192908,
+        -5.734450262177309e-7,
+        0.00005133735676637336
+      ]
+    },
+    {
+      "name": "Outer_608_bearing",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -50,
+          0
+        ],
+        "rotation": [
+          -0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:99:local",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Outer_608_bearing",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.012617345080425073,
+      "comMeters": [
+        -9.012204316150018e-13,
+        -9.32825418586321e-13,
+        0.003500000164617068
+      ],
+      "inertiaKgM2": [
+        5.081592515252484e-7,
+        3.1549067008745257e-17,
+        2.2585038356202488e-17,
+        5.081592513010984e-7,
+        -1.876797896398642e-17,
+        9.13629154159651e-7
+      ]
+    },
+    {
+      "name": "Inner_608_bearing",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -27,
+          0
+        ],
+        "rotation": [
+          -0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:103:local",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Inner_608_bearing",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.012617345080425073,
+      "comMeters": [
+        -9.012204316150018e-13,
+        -9.32825418586321e-13,
+        0.003500000164617068
+      ],
+      "inertiaKgM2": [
+        5.081592515252484e-7,
+        3.1549067008745257e-17,
+        2.2585038356202488e-17,
+        5.081592513010984e-7,
+        -1.876797896398642e-17,
+        9.13629154159651e-7
+      ]
+    },
+    {
+      "name": "Pivot_shaft_150_mm_stock",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -10,
+          0
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:107:local",
+      "settings": {
+        "simulation": {
+          "motor": false,
+          "metadata": {
+            "role": "pole",
+            "zero": "hanging",
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Pole_pivot",
+      "kind": "hinge",
+      "axis": [
+        0,
+        0,
+        -1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.059065622527825025,
+      "comMeters": [
+        -2.785327524179593e-15,
+        2.087790449142453e-15,
+        0.07500000016230349
+      ],
+      "inertiaKgM2": [
+        0.00011096031141187076,
+        5.051699155874563e-19,
+        -1.179486912066348e-17,
+        0.00011096031140977692,
+        5.998182721524521e-18,
+        4.7155443689761316e-7
+      ]
+    },
+    {
+      "name": "Pole_clamp",
+      "originMmXyzw": {
+        "translation": [
+          7,
+          6.999999999999975,
+          138.37499999999997
+        ],
+        "rotation": [
+          0.7071067811865475,
+          0,
+          -0.7071067811865475,
+          0
+        ]
+      },
+      "id": "component:110:local",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none",
+        "density": 1.24
+      },
+      "parent": "Pivot_shaft_150_mm_stock",
+      "jointName": "Mount_Pole_clamp",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.009265391099445778,
+      "comMeters": [
+        0.0004560410434571089,
+        0.007199753256247756,
+        0.006918351758160455
+      ],
+      "inertiaKgM2": [
+        0.0000011160539832382052,
+        -3.350849941130975e-8,
+        -2.050974142628142e-9,
+        6.588476065498948e-7,
+        -1.4235420087118419e-9,
+        0.0000013853168516798387
+      ]
+    },
+    {
+      "name": "Carbon_tube_600_mm_stock",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -4.100000000000019,
+          138.29999999999998
+        ],
+        "rotation": [
+          0.7071067811865475,
+          0,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:113:local",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 1.6
+      },
+      "parent": "Pivot_shaft_150_mm_stock",
+      "jointName": "Mount_Carbon_tube_600_mm_stock",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.02106795875926825,
+      "comMeters": [
+        -3.5260683262094973e-16,
+        1.0603060666511174e-15,
+        0.30000000065957755
+      ],
+      "inertiaKgM2": [
+        0.0006320337293975848,
+        1.1088152618298526e-19,
+        3.42985423950178e-18,
+        0.000632033729395256,
+        1.2150572175465401e-17,
+        2.6283412985325734e-7
+      ]
+    },
+    {
+      "name": "Bored_pole_weight_holder",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -572.0999999999999,
+          117.24999999999989
+        ],
+        "rotation": [
+          -0.7071067811865475,
+          0,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:116:local",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none",
+        "density": 1.24
+      },
+      "parent": "Pivot_shaft_150_mm_stock",
+      "jointName": "Mount_Bored_pole_weight_holder",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.03034371283211491,
+      "comMeters": [
+        -0.000018484042116881483,
+        -0.021049999618673244,
+        7.261381398393496e-10
+      ],
+      "inertiaKgM2": [
+        0.000013204196364842432,
+        1.6010123627088743e-15,
+        2.0928609456256654e-15,
+        0.000009805059298330301,
+        -3.4496807566159655e-21,
+        0.000005551368505607998
+      ]
+    },
+    {
+      "name": "Inner_lock_collar",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -3.552713678800501e-15,
+          9.999999999999996
+        ],
+        "rotation": [
+          -1,
+          0,
+          0,
+          0
+        ]
+      },
+      "id": "component:81:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Pivot_shaft_150_mm_stock",
+      "jointName": "Mount_Inner_lock_collar",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.005590731625775968,
+      "comMeters": [
+        5.761175500218485e-9,
+        0.00004491031384703179,
+        0.0035000050810659674
+      ],
+      "inertiaKgM2": [
+        1.1254561143027922e-7,
+        1.589828578158811e-13,
+        -3.4026896832081476e-14,
+        1.1394848764859413e-7,
+        1.3742478515609157e-13,
+        1.8121711181922325e-7
+      ]
+    },
+    {
+      "name": "Outer_lock_collar",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -1.0658141036401503e-14,
+          46.999999999999986
+        ],
+        "rotation": [
+          -1,
+          0,
+          0,
+          0
+        ]
+      },
+      "id": "component:85:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Pivot_shaft_150_mm_stock",
+      "jointName": "Mount_Outer_lock_collar",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.005590731625775968,
+      "comMeters": [
+        5.761175500218485e-9,
+        0.00004491031384703179,
+        0.0035000050810659674
+      ],
+      "inertiaKgM2": [
+        1.1254561143027922e-7,
+        1.589828578158811e-13,
+        -3.4026896832081476e-14,
+        1.1394848764859413e-7,
+        1.3742478515609157e-13,
+        1.8121711181922325e-7
+      ]
+    },
+    {
+      "name": "Pivot_magnet_cap",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -3.552713678800501e-15,
+          2.9999999999999964
+        ],
+        "rotation": [
+          -1,
+          0,
+          0,
+          0
+        ]
+      },
+      "id": "component:89:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 1.24
+      },
+      "parent": "Pivot_shaft_150_mm_stock",
+      "jointName": "Mount_Pivot_magnet_cap",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0007100270031909283,
+      "comMeters": [
+        2.3846702390528663e-13,
+        5.801637708395353e-13,
+        0.002666778923189012
+      ],
+      "inertiaKgM2": [
+        1.2213760522906372e-8,
+        -3.4837848633397817e-19,
+        -3.020670418795649e-19,
+        1.2213760083525385e-8,
+        -1.0741760689027894e-19,
+        2.1449478307232233e-8
+      ]
+    },
+    {
+      "name": "AS5600_press-fit_magnet",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          -1,
+          0,
+          0,
+          0
+        ]
+      },
+      "id": "component:92:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.5
+      },
+      "parent": "Pivot_shaft_150_mm_stock",
+      "jointName": "Mount_AS5600_press-fit_magnet",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0002932041026523608,
+      "comMeters": [
+        2.4500401707427955e-14,
+        3.084902161806921e-14,
+        0.0009999999993783669
+      ],
+      "inertiaKgM2": [
+        5.534015045395827e-10,
+        -1.2052689679409747e-20,
+        2.020592842097813e-20,
+        5.534015158685562e-10,
+        -2.4178518131678515e-22,
+        9.122482306937419e-10
+      ]
+    },
+    {
+      "name": "Ballast_oz_1",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -585.7249999999999,
+          150.8499999999999
+        ],
+        "rotation": [
+          -0.7071067811865475,
+          0,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:95:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none",
+        "massKg": 0.00708738
+      },
+      "parent": "Pivot_shaft_150_mm_stock",
+      "jointName": "Mount_Ballast_oz_1",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00708738,
+      "comMeters": [
+        -1.7763568394002505e-18,
+        8.881784197001253e-19,
+        0.0019370747256901727
+      ],
+      "inertiaKgM2": [
+        9.320413647304503e-8,
+        1.5107659123714254e-22,
+        0,
+        2.2357846306085146e-7,
+        1.2589715936428546e-23,
+        2.988299632355041e-7
+      ]
+    },
+    {
+      "name": "Ballast_oz_2",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -579.7249999999999,
+          150.8499999999999
+        ],
+        "rotation": [
+          -0.7071067811865475,
+          0,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:99:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none",
+        "massKg": 0.00708738
+      },
+      "parent": "Pivot_shaft_150_mm_stock",
+      "jointName": "Mount_Ballast_oz_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00708738,
+      "comMeters": [
+        -1.7763568394002505e-18,
+        8.881784197001253e-19,
+        0.0019370747256901727
+      ],
+      "inertiaKgM2": [
+        9.320413647304503e-8,
+        1.5107659123714254e-22,
+        0,
+        2.2357846306085146e-7,
+        1.2589715936428546e-23,
+        2.988299632355041e-7
+      ]
+    },
+    {
+      "name": "Ballast_oz_3",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -573.7249999999999,
+          150.8499999999999
+        ],
+        "rotation": [
+          -0.7071067811865475,
+          0,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:103:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none",
+        "massKg": 0.00708738
+      },
+      "parent": "Pivot_shaft_150_mm_stock",
+      "jointName": "Mount_Ballast_oz_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00708738,
+      "comMeters": [
+        -1.7763568394002505e-18,
+        8.881784197001253e-19,
+        0.0019370747256901727
+      ],
+      "inertiaKgM2": [
+        9.320413647304503e-8,
+        1.5107659123714254e-22,
+        0,
+        2.2357846306085146e-7,
+        1.2589715936428546e-23,
+        2.988299632355041e-7
+      ]
+    },
+    {
+      "name": "Ballast_oz_4",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -567.7249999999999,
+          150.8499999999999
+        ],
+        "rotation": [
+          -0.7071067811865475,
+          0,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:107:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none",
+        "massKg": 0.00708738
+      },
+      "parent": "Pivot_shaft_150_mm_stock",
+      "jointName": "Mount_Ballast_oz_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00708738,
+      "comMeters": [
+        -1.7763568394002505e-18,
+        8.881784197001253e-19,
+        0.0019370747256901727
+      ],
+      "inertiaKgM2": [
+        9.320413647304503e-8,
+        1.5107659123714254e-22,
+        0,
+        2.2357846306085146e-7,
+        1.2589715936428546e-23,
+        2.988299632355041e-7
+      ]
+    },
+    {
+      "name": "Ballast_oz_5",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -561.7249999999999,
+          150.8499999999999
+        ],
+        "rotation": [
+          -0.7071067811865475,
+          0,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:111:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none",
+        "massKg": 0.00708738
+      },
+      "parent": "Pivot_shaft_150_mm_stock",
+      "jointName": "Mount_Ballast_oz_5",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00708738,
+      "comMeters": [
+        -1.7763568394002505e-18,
+        8.881784197001253e-19,
+        0.0019370747256901727
+      ],
+      "inertiaKgM2": [
+        9.320413647304503e-8,
+        1.5107659123714254e-22,
+        0,
+        2.2357846306085146e-7,
+        1.2589715936428546e-23,
+        2.988299632355041e-7
+      ]
+    },
+    {
+      "name": "QWORK_mini_V-wheel_carriage",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          9,
+          0
+        ],
+        "rotation": [
+          -0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:5:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 2.7
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_QWORK_mini_V-wheel_carriage",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.05885987974287735,
+      "comMeters": [
+        0.0001865426100179999,
+        -3.1153213342349774e-13,
+        0.007881094126111052
+      ],
+      "inertiaKgM2": [
+        0.00001559778321423869,
+        1.8578373171877852e-16,
+        4.073283227483397e-8,
+        0.000015973356597557897,
+        7.37580904189901e-17,
+        0.000025915505060998014
+      ]
+    },
+    {
+      "name": "Bearing_block_threaded_insert",
+      "originMmXyzw": {
+        "translation": [
+          -15,
+          0,
+          -15.16
+        ],
+        "rotation": [
+          -0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:14:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Bearing_block_threaded_insert",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0009491663963173209,
+      "comMeters": [
+        -1.6488144183313125e-14,
+        -1.141975347637661e-13,
+        0.0043372333229163805
+      ],
+      "inertiaKgM2": [
+        7.733943343950199e-9,
+        8.45470037744787e-19,
+        1.9918585991572136e-19,
+        7.733943391738856e-9,
+        3.015760103858553e-20,
+        5.975302577697546e-9
+      ]
+    },
+    {
+      "name": "Bearing_block_M4_bolt",
+      "originMmXyzw": {
+        "translation": [
+          -15,
+          5,
+          -15.16
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:17:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Bearing_block_M4_bolt",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.004010450122389692,
+      "comMeters": [
+        3.8269387658829145e-14,
+        7.074845907087494e-14,
+        0.019483491282929585
+      ],
+      "inertiaKgM2": [
+        4.5046766005450934e-7,
+        1.853354928968767e-19,
+        -1.2300282004172732e-18,
+        4.5046765990998514e-7,
+        -3.917439970438738e-18,
+        1.301384605861053e-8
+      ]
+    },
+    {
+      "name": "Bearing_block_threaded_insert_2",
+      "originMmXyzw": {
+        "translation": [
+          -15,
+          0,
+          15.95
+        ],
+        "rotation": [
+          -0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:20:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Bearing_block_threaded_insert_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0009491663963173209,
+      "comMeters": [
+        -1.6488144183313125e-14,
+        -1.141975347637661e-13,
+        0.0043372333229163805
+      ],
+      "inertiaKgM2": [
+        7.733943343950199e-9,
+        8.45470037744787e-19,
+        1.9918585991572136e-19,
+        7.733943391738856e-9,
+        3.015760103858553e-20,
+        5.975302577697546e-9
+      ]
+    },
+    {
+      "name": "Bearing_block_M4_bolt_2",
+      "originMmXyzw": {
+        "translation": [
+          -15,
+          5,
+          15.95
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:23:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Bearing_block_M4_bolt_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.004010450122389692,
+      "comMeters": [
+        3.8269387658829145e-14,
+        7.074845907087494e-14,
+        0.019483491282929585
+      ],
+      "inertiaKgM2": [
+        4.5046766005450934e-7,
+        1.853354928968767e-19,
+        -1.2300282004172732e-18,
+        4.5046765990998514e-7,
+        -3.917439970438738e-18,
+        1.301384605861053e-8
+      ]
+    },
+    {
+      "name": "Bearing_block_threaded_insert_3",
+      "originMmXyzw": {
+        "translation": [
+          15,
+          0,
+          -15.16
+        ],
+        "rotation": [
+          -0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:26:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Bearing_block_threaded_insert_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0009491663963173209,
+      "comMeters": [
+        -1.6488144183313125e-14,
+        -1.141975347637661e-13,
+        0.0043372333229163805
+      ],
+      "inertiaKgM2": [
+        7.733943343950199e-9,
+        8.45470037744787e-19,
+        1.9918585991572136e-19,
+        7.733943391738856e-9,
+        3.015760103858553e-20,
+        5.975302577697546e-9
+      ]
+    },
+    {
+      "name": "Bearing_block_M4_bolt_3",
+      "originMmXyzw": {
+        "translation": [
+          15,
+          5,
+          -15.16
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:29:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Bearing_block_M4_bolt_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.004010450122389692,
+      "comMeters": [
+        3.8269387658829145e-14,
+        7.074845907087494e-14,
+        0.019483491282929585
+      ],
+      "inertiaKgM2": [
+        4.5046766005450934e-7,
+        1.853354928968767e-19,
+        -1.2300282004172732e-18,
+        4.5046765990998514e-7,
+        -3.917439970438738e-18,
+        1.301384605861053e-8
+      ]
+    },
+    {
+      "name": "Bearing_block_threaded_insert_4",
+      "originMmXyzw": {
+        "translation": [
+          15,
+          0,
+          15.95
+        ],
+        "rotation": [
+          -0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:32:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Bearing_block_threaded_insert_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0009491663963173209,
+      "comMeters": [
+        -1.6488144183313125e-14,
+        -1.141975347637661e-13,
+        0.0043372333229163805
+      ],
+      "inertiaKgM2": [
+        7.733943343950199e-9,
+        8.45470037744787e-19,
+        1.9918585991572136e-19,
+        7.733943391738856e-9,
+        3.015760103858553e-20,
+        5.975302577697546e-9
+      ]
+    },
+    {
+      "name": "Bearing_block_M4_bolt_4",
+      "originMmXyzw": {
+        "translation": [
+          15,
+          5,
+          15.95
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:35:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Bearing_block_M4_bolt_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.004010450122389692,
+      "comMeters": [
+        3.8269387658829145e-14,
+        7.074845907087494e-14,
+        0.019483491282929585
+      ],
+      "inertiaKgM2": [
+        4.5046766005450934e-7,
+        1.853354928968767e-19,
+        -1.2300282004172732e-18,
+        4.5046765990998514e-7,
+        -3.917439970438738e-18,
+        1.301384605861053e-8
+      ]
+    },
+    {
+      "name": "Rear_plate_threaded_insert",
+      "originMmXyzw": {
+        "translation": [
+          -10,
+          9,
+          0
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:38:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Rear_plate_threaded_insert",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Gantry_rear_bolt",
+      "originMmXyzw": {
+        "translation": [
+          -10,
+          5,
+          0
+        ],
+        "rotation": [
+          -0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:41:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Gantry_rear_bolt",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0020413866316768346,
+      "comMeters": [
+        -5.270450742500543e-15,
+        -7.238618147912678e-14,
+        0.008589762462580811
+      ],
+      "inertiaKgM2": [
+        3.8075340449002495e-8,
+        1.5078529057099993e-19,
+        2.937537293570305e-19,
+        3.8075340323450196e-8,
+        3.6773805796477166e-19,
+        9.083414218401717e-9
+      ]
+    },
+    {
+      "name": "Rear_plate_threaded_insert_2",
+      "originMmXyzw": {
+        "translation": [
+          10,
+          9,
+          0
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:44:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Rear_plate_threaded_insert_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Gantry_rear_bolt_2",
+      "originMmXyzw": {
+        "translation": [
+          10,
+          5,
+          0
+        ],
+        "rotation": [
+          -0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:47:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Gantry_rear_bolt_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0020413866316768346,
+      "comMeters": [
+        -5.270450742500543e-15,
+        -7.238618147912678e-14,
+        0.008589762462580811
+      ],
+      "inertiaKgM2": [
+        3.8075340449002495e-8,
+        1.5078529057099993e-19,
+        2.937537293570305e-19,
+        3.8075340323450196e-8,
+        3.6773805796477166e-19,
+        9.083414218401717e-9
+      ]
+    },
+    {
+      "name": "Rear_plate_threaded_insert_3",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          9,
+          -10
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:50:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Rear_plate_threaded_insert_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Gantry_rear_bolt_3",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          5,
+          -10
+        ],
+        "rotation": [
+          -0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:53:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Gantry_rear_bolt_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0020413866316768346,
+      "comMeters": [
+        -5.270450742500543e-15,
+        -7.238618147912678e-14,
+        0.008589762462580811
+      ],
+      "inertiaKgM2": [
+        3.8075340449002495e-8,
+        1.5078529057099993e-19,
+        2.937537293570305e-19,
+        3.8075340323450196e-8,
+        3.6773805796477166e-19,
+        9.083414218401717e-9
+      ]
+    },
+    {
+      "name": "Rear_plate_threaded_insert_4",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          9,
+          10
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:56:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Rear_plate_threaded_insert_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Gantry_rear_bolt_4",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          5,
+          10
+        ],
+        "rotation": [
+          -0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:59:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Gantry_rear_bolt_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0020413866316768346,
+      "comMeters": [
+        -5.270450742500543e-15,
+        -7.238618147912678e-14,
+        0.008589762462580811
+      ],
+      "inertiaKgM2": [
+        3.8075340449002495e-8,
+        1.5078529057099993e-19,
+        2.937537293570305e-19,
+        3.8075340323450196e-8,
+        3.6773805796477166e-19,
+        9.083414218401717e-9
+      ]
+    },
+    {
+      "name": "AS5600_pivot_encoder",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          -4,
+          0
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:62:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 1.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_AS5600_pivot_encoder",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0015293539651447003,
+      "comMeters": [
+        -0.000013237232034543745,
+        9.769962616701377e-18,
+        0.0008423793182973545
+      ],
+      "inertiaKgM2": [
+        6.55433685574756e-8,
+        4.346685401357889e-23,
+        -2.3411432659486756e-12,
+        6.369207933984859e-8,
+        -1.9016748630940763e-23,
+        1.2844648024147e-7
+      ]
+    },
+    {
+      "name": "Encoder_post_screw",
+      "originMmXyzw": {
+        "translation": [
+          -7.5,
+          4.399999999999999,
+          -7.5
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:69:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Encoder_post_screw",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0005826549853350348,
+      "comMeters": [
+        6.245715384878281e-10,
+        -1.8450639687650917e-14,
+        0.007233598907836067
+      ],
+      "inertiaKgM2": [
+        6.765380688986564e-9,
+        -4.230005264973503e-15,
+        -1.584521605526437e-15,
+        6.765411568654639e-9,
+        3.238062744992558e-20,
+        1.0508109205919604e-9
+      ]
+    },
+    {
+      "name": "Encoder_post_screw_2",
+      "originMmXyzw": {
+        "translation": [
+          -7.5,
+          4.399999999999999,
+          7.5
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:72:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Encoder_post_screw_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0005826549853350348,
+      "comMeters": [
+        6.245715384878281e-10,
+        -1.8450639687650917e-14,
+        0.007233598907836067
+      ],
+      "inertiaKgM2": [
+        6.765380688986564e-9,
+        -4.230005264973503e-15,
+        -1.584521605526437e-15,
+        6.765411568654639e-9,
+        3.238062744992558e-20,
+        1.0508109205919604e-9
+      ]
+    },
+    {
+      "name": "Encoder_post_screw_3",
+      "originMmXyzw": {
+        "translation": [
+          7.5,
+          4.399999999999999,
+          -7.5
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:75:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Encoder_post_screw_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0005826549853350348,
+      "comMeters": [
+        6.245715384878281e-10,
+        -1.8450639687650917e-14,
+        0.007233598907836067
+      ],
+      "inertiaKgM2": [
+        6.765380688986564e-9,
+        -4.230005264973503e-15,
+        -1.584521605526437e-15,
+        6.765411568654639e-9,
+        3.238062744992558e-20,
+        1.0508109205919604e-9
+      ]
+    },
+    {
+      "name": "Encoder_post_screw_4",
+      "originMmXyzw": {
+        "translation": [
+          7.5,
+          4.399999999999999,
+          7.5
+        ],
+        "rotation": [
+          0.7071067811865476,
+          0,
+          0,
+          0.7071067811865476
+        ]
+      },
+      "id": "component:78:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Encoder_post_screw_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0005826549853350348,
+      "comMeters": [
+        6.245715384878281e-10,
+        -1.8450639687650917e-14,
+        0.007233598907836067
+      ],
+      "inertiaKgM2": [
+        6.765380688986564e-9,
+        -4.230005264973503e-15,
+        -1.584521605526437e-15,
+        6.765411568654639e-9,
+        3.238062744992558e-20,
+        1.0508109205919604e-9
+      ]
+    },
+    {
+      "name": "Cart_clamp_insert",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          4.5,
+          40.6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "id": "component:345:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_Cart_clamp_insert",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "GT2_lower_clamp_jaw",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          4.5,
+          45
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "id": "component:348:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_GT2_lower_clamp_jaw",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0007746424677034097,
+      "comMeters": [
+        7.709388682997087e-15,
+        -5.505818023721076e-15,
+        0.0011470929924603595
+      ],
+      "inertiaKgM2": [
+        5.769037482914448e-9,
+        -5.74634907680405e-21,
+        -4.3372826365149344e-21,
+        1.1237609073603757e-7,
+        3.1222380400546908e-21,
+        1.1741397731209358e-7
+      ]
+    },
+    {
+      "name": "GT2_upper_clamp_jaw",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          4.5,
+          50.9
+        ],
+        "rotation": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "id": "component:351:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_GT2_upper_clamp_jaw",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0007746424677034097,
+      "comMeters": [
+        7.709388682997087e-15,
+        -5.505818023721076e-15,
+        0.0011470929924603595
+      ],
+      "inertiaKgM2": [
+        5.769037482914448e-9,
+        -5.74634907680405e-21,
+        -4.3372826365149344e-21,
+        1.1237609073603757e-7,
+        3.1222380400546908e-21,
+        1.1741397731209358e-7
+      ]
+    },
+    {
+      "name": "GT2_center_screw",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          4.5,
+          40.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "id": "component:354:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Cart_Base",
+      "jointName": "Mount_GT2_center_screw",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0020413866316768346,
+      "comMeters": [
+        -5.270450742500543e-15,
+        -7.238618147912678e-14,
+        0.008589762462580811
+      ],
+      "inertiaKgM2": [
+        3.8075340449002495e-8,
+        1.5078529057099993e-19,
+        2.937537293570305e-19,
+        3.8075340323450196e-8,
+        3.6773805796477166e-19,
+        9.083414218401717e-9
+      ]
+    },
+    {
+      "name": "Return_mounting_plate",
+      "originMmXyzw": {
+        "translation": [
+          2.1316282072803006e-13,
+          0,
+          994.9999999999998
+        ],
+        "rotation": [
+          -1,
+          0,
+          0,
+          0
+        ]
+      },
+      "id": "component:115:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none",
+        "density": 1.24
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_mounting_plate",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.07241406502398019,
+      "comMeters": [
+        0.00013418682891683709,
+        -1.2805178906205582e-7,
+        0.9594005387171214
+      ],
+      "inertiaKgM2": [
+        0.00007180293404574215,
+        -1.1947352558665083e-10,
+        2.241672751594642e-7,
+        0.000059156847388716855,
+        -3.559808411041961e-10,
+        0.00002987098162687756
+      ]
+    },
+    {
+      "name": "Return_stop_carrier",
+      "originMmXyzw": {
+        "translation": [
+          15.000000000000014,
+          0,
+          109.99999999999999
+        ],
+        "rotation": [
+          -0.7071067811865475,
+          0,
+          0.7071067811865475,
+          0
+        ]
+      },
+      "id": "component:118:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none",
+        "density": 1.24
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_stop_carrier",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.02374305938805182,
+      "comMeters": [
+        -0.00021767968593272967,
+        1.6342482922482304e-16,
+        0.015067920601693261
+      ],
+      "inertiaKgM2": [
+        0.000010233420871535207,
+        1.0932057025639764e-19,
+        7.734384136976675e-8,
+        0.000004831753540566032,
+        8.367747352958832e-20,
+        0.000008941983216009526
+      ]
+    },
+    {
+      "name": "Return_NEMA_17_bracket",
+      "originMmXyzw": {
+        "translation": [
+          -44.99999999999999,
+          -20,
+          41.000000000000014
+        ],
+        "rotation": [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:121:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_NEMA_17_bracket",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.013772381624730391,
+      "comMeters": [
+        -4.618527782440651e-17,
+        -0.017134631541480524,
+        -0.010736612180385742
+      ],
+      "inertiaKgM2": [
+        0.000006710604211707649,
+        -2.3486077722163356e-21,
+        1.4091646633298014e-20,
+        0.000006836913401508777,
+        -0.000001869447777330705,
+        0.000006710535885857263
+      ]
+    },
+    {
+      "name": "Return_slot_nut",
+      "originMmXyzw": {
+        "translation": [
+          -5.59999999999998,
+          -10,
+          73.99999999999999
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:124:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_slot_nut",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00012626966253105954,
+      "comMeters": [
+        -4.9549419429695265e-9,
+        6.661338147750939e-18,
+        0.0019306353095963162
+      ],
+      "inertiaKgM2": [
+        6.578723744387194e-10,
+        3.813099636978755e-24,
+        -1.9787150063247337e-16,
+        1.3216453762387704e-9,
+        7.009374332681535e-25,
+        1.6655876702340179e-9
+      ]
+    },
+    {
+      "name": "Return_rail_washer",
+      "originMmXyzw": {
+        "translation": [
+          -14.999999999999986,
+          -10,
+          73.99999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:127:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_rail_washer",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.000056194879581359785,
+      "comMeters": [
+        2.2632207219430711e-13,
+        1.7116453992844995e-13,
+        0.000499999999899429
+      ],
+      "inertiaKgM2": [
+        4.534275713178607e-10,
+        5.709843833640541e-20,
+        -2.0992599971165695e-21,
+        4.534275831313426e-10,
+        1.3617339982057617e-20,
+        8.975402073081511e-10
+      ]
+    },
+    {
+      "name": "Return_rail_screw",
+      "originMmXyzw": {
+        "translation": [
+          -5.999999999999986,
+          -10,
+          73.99999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:130:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_rail_screw",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0026756096423279922,
+      "comMeters": [
+        1.3894440176187573e-10,
+        -8.764905671218842e-14,
+        0.007631786924612246
+      ],
+      "inertiaKgM2": [
+        4.625669727551018e-8,
+        -5.356899327182105e-19,
+        -1.0198793243413061e-15,
+        4.6256697795371145e-8,
+        2.6015210296471823e-19,
+        1.68176835271173e-8
+      ]
+    },
+    {
+      "name": "Return_slot_nut_2",
+      "originMmXyzw": {
+        "translation": [
+          -5.59999999999998,
+          -10,
+          101.99999999999999
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:133:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_slot_nut_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00012626966253105954,
+      "comMeters": [
+        -4.9549419429695265e-9,
+        6.661338147750939e-18,
+        0.0019306353095963162
+      ],
+      "inertiaKgM2": [
+        6.578723744387194e-10,
+        3.813099636978755e-24,
+        -1.9787150063247337e-16,
+        1.3216453762387704e-9,
+        7.009374332681535e-25,
+        1.6655876702340179e-9
+      ]
+    },
+    {
+      "name": "Return_rail_washer_2",
+      "originMmXyzw": {
+        "translation": [
+          -14.999999999999986,
+          -10,
+          101.99999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:136:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_rail_washer_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.000056194879581359785,
+      "comMeters": [
+        2.2632207219430711e-13,
+        1.7116453992844995e-13,
+        0.000499999999899429
+      ],
+      "inertiaKgM2": [
+        4.534275713178607e-10,
+        5.709843833640541e-20,
+        -2.0992599971165695e-21,
+        4.534275831313426e-10,
+        1.3617339982057617e-20,
+        8.975402073081511e-10
+      ]
+    },
+    {
+      "name": "Return_rail_screw_2",
+      "originMmXyzw": {
+        "translation": [
+          -5.999999999999986,
+          -10,
+          101.99999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:139:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_rail_screw_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0026756096423279922,
+      "comMeters": [
+        1.3894440176187573e-10,
+        -8.764905671218842e-14,
+        0.007631786924612246
+      ],
+      "inertiaKgM2": [
+        4.625669727551018e-8,
+        -5.356899327182105e-19,
+        -1.0198793243413061e-15,
+        4.6256697795371145e-8,
+        2.6015210296471823e-19,
+        1.68176835271173e-8
+      ]
+    },
+    {
+      "name": "Return_foot_insert",
+      "originMmXyzw": {
+        "translation": [
+          -10.599999999999994,
+          -10,
+          26
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:142:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_foot_insert",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Return_foot_screw",
+      "originMmXyzw": {
+        "translation": [
+          -10,
+          -10,
+          26
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:145:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_foot_screw",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0018444802767771538,
+      "comMeters": [
+        -5.839329020318473e-15,
+        -8.011377799777867e-14,
+        0.0073954391256852246
+      ],
+      "inertiaKgM2": [
+        2.5399284502501574e-8,
+        1.5078518119468725e-19,
+        2.4169344828975015e-19,
+        2.539928437869389e-8,
+        2.716740748597159e-19,
+        8.690371027163933e-9
+      ]
+    },
+    {
+      "name": "Return_foot_insert_2",
+      "originMmXyzw": {
+        "translation": [
+          -10.599999999999994,
+          -10,
+          56
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:148:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_foot_insert_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Return_foot_screw_2",
+      "originMmXyzw": {
+        "translation": [
+          -10,
+          -10,
+          56
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:151:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_foot_screw_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0018444802767771538,
+      "comMeters": [
+        -5.839329020318473e-15,
+        -8.011377799777867e-14,
+        0.0073954391256852246
+      ],
+      "inertiaKgM2": [
+        2.5399284502501574e-8,
+        1.5078518119468725e-19,
+        2.4169344828975015e-19,
+        2.539928437869389e-8,
+        2.716740748597159e-19,
+        8.690371027163933e-9
+      ]
+    },
+    {
+      "name": "Return_underside_insert",
+      "originMmXyzw": {
+        "translation": [
+          15,
+          -10,
+          28.5
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:154:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_underside_insert",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Return_underside_insert_2",
+      "originMmXyzw": {
+        "translation": [
+          15,
+          -10,
+          4.400000000000006
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:157:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_underside_insert_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Return_slot_nut_3",
+      "originMmXyzw": {
+        "translation": [
+          -5.59999999999998,
+          10,
+          73.99999999999999
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:160:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_slot_nut_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00012626966253105954,
+      "comMeters": [
+        -4.9549419429695265e-9,
+        6.661338147750939e-18,
+        0.0019306353095963162
+      ],
+      "inertiaKgM2": [
+        6.578723744387194e-10,
+        3.813099636978755e-24,
+        -1.9787150063247337e-16,
+        1.3216453762387704e-9,
+        7.009374332681535e-25,
+        1.6655876702340179e-9
+      ]
+    },
+    {
+      "name": "Return_rail_washer_3",
+      "originMmXyzw": {
+        "translation": [
+          -14.999999999999986,
+          10,
+          73.99999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:163:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_rail_washer_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.000056194879581359785,
+      "comMeters": [
+        2.2632207219430711e-13,
+        1.7116453992844995e-13,
+        0.000499999999899429
+      ],
+      "inertiaKgM2": [
+        4.534275713178607e-10,
+        5.709843833640541e-20,
+        -2.0992599971165695e-21,
+        4.534275831313426e-10,
+        1.3617339982057617e-20,
+        8.975402073081511e-10
+      ]
+    },
+    {
+      "name": "Return_rail_screw_3",
+      "originMmXyzw": {
+        "translation": [
+          -5.999999999999986,
+          10,
+          73.99999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:166:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_rail_screw_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0026756096423279922,
+      "comMeters": [
+        1.3894440176187573e-10,
+        -8.764905671218842e-14,
+        0.007631786924612246
+      ],
+      "inertiaKgM2": [
+        4.625669727551018e-8,
+        -5.356899327182105e-19,
+        -1.0198793243413061e-15,
+        4.6256697795371145e-8,
+        2.6015210296471823e-19,
+        1.68176835271173e-8
+      ]
+    },
+    {
+      "name": "Return_slot_nut_4",
+      "originMmXyzw": {
+        "translation": [
+          -5.59999999999998,
+          10,
+          101.99999999999999
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:169:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_slot_nut_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00012626966253105954,
+      "comMeters": [
+        -4.9549419429695265e-9,
+        6.661338147750939e-18,
+        0.0019306353095963162
+      ],
+      "inertiaKgM2": [
+        6.578723744387194e-10,
+        3.813099636978755e-24,
+        -1.9787150063247337e-16,
+        1.3216453762387704e-9,
+        7.009374332681535e-25,
+        1.6655876702340179e-9
+      ]
+    },
+    {
+      "name": "Return_rail_washer_4",
+      "originMmXyzw": {
+        "translation": [
+          -14.999999999999986,
+          10,
+          101.99999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:172:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_rail_washer_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.000056194879581359785,
+      "comMeters": [
+        2.2632207219430711e-13,
+        1.7116453992844995e-13,
+        0.000499999999899429
+      ],
+      "inertiaKgM2": [
+        4.534275713178607e-10,
+        5.709843833640541e-20,
+        -2.0992599971165695e-21,
+        4.534275831313426e-10,
+        1.3617339982057617e-20,
+        8.975402073081511e-10
+      ]
+    },
+    {
+      "name": "Return_rail_screw_4",
+      "originMmXyzw": {
+        "translation": [
+          -5.999999999999986,
+          10,
+          101.99999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:175:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_rail_screw_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0026756096423279922,
+      "comMeters": [
+        1.3894440176187573e-10,
+        -8.764905671218842e-14,
+        0.007631786924612246
+      ],
+      "inertiaKgM2": [
+        4.625669727551018e-8,
+        -5.356899327182105e-19,
+        -1.0198793243413061e-15,
+        4.6256697795371145e-8,
+        2.6015210296471823e-19,
+        1.68176835271173e-8
+      ]
+    },
+    {
+      "name": "Return_foot_insert_3",
+      "originMmXyzw": {
+        "translation": [
+          -10.599999999999994,
+          10,
+          26
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:178:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_foot_insert_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Return_foot_screw_3",
+      "originMmXyzw": {
+        "translation": [
+          -10,
+          10,
+          26
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:181:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_foot_screw_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0018444802767771538,
+      "comMeters": [
+        -5.839329020318473e-15,
+        -8.011377799777867e-14,
+        0.0073954391256852246
+      ],
+      "inertiaKgM2": [
+        2.5399284502501574e-8,
+        1.5078518119468725e-19,
+        2.4169344828975015e-19,
+        2.539928437869389e-8,
+        2.716740748597159e-19,
+        8.690371027163933e-9
+      ]
+    },
+    {
+      "name": "Return_foot_insert_4",
+      "originMmXyzw": {
+        "translation": [
+          -10.599999999999994,
+          10,
+          56
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:184:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_foot_insert_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Return_foot_screw_4",
+      "originMmXyzw": {
+        "translation": [
+          -10,
+          10,
+          56
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:187:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_foot_screw_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0018444802767771538,
+      "comMeters": [
+        -5.839329020318473e-15,
+        -8.011377799777867e-14,
+        0.0073954391256852246
+      ],
+      "inertiaKgM2": [
+        2.5399284502501574e-8,
+        1.5078518119468725e-19,
+        2.4169344828975015e-19,
+        2.539928437869389e-8,
+        2.716740748597159e-19,
+        8.690371027163933e-9
+      ]
+    },
+    {
+      "name": "Return_underside_insert_3",
+      "originMmXyzw": {
+        "translation": [
+          15,
+          10,
+          28.5
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:190:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_underside_insert_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Return_underside_insert_4",
+      "originMmXyzw": {
+        "translation": [
+          15,
+          10,
+          4.400000000000006
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:193:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_underside_insert_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Return_roller_switch",
+      "originMmXyzw": {
+        "translation": [
+          -22.249999999999986,
+          -13.5,
+          112.99999999999999
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865475,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:196:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_roller_switch",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.001349801919290287,
+      "comMeters": [
+        0.0005720606833592168,
+        -2.2204460492503132e-17,
+        0.005601925902061083
+      ],
+      "inertiaKgM2": [
+        2.2353234192879547e-8,
+        -2.6854574557069125e-22,
+        -6.678386277132403e-9,
+        7.028005228135226e-8,
+        -1.918183896933509e-22,
+        5.688806761970565e-8
+      ]
+    },
+    {
+      "name": "Return_switch_screw",
+      "originMmXyzw": {
+        "translation": [
+          -15.499999999999986,
+          -18,
+          115.99999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:201:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_switch_screw",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0005826549853350348,
+      "comMeters": [
+        6.245715384878281e-10,
+        -1.8450639687650917e-14,
+        0.007233598907836067
+      ],
+      "inertiaKgM2": [
+        6.765380688986564e-9,
+        -4.230005264973503e-15,
+        -1.584521605526437e-15,
+        6.765411568654639e-9,
+        3.238062744992558e-20,
+        1.0508109205919604e-9
+      ]
+    },
+    {
+      "name": "Return_switch_screw_2",
+      "originMmXyzw": {
+        "translation": [
+          -15.499999999999986,
+          -9,
+          115.99999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:204:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_switch_screw_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0005826549853350348,
+      "comMeters": [
+        6.245715384878281e-10,
+        -1.8450639687650917e-14,
+        0.007233598907836067
+      ],
+      "inertiaKgM2": [
+        6.765380688986564e-9,
+        -4.230005264973503e-15,
+        -1.584521605526437e-15,
+        6.765411568654639e-9,
+        3.238062744992558e-20,
+        1.0508109205919604e-9
+      ]
+    },
+    {
+      "name": "Drive_mounting_plate",
+      "originMmXyzw": {
+        "translation": [
+          0,
+          0,
+          5
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "id": "component:207:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none",
+        "density": 1.24
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_mounting_plate",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.07241406502398019,
+      "comMeters": [
+        0.00013418682891683709,
+        -1.2805178906205582e-7,
+        0.9594005387171214
+      ],
+      "inertiaKgM2": [
+        0.00007180293404574215,
+        -1.1947352558665083e-10,
+        2.241672751594642e-7,
+        0.000059156847388716855,
+        -3.559808411041961e-10,
+        0.00002987098162687756
+      ]
+    },
+    {
+      "name": "Drive_stop_carrier",
+      "originMmXyzw": {
+        "translation": [
+          15.0000000000001,
+          0,
+          889.9999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:210:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none",
+        "density": 1.24
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_stop_carrier",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.02374305938805182,
+      "comMeters": [
+        -0.00021767968593272967,
+        1.6342482922482304e-16,
+        0.015067920601693261
+      ],
+      "inertiaKgM2": [
+        0.000010233420871535207,
+        1.0932057025639764e-19,
+        7.734384136976675e-8,
+        0.000004831753540566032,
+        8.367747352958832e-20,
+        0.000008941983216009526
+      ]
+    },
+    {
+      "name": "Drive_NEMA_17_bracket",
+      "originMmXyzw": {
+        "translation": [
+          -44.99999999999979,
+          -20,
+          958.9999999999998
+        ],
+        "rotation": [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:213:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_NEMA_17_bracket",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.013772381624730391,
+      "comMeters": [
+        -4.618527782440651e-17,
+        -0.017134631541480524,
+        -0.010736612180385742
+      ],
+      "inertiaKgM2": [
+        0.000006710604211707649,
+        -2.3486077722163356e-21,
+        1.4091646633298014e-20,
+        0.000006836913401508777,
+        -0.000001869447777330705,
+        0.000006710535885857263
+      ]
+    },
+    {
+      "name": "Drive_slot_nut",
+      "originMmXyzw": {
+        "translation": [
+          -5.599999999999923,
+          -10,
+          925.9999999999999
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:216:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_slot_nut",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00012626966253105954,
+      "comMeters": [
+        -4.9549419429695265e-9,
+        6.661338147750939e-18,
+        0.0019306353095963162
+      ],
+      "inertiaKgM2": [
+        6.578723744387194e-10,
+        3.813099636978755e-24,
+        -1.9787150063247337e-16,
+        1.3216453762387704e-9,
+        7.009374332681535e-25,
+        1.6655876702340179e-9
+      ]
+    },
+    {
+      "name": "Drive_rail_washer",
+      "originMmXyzw": {
+        "translation": [
+          -14.9999999999999,
+          -10,
+          925.9999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:219:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_rail_washer",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.000056194879581359785,
+      "comMeters": [
+        2.2632207219430711e-13,
+        1.7116453992844995e-13,
+        0.000499999999899429
+      ],
+      "inertiaKgM2": [
+        4.534275713178607e-10,
+        5.709843833640541e-20,
+        -2.0992599971165695e-21,
+        4.534275831313426e-10,
+        1.3617339982057617e-20,
+        8.975402073081511e-10
+      ]
+    },
+    {
+      "name": "Drive_rail_screw",
+      "originMmXyzw": {
+        "translation": [
+          -5.9999999999999005,
+          -10,
+          925.9999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:222:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_rail_screw",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0026756096423279922,
+      "comMeters": [
+        1.3894440176187573e-10,
+        -8.764905671218842e-14,
+        0.007631786924612246
+      ],
+      "inertiaKgM2": [
+        4.625669727551018e-8,
+        -5.356899327182105e-19,
+        -1.0198793243413061e-15,
+        4.6256697795371145e-8,
+        2.6015210296471823e-19,
+        1.68176835271173e-8
+      ]
+    },
+    {
+      "name": "Drive_slot_nut_2",
+      "originMmXyzw": {
+        "translation": [
+          -5.59999999999981,
+          -10,
+          897.9999999999998
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:225:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_slot_nut_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00012626966253105954,
+      "comMeters": [
+        -4.9549419429695265e-9,
+        6.661338147750939e-18,
+        0.0019306353095963162
+      ],
+      "inertiaKgM2": [
+        6.578723744387194e-10,
+        3.813099636978755e-24,
+        -1.9787150063247337e-16,
+        1.3216453762387704e-9,
+        7.009374332681535e-25,
+        1.6655876702340179e-9
+      ]
+    },
+    {
+      "name": "Drive_rail_washer_2",
+      "originMmXyzw": {
+        "translation": [
+          -14.999999999999787,
+          -10,
+          897.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:228:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_rail_washer_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.000056194879581359785,
+      "comMeters": [
+        2.2632207219430711e-13,
+        1.7116453992844995e-13,
+        0.000499999999899429
+      ],
+      "inertiaKgM2": [
+        4.534275713178607e-10,
+        5.709843833640541e-20,
+        -2.0992599971165695e-21,
+        4.534275831313426e-10,
+        1.3617339982057617e-20,
+        8.975402073081511e-10
+      ]
+    },
+    {
+      "name": "Drive_rail_screw_2",
+      "originMmXyzw": {
+        "translation": [
+          -5.999999999999787,
+          -10,
+          897.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:231:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_rail_screw_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0026756096423279922,
+      "comMeters": [
+        1.3894440176187573e-10,
+        -8.764905671218842e-14,
+        0.007631786924612246
+      ],
+      "inertiaKgM2": [
+        4.625669727551018e-8,
+        -5.356899327182105e-19,
+        -1.0198793243413061e-15,
+        4.6256697795371145e-8,
+        2.6015210296471823e-19,
+        1.68176835271173e-8
+      ]
+    },
+    {
+      "name": "Drive_foot_insert",
+      "originMmXyzw": {
+        "translation": [
+          -10.59999999999981,
+          -10,
+          943.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:234:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_foot_insert",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Drive_foot_screw",
+      "originMmXyzw": {
+        "translation": [
+          -9.999999999999787,
+          -10,
+          943.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:237:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_foot_screw",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0018444802767771538,
+      "comMeters": [
+        -5.839329020318473e-15,
+        -8.011377799777867e-14,
+        0.0073954391256852246
+      ],
+      "inertiaKgM2": [
+        2.5399284502501574e-8,
+        1.5078518119468725e-19,
+        2.4169344828975015e-19,
+        2.539928437869389e-8,
+        2.716740748597159e-19,
+        8.690371027163933e-9
+      ]
+    },
+    {
+      "name": "Drive_foot_insert_2",
+      "originMmXyzw": {
+        "translation": [
+          -10.59999999999981,
+          -10,
+          973.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:240:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_foot_insert_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Drive_foot_screw_2",
+      "originMmXyzw": {
+        "translation": [
+          -9.999999999999787,
+          -10,
+          973.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:243:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_foot_screw_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0018444802767771538,
+      "comMeters": [
+        -5.839329020318473e-15,
+        -8.011377799777867e-14,
+        0.0073954391256852246
+      ],
+      "inertiaKgM2": [
+        2.5399284502501574e-8,
+        1.5078518119468725e-19,
+        2.4169344828975015e-19,
+        2.539928437869389e-8,
+        2.716740748597159e-19,
+        8.690371027163933e-9
+      ]
+    },
+    {
+      "name": "Drive_underside_insert",
+      "originMmXyzw": {
+        "translation": [
+          15.000000000000213,
+          -10,
+          971.4999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:246:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_underside_insert",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Drive_underside_insert_2",
+      "originMmXyzw": {
+        "translation": [
+          15.000000000000213,
+          -10,
+          995.5999999999997
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:249:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_underside_insert_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Drive_slot_nut_3",
+      "originMmXyzw": {
+        "translation": [
+          -5.599999999999923,
+          10,
+          925.9999999999999
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:252:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_slot_nut_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00012626966253105954,
+      "comMeters": [
+        -4.9549419429695265e-9,
+        6.661338147750939e-18,
+        0.0019306353095963162
+      ],
+      "inertiaKgM2": [
+        6.578723744387194e-10,
+        3.813099636978755e-24,
+        -1.9787150063247337e-16,
+        1.3216453762387704e-9,
+        7.009374332681535e-25,
+        1.6655876702340179e-9
+      ]
+    },
+    {
+      "name": "Drive_rail_washer_3",
+      "originMmXyzw": {
+        "translation": [
+          -14.9999999999999,
+          10,
+          925.9999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:255:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_rail_washer_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.000056194879581359785,
+      "comMeters": [
+        2.2632207219430711e-13,
+        1.7116453992844995e-13,
+        0.000499999999899429
+      ],
+      "inertiaKgM2": [
+        4.534275713178607e-10,
+        5.709843833640541e-20,
+        -2.0992599971165695e-21,
+        4.534275831313426e-10,
+        1.3617339982057617e-20,
+        8.975402073081511e-10
+      ]
+    },
+    {
+      "name": "Drive_rail_screw_3",
+      "originMmXyzw": {
+        "translation": [
+          -5.9999999999999005,
+          10,
+          925.9999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:258:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_rail_screw_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0026756096423279922,
+      "comMeters": [
+        1.3894440176187573e-10,
+        -8.764905671218842e-14,
+        0.007631786924612246
+      ],
+      "inertiaKgM2": [
+        4.625669727551018e-8,
+        -5.356899327182105e-19,
+        -1.0198793243413061e-15,
+        4.6256697795371145e-8,
+        2.6015210296471823e-19,
+        1.68176835271173e-8
+      ]
+    },
+    {
+      "name": "Drive_slot_nut_4",
+      "originMmXyzw": {
+        "translation": [
+          -5.59999999999981,
+          10,
+          897.9999999999998
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:261:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_slot_nut_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00012626966253105954,
+      "comMeters": [
+        -4.9549419429695265e-9,
+        6.661338147750939e-18,
+        0.0019306353095963162
+      ],
+      "inertiaKgM2": [
+        6.578723744387194e-10,
+        3.813099636978755e-24,
+        -1.9787150063247337e-16,
+        1.3216453762387704e-9,
+        7.009374332681535e-25,
+        1.6655876702340179e-9
+      ]
+    },
+    {
+      "name": "Drive_rail_washer_4",
+      "originMmXyzw": {
+        "translation": [
+          -14.999999999999787,
+          10,
+          897.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:264:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_rail_washer_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.000056194879581359785,
+      "comMeters": [
+        2.2632207219430711e-13,
+        1.7116453992844995e-13,
+        0.000499999999899429
+      ],
+      "inertiaKgM2": [
+        4.534275713178607e-10,
+        5.709843833640541e-20,
+        -2.0992599971165695e-21,
+        4.534275831313426e-10,
+        1.3617339982057617e-20,
+        8.975402073081511e-10
+      ]
+    },
+    {
+      "name": "Drive_rail_screw_4",
+      "originMmXyzw": {
+        "translation": [
+          -5.999999999999787,
+          10,
+          897.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:267:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_rail_screw_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0026756096423279922,
+      "comMeters": [
+        1.3894440176187573e-10,
+        -8.764905671218842e-14,
+        0.007631786924612246
+      ],
+      "inertiaKgM2": [
+        4.625669727551018e-8,
+        -5.356899327182105e-19,
+        -1.0198793243413061e-15,
+        4.6256697795371145e-8,
+        2.6015210296471823e-19,
+        1.68176835271173e-8
+      ]
+    },
+    {
+      "name": "Drive_foot_insert_3",
+      "originMmXyzw": {
+        "translation": [
+          -10.59999999999981,
+          10,
+          943.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:270:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_foot_insert_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Drive_foot_screw_3",
+      "originMmXyzw": {
+        "translation": [
+          -9.999999999999787,
+          10,
+          943.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:273:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_foot_screw_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0018444802767771538,
+      "comMeters": [
+        -5.839329020318473e-15,
+        -8.011377799777867e-14,
+        0.0073954391256852246
+      ],
+      "inertiaKgM2": [
+        2.5399284502501574e-8,
+        1.5078518119468725e-19,
+        2.4169344828975015e-19,
+        2.539928437869389e-8,
+        2.716740748597159e-19,
+        8.690371027163933e-9
+      ]
+    },
+    {
+      "name": "Drive_foot_insert_4",
+      "originMmXyzw": {
+        "translation": [
+          -10.59999999999981,
+          10,
+          973.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:276:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_foot_insert_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Drive_foot_screw_4",
+      "originMmXyzw": {
+        "translation": [
+          -9.999999999999787,
+          10,
+          973.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:279:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_foot_screw_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0018444802767771538,
+      "comMeters": [
+        -5.839329020318473e-15,
+        -8.011377799777867e-14,
+        0.0073954391256852246
+      ],
+      "inertiaKgM2": [
+        2.5399284502501574e-8,
+        1.5078518119468725e-19,
+        2.4169344828975015e-19,
+        2.539928437869389e-8,
+        2.716740748597159e-19,
+        8.690371027163933e-9
+      ]
+    },
+    {
+      "name": "Drive_underside_insert_3",
+      "originMmXyzw": {
+        "translation": [
+          15.000000000000213,
+          10,
+          971.4999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:282:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_underside_insert_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Drive_underside_insert_4",
+      "originMmXyzw": {
+        "translation": [
+          15.000000000000213,
+          10,
+          995.5999999999997
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:285:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 8.5
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_underside_insert_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00039682456371295153,
+      "comMeters": [
+        -2.3656632208712837e-14,
+        1.3872272771062171e-13,
+        0.0021951678327754923
+      ],
+      "inertiaKgM2": [
+        1.7544018546160928e-9,
+        -2.2972748639241337e-20,
+        -1.886677326409639e-19,
+        1.7544018704249784e-9,
+        4.493367205303858e-20,
+        2.2769343146029986e-9
+      ]
+    },
+    {
+      "name": "Drive_roller_switch",
+      "originMmXyzw": {
+        "translation": [
+          -22.2499999999999,
+          -13.5,
+          886.9999999999999
+        ],
+        "rotation": [
+          0.7071067811865475,
+          -0.7071067811865475,
+          0,
+          0
+        ]
+      },
+      "id": "component:288:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_roller_switch",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.001349801919290287,
+      "comMeters": [
+        0.0005720606833592168,
+        -2.2204460492503132e-17,
+        0.005601925902061083
+      ],
+      "inertiaKgM2": [
+        2.2353234192879547e-8,
+        -2.6854574557069125e-22,
+        -6.678386277132403e-9,
+        7.028005228135226e-8,
+        -1.918183896933509e-22,
+        5.688806761970565e-8
+      ]
+    },
+    {
+      "name": "Drive_switch_screw",
+      "originMmXyzw": {
+        "translation": [
+          -15.499999999999787,
+          -18,
+          883.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:293:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_switch_screw",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0005826549853350348,
+      "comMeters": [
+        6.245715384878281e-10,
+        -1.8450639687650917e-14,
+        0.007233598907836067
+      ],
+      "inertiaKgM2": [
+        6.765380688986564e-9,
+        -4.230005264973503e-15,
+        -1.584521605526437e-15,
+        6.765411568654639e-9,
+        3.238062744992558e-20,
+        1.0508109205919604e-9
+      ]
+    },
+    {
+      "name": "Drive_switch_screw_2",
+      "originMmXyzw": {
+        "translation": [
+          -15.499999999999787,
+          -9,
+          883.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:296:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Drive_switch_screw_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0005826549853350348,
+      "comMeters": [
+        6.245715384878281e-10,
+        -1.8450639687650917e-14,
+        0.007233598907836067
+      ],
+      "inertiaKgM2": [
+        6.765380688986564e-9,
+        -4.230005264973503e-15,
+        -1.584521605526437e-15,
+        6.765411568654639e-9,
+        3.238062744992558e-20,
+        1.0508109205919604e-9
+      ]
+    },
+    {
+      "name": "17HS4401_NEMA_17_motor",
+      "originMmXyzw": {
+        "translation": [
+          -44.99999999999979,
+          18,
+          958.9999999999998
+        ],
+        "rotation": [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:299:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "manufacturerLabel": "SIMAX3D",
+            "model": "17HS4401",
+            "motorType": "stepper",
+            "supplier": "amazon",
+            "sku": "B088B756MY",
+            "source": "PARTS.md",
+            "listedCurrentA": 1.5,
+            "verification": "unverified candidate; check datasheet and installed unit"
+          },
+          "motorSpec": {
+            "id": "17hs4401",
+            "revision": 1,
+            "model": "SIMAX3D 17HS4401",
+            "kind": "stepper",
+            "sku": "B088B756MY",
+            "source": "https://www.ece.ucf.edu/seniordesign/fa2020sp2021/g07/Senior%20Design%201%20Final%20Doc.pdf#page=73",
+            "note": "Provisional secondary reference. PARTS.md lists 1.5 A versus 1.65 A in the comparison. Check your unit. Resistance estimated from rated voltage/current. Kt estimated for two energized phases.",
+            "ratio": 1,
+            "stepDeg": 1.8,
+            "ratedVoltageV": 2.8,
+            "phaseCurrentA": 1.65,
+            "inductanceH": 0.0032,
+            "resistanceOhm": 1.696969696969697,
+            "holdingNm": 0.3138,
+            "ktNmPerA": 0.1344788532947507
+          }
+        },
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_17HS4401_NEMA_17_motor",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0654236372521215,
+      "comMeters": [
+        -1.0774968153270947e-9,
+        0.00008967554357551321,
+        0.019279198645919333
+      ],
+      "inertiaKgM2": [
+        0.00001752835386996449,
+        4.810330836317759e-14,
+        1.93393339610394e-12,
+        0.00001739992345418505,
+        8.794925589296498e-8,
+        0.00001813182355512007
+      ]
+    },
+    {
+      "name": "GT2_20T_drive_pulley",
+      "originMmXyzw": {
+        "translation": [
+          -44.99999999999979,
+          -26.25,
+          958.9999999999998
+        ],
+        "rotation": [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:306:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_GT2_20T_drive_pulley",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0020671151196780106,
+      "comMeters": [
+        -0.00011190354781610167,
+        0.00011176263891105085,
+        0.008486760801784822
+      ],
+      "inertiaKgM2": [
+        7.577365054418194e-8,
+        -2.5864086625936017e-11,
+        9.283188641050411e-10,
+        7.577126695809351e-8,
+        -9.271530282345198e-10,
+        6.340937912180755e-8
+      ]
+    },
+    {
+      "name": "Motor_flange_screw",
+      "originMmXyzw": {
+        "translation": [
+          -29.4999999999999,
+          -15,
+          943.5
+        ],
+        "rotation": [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:309:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Motor_flange_screw",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0009213786232969482,
+      "comMeters": [
+        -1.0801448624420118e-13,
+        -2.9893656218666176e-14,
+        0.0068363963472568125
+      ],
+      "inertiaKgM2": [
+        1.0565863813748926e-8,
+        -2.1792689016706158e-20,
+        -7.557109794847825e-19,
+        1.0565863807924324e-8,
+        7.3364853444428e-20,
+        2.5045841309979368e-9
+      ]
+    },
+    {
+      "name": "Motor_flange_screw_2",
+      "originMmXyzw": {
+        "translation": [
+          -60.4999999999999,
+          -15,
+          943.5
+        ],
+        "rotation": [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:312:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Motor_flange_screw_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0009213786232969482,
+      "comMeters": [
+        -1.0801448624420118e-13,
+        -2.9893656218666176e-14,
+        0.0068363963472568125
+      ],
+      "inertiaKgM2": [
+        1.0565863813748926e-8,
+        -2.1792689016706158e-20,
+        -7.557109794847825e-19,
+        1.0565863807924324e-8,
+        7.3364853444428e-20,
+        2.5045841309979368e-9
+      ]
+    },
+    {
+      "name": "Motor_flange_screw_3",
+      "originMmXyzw": {
+        "translation": [
+          -29.499999999999787,
+          -15,
+          974.4999999999998
+        ],
+        "rotation": [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:315:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Motor_flange_screw_3",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0009213786232969482,
+      "comMeters": [
+        -1.0801448624420118e-13,
+        -2.9893656218666176e-14,
+        0.0068363963472568125
+      ],
+      "inertiaKgM2": [
+        1.0565863813748926e-8,
+        -2.1792689016706158e-20,
+        -7.557109794847825e-19,
+        1.0565863807924324e-8,
+        7.3364853444428e-20,
+        2.5045841309979368e-9
+      ]
+    },
+    {
+      "name": "Motor_flange_screw_4",
+      "originMmXyzw": {
+        "translation": [
+          -60.49999999999979,
+          -15,
+          974.4999999999998
+        ],
+        "rotation": [
+          0.5,
+          -0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "id": "component:318:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Motor_flange_screw_4",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0009213786232969482,
+      "comMeters": [
+        -1.0801448624420118e-13,
+        -2.9893656218666176e-14,
+        0.0068363963472568125
+      ],
+      "inertiaKgM2": [
+        1.0565863813748926e-8,
+        -2.1792689016706158e-20,
+        -7.557109794847825e-19,
+        1.0565863807924324e-8,
+        7.3364853444428e-20,
+        2.5045841309979368e-9
+      ]
+    },
+    {
+      "name": "GT2_return_idler",
+      "originMmXyzw": {
+        "translation": [
+          -29.499999999999993,
+          -35.5,
+          25.500000000000014
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ]
+      },
+      "id": "component:321:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_GT2_return_idler",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0010704298610732762,
+      "comMeters": [
+        7.096545573404001e-15,
+        -2.6971231104330277e-13,
+        0.004750000003730388
+      ],
+      "inertiaKgM2": [
+        2.3890243588942093e-8,
+        -4.380111124933588e-19,
+        6.869005745588887e-19,
+        2.389024348710471e-8,
+        3.062121767132666e-19,
+        2.8049012465398434e-8
+      ]
+    },
+    {
+      "name": "Return_axle",
+      "originMmXyzw": {
+        "translation": [
+          -29.499999999999993,
+          -35.5,
+          25.500000000000014
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ]
+      },
+      "id": "component:324:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_axle",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00040635005288987947,
+      "comMeters": [
+        -1.7181811529098922e-14,
+        -1.1876462063685459e-14,
+        0.006165393754409687
+      ],
+      "inertiaKgM2": [
+        1.7035625841550296e-8,
+        -2.9503657628021997e-20,
+        -3.661373441372406e-20,
+        1.703562584896866e-8,
+        -9.370554418676233e-20,
+        1.6778603192199584e-9
+      ]
+    },
+    {
+      "name": "Return_spacer",
+      "originMmXyzw": {
+        "translation": [
+          -29.499999999999993,
+          -26,
+          25.500000000000014
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ]
+      },
+      "id": "component:327:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_spacer",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00009171195563858922,
+      "comMeters": [
+        6.217248937900877e-18,
+        1.573720592874826e-20,
+        0.0014999999999999979
+      ],
+      "inertiaKgM2": [
+        5.779348866662516e-10,
+        5.0182080713057086e-26,
+        1.140392117573662e-24,
+        5.779348789287386e-10,
+        -1.1157741397482826e-26,
+        1.0183018321371053e-9
+      ]
+    },
+    {
+      "name": "Return_lock_nut",
+      "originMmXyzw": {
+        "translation": [
+          -29.499999999999993,
+          -20,
+          25.500000000000014
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ]
+      },
+      "id": "component:330:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_lock_nut",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.000056787921351697176,
+      "comMeters": [
+        1.5053336355208558e-13,
+        -8.70621082701241e-14,
+        0.0014999999953009247
+      ],
+      "inertiaKgM2": [
+        1.929727593026337e-10,
+        -1.0691169565402996e-20,
+        3.0262683746523236e-25,
+        1.929727597291459e-10,
+        2.342412971108303e-21,
+        3.024952641997436e-10
+      ]
+    },
+    {
+      "name": "GT2_return_idler_2",
+      "originMmXyzw": {
+        "translation": [
+          -60.49999999999999,
+          -35.5,
+          56.500000000000014
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ]
+      },
+      "id": "component:333:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_GT2_return_idler_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0010704298610732762,
+      "comMeters": [
+        7.096545573404001e-15,
+        -2.6971231104330277e-13,
+        0.004750000003730388
+      ],
+      "inertiaKgM2": [
+        2.3890243588942093e-8,
+        -4.380111124933588e-19,
+        6.869005745588887e-19,
+        2.389024348710471e-8,
+        3.062121767132666e-19,
+        2.8049012465398434e-8
+      ]
+    },
+    {
+      "name": "Return_axle_2",
+      "originMmXyzw": {
+        "translation": [
+          -60.49999999999999,
+          -35.5,
+          56.500000000000014
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ]
+      },
+      "id": "component:336:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_axle_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00040635005288987947,
+      "comMeters": [
+        -1.7181811529098922e-14,
+        -1.1876462063685459e-14,
+        0.006165393754409687
+      ],
+      "inertiaKgM2": [
+        1.7035625841550296e-8,
+        -2.9503657628021997e-20,
+        -3.661373441372406e-20,
+        1.703562584896866e-8,
+        -9.370554418676233e-20,
+        1.6778603192199584e-9
+      ]
+    },
+    {
+      "name": "Return_spacer_2",
+      "originMmXyzw": {
+        "translation": [
+          -60.49999999999999,
+          -26,
+          56.500000000000014
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ]
+      },
+      "id": "component:339:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_spacer_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00009171195563858922,
+      "comMeters": [
+        6.217248937900877e-18,
+        1.573720592874826e-20,
+        0.0014999999999999979
+      ],
+      "inertiaKgM2": [
+        5.779348866662516e-10,
+        5.0182080713057086e-26,
+        1.140392117573662e-24,
+        5.779348789287386e-10,
+        -1.1157741397482826e-26,
+        1.0183018321371053e-9
+      ]
+    },
+    {
+      "name": "Return_lock_nut_2",
+      "originMmXyzw": {
+        "translation": [
+          -60.49999999999999,
+          -20,
+          56.500000000000014
+        ],
+        "rotation": [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5
+        ]
+      },
+      "id": "component:342:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Return_lock_nut_2",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.000056787921351697176,
+      "comMeters": [
+        1.5053336355208558e-13,
+        -8.70621082701241e-14,
+        0.0014999999953009247
+      ],
+      "inertiaKgM2": [
+        1.929727593026337e-10,
+        -1.0691169565402996e-20,
+        3.0262683746523236e-25,
+        1.929727597291459e-10,
+        2.342412971108303e-21,
+        3.024952641997436e-10
+      ]
+    },
+    {
+      "name": "GT2_6_mm_belt",
+      "originMmXyzw": {
+        "translation": [
+          -1.4210854715202004e-14,
+          -14,
+          -59.999999999999986
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:357:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_GT2_6_mm_belt",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0160630740261905,
+      "comMeters": [
+        0.5490632295964561,
+        -0.017,
+        0.04929431776198523
+      ],
+      "inertiaKgM2": [
+        0.000002363875902856436,
+        -2.4025418685717885e-20,
+        -0.000002507108557678852,
+        0.0012488115175491373,
+        2.140031355616201e-22,
+        0.001246544020090438
+      ]
+    },
+    {
+      "name": "Bench_breadboard",
+      "originMmXyzw": {
+        "translation": [
+          15.000000000000213,
+          162,
+          839.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:360:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Bench_breadboard",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0804307178463666,
+      "comMeters": [
+        -8.775202786637237e-16,
+        6.394884621840901e-16,
+        0.004447159428061084
+      ],
+      "inertiaKgM2": [
+        0.0001830001980528868,
+        -4.1330491133701006e-18,
+        2.5145763410990656e-20,
+        0.000021139526602342728,
+        -8.138083431193339e-19,
+        0.0002030675864166215
+      ]
+    },
+    {
+      "name": "Bench_A4988",
+      "originMmXyzw": {
+        "translation": [
+          4.000000000000213,
+          162,
+          839.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:366:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Bench_A4988",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.0007692028242533681,
+      "comMeters": [
+        -0.000029825880918073367,
+        -0.000026689492854222506,
+        0.0002185440010419164
+      ],
+      "inertiaKgM2": [
+        2.7498269978507676e-8,
+        8.202505011548387e-11,
+        4.613852234413163e-11,
+        2.0636512876353514e-8,
+        3.9008642740337125e-11,
+        4.4481637128971746e-8
+      ]
+    },
+    {
+      "name": "Bench_driver_heat_sink",
+      "originMmXyzw": {
+        "translation": [
+          1.3800000000002086,
+          162,
+          839.9999999999998
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:374:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Bench_driver_heat_sink",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.00016640000915527344,
+      "comMeters": [
+        0,
+        0,
+        0.0020384615913650664
+      ],
+      "inertiaKgM2": [
+        1.2754872489869e-9,
+        -1.1823431773569371e-24,
+        0,
+        1.2468153084351426e-9,
+        0,
+        1.7462614904378256e-9
+      ]
+    },
+    {
+      "name": "Bench_electrolytic_capacitor",
+      "originMmXyzw": {
+        "translation": [
+          6.0000000000000995,
+          202,
+          854.9999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:377:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Bench_electrolytic_capacitor",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.002384326538009503,
+      "comMeters": [
+        1.361577517400292e-14,
+        9.569376919152794e-15,
+        0.01056199966278804
+      ],
+      "inertiaKgM2": [
+        1.1003847875872413e-7,
+        -2.5902506805808494e-20,
+        -3.368510061480588e-19,
+        1.1003847897649114e-7,
+        -2.3403015606209494e-19,
+        4.273218585207071e-8
+      ]
+    },
+    {
+      "name": "Bench_screw_terminal_breakout",
+      "originMmXyzw": {
+        "translation": [
+          15.0000000000001,
+          162,
+          729.9999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:381:nema-drive",
+      "settings": {
+        "simulation": {
+          "metadata": {
+            "densitySource": "nominal estimate, verify against measured mass"
+          }
+        },
+        "collisionMode": "none",
+        "density": 7.85
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Bench_screw_terminal_breakout",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.1359464673863412,
+      "comMeters": [
+        -5.471179065352771e-16,
+        -4.902744876744692e-16,
+        0.003906258451852067
+      ],
+      "inertiaKgM2": [
+        0.000048468234801473116,
+        -2.0710134128614437e-18,
+        -1.5841707075992385e-19,
+        0.00005631827275292814,
+        -2.0671495818672992e-19,
+        0.00010189285458830766
+      ]
+    },
+    {
+      "name": "Bench_ESP32",
+      "originMmXyzw": {
+        "translation": [
+          3.4000000000000767,
+          162,
+          729.9999999999999
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865475,
+          0,
+          0.7071067811865475
+        ]
+      },
+      "id": "component:387:nema-drive",
+      "settings": {
+        "simulation": {},
+        "collisionMode": "none"
+      },
+      "parent": "Seekliny_black_anodized_2040",
+      "jointName": "Mount_Bench_ESP32",
+      "kind": "fixed",
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "velocity": 1,
+      "motor": false,
+      "damping": 0,
+      "friction": 0,
+      "massKg": 0.003965793664860585,
+      "comMeters": [
+        -0.000032376874968582216,
+        0.0024502755315806935,
+        0.0012192130687002209
+      ],
+      "inertiaKgM2": [
+        7.95426441863919e-7,
+        -1.7654154621187521e-9,
+        1.8311305454005407e-10,
+        2.6066418035112896e-7,
+        -1.7109888632382328e-8,
+        0.0000010358505109563944
+      ]
+    }
+  ],
+  "warnings": [
+    "Cart_Base has no rotor inertia. Reflected inertia omitted.",
+    "Return_NEMA_17_bracket uses default density 1 g/cm³",
+    "Return_slot_nut uses default density 1 g/cm³",
+    "Return_rail_washer uses default density 1 g/cm³",
+    "Return_slot_nut_2 uses default density 1 g/cm³",
+    "Return_rail_washer_2 uses default density 1 g/cm³",
+    "Return_slot_nut_3 uses default density 1 g/cm³",
+    "Return_rail_washer_3 uses default density 1 g/cm³",
+    "Return_slot_nut_4 uses default density 1 g/cm³",
+    "Return_rail_washer_4 uses default density 1 g/cm³",
+    "Return_roller_switch uses default density 1 g/cm³",
+    "Drive_NEMA_17_bracket uses default density 1 g/cm³",
+    "Drive_slot_nut uses default density 1 g/cm³",
+    "Drive_rail_washer uses default density 1 g/cm³",
+    "Drive_slot_nut_2 uses default density 1 g/cm³",
+    "Drive_rail_washer_2 uses default density 1 g/cm³",
+    "Drive_slot_nut_3 uses default density 1 g/cm³",
+    "Drive_rail_washer_3 uses default density 1 g/cm³",
+    "Drive_slot_nut_4 uses default density 1 g/cm³",
+    "Drive_rail_washer_4 uses default density 1 g/cm³",
+    "Drive_roller_switch uses default density 1 g/cm³",
+    "17HS4401_NEMA_17_motor uses default density 1 g/cm³",
+    "GT2_20T_drive_pulley uses default density 1 g/cm³",
+    "GT2_return_idler uses default density 1 g/cm³",
+    "Return_axle uses default density 1 g/cm³",
+    "Return_spacer uses default density 1 g/cm³",
+    "Return_lock_nut uses default density 1 g/cm³",
+    "GT2_return_idler_2 uses default density 1 g/cm³",
+    "Return_axle_2 uses default density 1 g/cm³",
+    "Return_spacer_2 uses default density 1 g/cm³",
+    "Return_lock_nut_2 uses default density 1 g/cm³",
+    "GT2_lower_clamp_jaw uses default density 1 g/cm³",
+    "GT2_upper_clamp_jaw uses default density 1 g/cm³",
+    "GT2_6_mm_belt uses default density 1 g/cm³",
+    "Bench_breadboard uses default density 1 g/cm³",
+    "Bench_A4988 uses default density 1 g/cm³",
+    "Bench_driver_heat_sink uses default density 1 g/cm³",
+    "Bench_electrolytic_capacitor uses default density 1 g/cm³",
+    "Bench_ESP32 uses default density 1 g/cm³",
+    "Pivot_shaft_150_mm_stock uses default URDF effort or velocity of 1 SI unit"
+  ]
+}
