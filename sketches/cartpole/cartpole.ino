@@ -9,7 +9,6 @@ const int LIMIT_PIN_1 = 27;  // Right
 const int LIMIT_PIN_2 = 13;  // Left
 const int LIMIT_DEBOUNCE = 25;
 
-
 // Angle sensor
 const int AS5600_ADDR = 0x36;
 const int AS5600_SDA_PIN = 23;
@@ -25,7 +24,6 @@ volatile float K_P  = 0.09f;
 volatile float K_I  = 2.00f; // 2.00
 volatile float K_D  = 0.00f;
 volatile float BIAS = 0.00f;
-
 
 // const int DIV_PER_STEP = 1; // Full step
 const int DIV_PER_STEP = 16; // Microsteps
