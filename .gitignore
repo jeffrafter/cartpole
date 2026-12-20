@@ -34,8 +34,6 @@ build/
 *.bdy.assets
 
 venv
-# Reproducible native part library (other project CAD stays local)
-!boundary/hardware/*.bdy
-
-# Local Amazon media and listing text
-boundary/.product-cache/
+# Shared hardware, installed from boms.bot by `bom install`
+boundary/hardware/
+bom.lock

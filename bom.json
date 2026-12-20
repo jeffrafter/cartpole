@@ -1,0 +1,137 @@
+{
+  "name": "cartpole",
+  "version": "0.1.0",
+  "description": "A cart-pole balancing robot: NEMA 17 belt drive on a 1 m 2040 rail, ESP32 controller, AS5600 pole encoder.",
+  "homepage": "https://boms.bot",
+  "install": "boundary/hardware",
+  "parts": {
+    "@hardware/17hs4401": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/nema17-l": {
+      "version": "latest",
+      "quantity": 2
+    },
+    "@hardware/gt2-pulley": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/gt2-idler": {
+      "version": "latest",
+      "quantity": 2
+    },
+    "@hardware/gt2-belt": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/gt2-clamp": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/rail-2040": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/unit-b0bghm898b": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/unit-b08d5zd528": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/unit-b07bnd65c8": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/stepstick-heatsink": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/unit-b0cm3c8kft": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/encoder-magnet": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/unit-b07fzbzgzd": {
+      "version": "latest",
+      "quantity": 2
+    },
+    "@hardware/stepper-lead": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/jumper-10cm": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/jumper-20cm": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/unit-b07hgt44xy": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/pole-tube": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/pivot-shaft": {
+      "version": "latest",
+      "quantity": 1
+    },
+    "@hardware/608-2rs": {
+      "version": "latest",
+      "quantity": 2
+    },
+    "@hardware/unit-b08sk2lnnv": {
+      "version": "latest",
+      "quantity": 2
+    },
+    "@hardware/unit-b096f1bj7c": {
+      "version": "latest",
+      "quantity": 5
+    },
+    "@hardware/ruthex-m4-81": {
+      "version": "latest",
+      "quantity": 4
+    },
+    "@hardware/socket-m4x30": {
+      "version": "latest",
+      "quantity": 4
+    },
+    "@hardware/socket-m4x10": {
+      "version": "latest",
+      "quantity": 5
+    },
+    "@hardware/socket-m4x8": {
+      "version": "latest",
+      "quantity": 8
+    },
+    "@hardware/socket-m3x8": {
+      "version": "latest",
+      "quantity": 4
+    },
+    "@hardware/tap-M2.6": {
+      "version": "latest",
+      "quantity": 8
+    },
+    "@hardware/socket-m5x10": {
+      "version": "latest",
+      "quantity": 8
+    },
+    "@hardware/washer-m5": {
+      "version": "latest",
+      "quantity": 8
+    },
+    "@hardware/t-nut-m5": {
+      "version": "latest",
+      "quantity": 8
+    }
+  }
+}

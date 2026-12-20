@@ -1,6 +1,6 @@
 """Drive-specific solids. Run with CadQuery 2.8, then bun tools/nema-assembly.ts."""
 
-from detailed_hardware import box, disk, ring, hexagon, bevel, feature, root, B, S, P
+from cad import box, disk, ring, hexagon, bevel, feature, root, B, S, P
 import json, math, cadquery as cq
 
 out = root / "nema-drive"
