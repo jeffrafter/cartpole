@@ -17,7 +17,7 @@ def joint_fit():
     mj.mj_mulM(model, data, column, np.array([0.0, 1.0]))
     inertia = float(column[1])
     recordings = {
-        name: read(ROOT.parent / name) for name in ("swing.csv", "swing175.csv")
+        name: read(ROOT.parent / "data" / name) for name in ("swing.csv", "swing175.csv")
     }
     cycles = [cycle_data(t, q, inertia) for t, q in recordings.values()]
     pivot = coefficients(

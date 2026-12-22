@@ -121,18 +121,18 @@ Omit `--train` to compare saved policies. Both face identical 25 s scenarios sta
 1. Disconnect motor power. Fix the carriage mechanically at center so it cannot translate. Leave the pole free to rotate. Power the ESP32 and encoder by USB.
 2. Upload [FreeSwing](FreeSwing/FreeSwing.ino) in Arduino IDE. This temporarily replaces the running controller on the ESP32. Close Serial Monitor.
 3. Run the capture command below from the project root. At the recording prompt, raise the pole to approximately horizontal and release without pushing. Let it swing undisturbed. If needed, specify `--port /dev/cu.usb…` and `--seconds 90`.
-4. Run the second command to get `swing.fit.json` and `swing.svg`. Repeat from the other side with a new filename. Restore the original cartpole sketch before normal operation.
+4. Run the second command to get `data/swing.fit.json` and `data/swing.svg`. Repeat from the other side with a new filename. Restore the original cartpole sketch before normal operation.
 
 ```sh
-uv run --no-project --with pyserial python simulation/free_swing.py swing.csv --capture
-uv run --no-project --with mujoco python simulation/free_swing.py swing.csv
+uv run --no-project --with pyserial python simulation/free_swing.py data/swing.csv --capture
+uv run --no-project --with mujoco python simulation/free_swing.py data/swing.csv
 ```
 
 The logger uses device timestamps and 12-bit AS5600 counts. For existing logs the required CSV columns are `time_us,rawAngle`. Avoid moving the cart or touching the pole during decay. The analysis uses the fixed-cart pivot inertia from the current NEMA XML, derives the gravity term from amplitude-corrected periods, and fits nonnegative viscous and dry friction from energy lost between turning points. The shaded region compares predicted and recorded amplitudes on the last 30% of peaks. Absolute torque estimates scale with the assumed inertia. Air drag and bearing losses are combined. The tool does not change CAD, training or motor parameters.
 
 ### Replay with measured pivot losses
 
-Keep `swing.csv` and `swing175.csv` in the project root. The following commands share a fit of viscous, dry and quadratic losses from both recordings. The measured values replace the simulated pivot damping draw. The original policy, motor model and CAD inertia stay fixed.
+Keep `swing.csv` and `swing175.csv` in `data/`. The following commands share a fit of viscous, dry and quadratic losses from both recordings. The measured values replace the simulated pivot damping draw. The original policy, motor model and CAD inertia stay fixed.
 
 ```sh
 uv run --no-project --with mujoco mjpython simulation/swingup.py --replay --calibrated
@@ -143,7 +143,7 @@ Omit `--calibrated` to see the baseline. The comparison writes `simulation/pivot
 
 ### Compare saved simulations
 
-Extract [original.zip](original.zip) to an empty directory to preserve the pre-retraining state. The [calibrated version](calibrated/README.md) is also archived in [calibrated.zip](calibrated.zip). From the project root, replay the original, the original with measured losses, then the retrained controller with measured losses and earlier braking.
+The [calibrated version](calibrated/README.md) is self-contained and leaves the original policies in this folder unchanged. From the project root, replay the original, the original with measured losses, then the retrained controller with measured losses and earlier braking.
 
 ```sh
 uv run --no-project --with mujoco mjpython simulation/swingup.py --replay
@@ -158,14 +158,14 @@ Use [RailMap](RailMap/RailMap.ino) on the same ESP32 wiring as the cartpole sket
 From the repository root run
 
 ```sh
-uv run --no-project --with numpy --with pyserial python simulation/rail_map.py RailMap.csv --capture
+uv run --no-project --with numpy --with pyserial python simulation/rail_map.py data/RailMap.csv --capture
 ```
 
 Use `--port /dev/cu.…` if multiple boards are connected. Typing START begins homing to the right then left. Ctrl-C requests a stop. The sketch also stops on heartbeat loss, timeout or unexpected switch activation. Reset the board before repeating with a new CSV name.
 
 The scan assumes 1/16 microsteps and 80 pulses/mm. It expects a homed width of 52,000–54,000 pulses. It visits −300 through +300 mm in 75 mm increments, then reverses. At +300 mm both readings are taken in place. Each window allows 2 s for settling and records 6 s of angle samples. The cart returns to center and releases the driver. Allow about four minutes.
 
-The analyzer fits out residual small swings and infers upright as hanging plus 2048 counts modulo 4096. It writes RailMap.points.csv and, if the repeat and quality checks pass, RailMap.h. The two-count repeat tolerance is a screening threshold. Compare center against an independent upright measurement to detect magnet or encoder bias. This estimates a position-dependent angle reference. It cannot independently measure cross-slope or downhill cart force.
+The analyzer fits out residual small swings and infers upright as hanging plus 2048 counts modulo 4096. It writes RailMap.points.csv and, if the repeat and quality checks pass, RailMap.h beside the recording. The two-count repeat tolerance is a screening threshold. Compare center against an independent upright measurement to detect magnet or encoder bias. This estimates a position-dependent angle reference. It cannot independently measure cross-slope or downhill cart force.
 
 To analyze the saved CSV again, omit `--capture`. Keep the CSV for comparison. No control sketch is edited.
 

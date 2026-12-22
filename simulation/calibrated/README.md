@@ -22,7 +22,7 @@ uv run --no-project --with mujoco python validate.py --policy rail-policy.json
 uv run --no-project --with mujoco python export_policy.py --policy rail-policy.json --check
 ```
 
-The simulation reads measured pivot coefficients from pivot.json and frozen firmware constants from limits.txt. The two recordings and original fitter are archived in original.zip alongside this version in the project. The coefficients represent viscous damping in N·m·s/rad, dry friction in N·m and quadratic drag in N·m·s²/rad². These replace the old randomized pivot damping. Motion limits and the remaining hardware uncertainties are unchanged.
+The simulation reads measured pivot coefficients from pivot.json and frozen firmware constants from limits.txt. The two recordings are in `data/` at the project root and the fitter is `simulation/free_swing.py`. The coefficients represent viscous damping in N·m·s/rad, dry friction in N·m and quadratic drag in N·m·s²/rad². These replace the old randomized pivot damping. Motion limits and the remaining hardware uncertainties are unchanged.
 
 The validation CSV records 100 trials per scenario. Passing requires all scheduled pushes, at least five seconds of final balance and the last two seconds within 20 mm of center. The near-end scenario adds three pushes and up to 20 ms of command delay. Its pass criterion differs from the two-push test.
 

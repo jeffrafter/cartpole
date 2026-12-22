@@ -15,8 +15,19 @@ Get the CLI from the boms repo (`cd bom/cli && bun link`). Run `bom install` bef
 
 | | |
 |---|---|
+| `sketches/` | ESP32 firmware. Needs the CartpolePolicy library, see below |
+| `simulation/` | MuJoCo model, training and policy export. Start with [QUICKSTART](simulation/QUICKSTART.md) |
+| `simulation/calibrated/` | Self-contained version trained with the measured pivot friction |
+| `data/` | Free swing and rail map recordings from the rig, with their fits |
 | `boundary/` | Boundary assemblies and the cart-pole's own printed parts |
-| `tools/` | assembly, drive and controller scripts (`cad.py` holds the CadQuery helpers) |
-| `simulation/`, `gym/` | MuJoCo model, training and policy export |
+| `step/`, `bambu/` | STEP exports and print projects |
 | `kicad/`, `schematic/` | wiring |
-| `sketches/` | ESP32 firmware |
+| `tools/` | assembly, drive and controller scripts (`cad.py` holds the CadQuery helpers) |
+| `gym/` | first Gymnasium cart-pole experiments |
+| `docs/` | balancing and assembly plans |
+
+`*.bdy` files are ignored by git, so the CAD in `boundary/` exists only on this machine.
+
+## Firmware
+
+In Arduino IDE choose **Sketch → Include Library → Add .ZIP Library…** and pick `simulation/calibrated/quiet-export/CartpolePolicy.zip`, then upload `sketches/cartpole`.

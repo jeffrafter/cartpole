@@ -20,7 +20,7 @@ Use schematic/index.html as the visual reference. Drive the preview from the sam
 Revisit Boundary's model/assembly.ts and model/urdf.ts. Share the body and joint calculations across exporters. Use MJCF directly for MuJoCo and retain URDF for other consumers. Avoid a lossy format round trip.
 
 - Record dimensions, material density or measured mass, local center of mass and inertia. Combine rigid parts in a common frame using the parallel-axis theorem. Account for screws, leads and moving cables once. Check totals on a scale and the pole balance point by hand.
-- Convert to SI at export. Test axes and angle signs against PLAN.md. Record measured travel, joint damping, friction, drive lag and limits. Fit from free swings and carriage logs. Keep controller logic in the environment with versioned settings.
+- Convert to SI at export. Test axes and angle signs against balancing-plan.md. Record measured travel, joint damping, friction, drive lag and limits. Fit from free swings and carriage logs. Keep controller logic in the environment with versioned settings.
 - Generate detailed visual meshes and a training profile with primitive collisions and merged fixed parts. Preserve masses, inertias, joint frames and travel. Record input hashes and settings. Rebuild twice and compare outputs. Load both in MuJoCo, verify two moving degrees of freedom and compare free swing and driven trajectories with held-out real logs.
 
 ## 4. Train on the Mac
