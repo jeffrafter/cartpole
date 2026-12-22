@@ -121,7 +121,7 @@ def load_policy(path, limits):
 
 
 class Drive:
-    def __init__(self, model, data, limits, seed):
+    def __init__(self, model, data, limits, seed, pivot=None):
         # Isolate each trial so neither the reference model nor later trials drift.
         model = copy.copy(model)
         self.rng = random.Random(seed)
@@ -132,7 +132,14 @@ class Drive:
             model.body_mass[body] *= mass
             model.body_inertia[body] *= mass * sample(*cfg["inertia_scale"])
         model.dof_damping[0] += sample(*cfg["cart_damping_Ns_m"])
-        model.dof_damping[1] += sample(*cfg["pivot_damping_Nms_rad"])
+        # Consume the same random draw in paired baseline/calibrated trials.
+        damping = sample(*cfg["pivot_damping_Nms_rad"])
+        self.dry = self.drag = 0.0
+        if pivot is None:
+            model.dof_damping[1] += damping
+        else:
+            model.dof_damping[1], self.dry, self.drag = pivot
+            model.dof_frictionloss[1] = 0.0
         # Passive forces are already included in the inverse dynamics.
         model.opt.disableflags |= int(mj.mjtDisableBit.mjDSBL_EULERDAMP)
         mj.mj_setConst(model, mj.MjData(model))
@@ -202,6 +209,12 @@ class Drive:
                 max(-(limits.speed + v) * factor - offset, a),
             )
         # Solve M qdd + bias = passive + [F, 0] for a passive hinge.
+        # Preserve any external push. Viscous damping is already passive.
+        external = float(d.qfrc_applied[1])
+        w = float(d.qvel[1])
+        d.qfrc_applied[1] = (
+            external - self.drag * w * abs(w) - self.dry * math.tanh(w / 0.01)
+        )
         mj.mj_step1(m, d)
         mj.mj_mulM(m, d, self.column, self.axis)
         cross, inertia = self.column
@@ -214,6 +227,7 @@ class Drive:
             cap *= 1 - self.loss * min(1, abs(v) / limits.speed)
         d.ctrl[0] = min(cap, max(-cap, force))
         mj.mj_step2(m, d)
+        d.qfrc_applied[1] = external
         speed = float(d.qvel[0])
         # Open-loop pulse count can drift from the real carriage position.
         pulses = abs(speed) * limits.dt / limits.pulse

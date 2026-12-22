@@ -103,3 +103,78 @@ With `--check`, a host C++ compiler builds the library and replays Python observ
 In Arduino IDE, choose **Sketch → Include Library → Add .ZIP Library…** and select `simulation/export/CartpolePolicy.zip`. Open **File → Examples → CartpolePolicy → Shadow**. This standalone example has no motor commands. Re-exporting updates the local ZIP and source folder. Refresh the installed copy separately after retraining.
 
 See the [library API](cpp/README.md) and [firmware integration plan](FIRMWARE-INTEGRATION.md) before connecting the controller to hardware.
+
+### Near-end disturbance tests
+
+Run from the repository root. The existing balance and swing gains stay fixed. Training searches the braking reserve (metres) and speed lookahead (seconds), in that order in the saved `rail` array. The candidate stays separate from the original policy and export.
+
+```sh
+uv run --no-project --with mujoco python simulation/rail.py --train
+uv run --no-project --with mujoco python simulation/swingup.py --policy simulation/rail-policy.json --check --pushes --seed 70000
+uv run --no-project --with mujoco python simulation/export_policy.py --policy simulation/rail-policy.json --out simulation/rail-export --check
+```
+
+Omit `--train` to compare saved policies. Both face identical 25 s scenarios starting near upright, 200–280 mm off center, moving outward at up to 0.30 m/s. Three 100 ms pushes begin at 0, 0.45 and 1.1 s. Added command delay ranges from 0 to 20 ms. These are stress assumptions. The simulated run terminates on crossing the software boundary. No contact with a physical switch is modeled. A successful run receives all three pushes, ends balanced for 5 s and stays within 20 mm of center for the last 2 s.
+
+### Measure pole friction
+
+1. Disconnect motor power. Fix the carriage mechanically at center so it cannot translate. Leave the pole free to rotate. Power the ESP32 and encoder by USB.
+2. Upload [FreeSwing](FreeSwing/FreeSwing.ino) in Arduino IDE. This temporarily replaces the running controller on the ESP32. Close Serial Monitor.
+3. Run the capture command below from the project root. At the recording prompt, raise the pole to approximately horizontal and release without pushing. Let it swing undisturbed. If needed, specify `--port /dev/cu.usb…` and `--seconds 90`.
+4. Run the second command to get `swing.fit.json` and `swing.svg`. Repeat from the other side with a new filename. Restore the original cartpole sketch before normal operation.
+
+```sh
+uv run --no-project --with pyserial python simulation/free_swing.py swing.csv --capture
+uv run --no-project --with mujoco python simulation/free_swing.py swing.csv
+```
+
+The logger uses device timestamps and 12-bit AS5600 counts. For existing logs the required CSV columns are `time_us,rawAngle`. Avoid moving the cart or touching the pole during decay. The analysis uses the fixed-cart pivot inertia from the current NEMA XML, derives the gravity term from amplitude-corrected periods, and fits nonnegative viscous and dry friction from energy lost between turning points. The shaded region compares predicted and recorded amplitudes on the last 30% of peaks. Absolute torque estimates scale with the assumed inertia. Air drag and bearing losses are combined. The tool does not change CAD, training or motor parameters.
+
+### Replay with measured pivot losses
+
+Keep `swing.csv` and `swing175.csv` in the project root. The following commands share a fit of viscous, dry and quadratic losses from both recordings. The measured values replace the simulated pivot damping draw. The original policy, motor model and CAD inertia stay fixed.
+
+```sh
+uv run --no-project --with mujoco mjpython simulation/swingup.py --replay --calibrated
+uv run --no-project --with mujoco python simulation/compare_pivot.py
+```
+
+Omit `--calibrated` to see the baseline. The comparison writes `simulation/pivot-comparison.csv` with paired 30 s runs. Peak angle is measured from hanging, with upright at 180°. A pass requires at least 5 s upright and the last 2 s within 20 mm of center.
+
+### Compare saved simulations
+
+Extract [original.zip](original.zip) to an empty directory to preserve the pre-retraining state. The [calibrated version](calibrated/README.md) is also archived in [calibrated.zip](calibrated.zip). From the project root, replay the original, the original with measured losses, then the retrained controller with measured losses and earlier braking.
+
+```sh
+uv run --no-project --with mujoco mjpython simulation/swingup.py --replay
+uv run --no-project --with mujoco mjpython simulation/swingup.py --replay --calibrated
+uv run --no-project --with mujoco mjpython simulation/calibrated/swingup.py --replay --policy simulation/calibrated/rail-policy.json
+```
+
+### RailMap vertical calibration
+
+Use [RailMap](RailMap/RailMap.ino) on the same ESP32 wiring as the cartpole sketch. This standalone diagnostic moves the cart. The pole must hang freely, the carriage must be free to travel and both switches must work. Begin between the switches. Keep clear and keep the motor power cutoff accessible. Upload with motor power off. Close Serial Monitor and restore motor power before typing START.
+
+From the repository root run
+
+```sh
+uv run --no-project --with numpy --with pyserial python simulation/rail_map.py RailMap.csv --capture
+```
+
+Use `--port /dev/cu.…` if multiple boards are connected. Typing START begins homing to the right then left. Ctrl-C requests a stop. The sketch also stops on heartbeat loss, timeout or unexpected switch activation. Reset the board before repeating with a new CSV name.
+
+The scan assumes 1/16 microsteps and 80 pulses/mm. It expects a homed width of 52,000–54,000 pulses. It visits −300 through +300 mm in 75 mm increments, then reverses. At +300 mm both readings are taken in place. Each window allows 2 s for settling and records 6 s of angle samples. The cart returns to center and releases the driver. Allow about four minutes.
+
+The analyzer fits out residual small swings and infers upright as hanging plus 2048 counts modulo 4096. It writes RailMap.points.csv and, if the repeat and quality checks pass, RailMap.h. The two-count repeat tolerance is a screening threshold. Compare center against an independent upright measurement to detect magnet or encoder bias. This estimates a position-dependent angle reference. It cannot independently measure cross-slope or downhill cart force.
+
+To analyze the saved CSV again, omit `--capture`. Keep the CSV for comparison. No control sketch is edited.
+
+#### Use the generated table
+
+Copy RailMap.h beside cartpole.ino and include it with `#include "RailMap.h"`. For the current ANGLE_SIGN of −1 replace the two lines that compute theta and subtract trackTiltDeg with
+
+```cpp
+float theta = RailMap::errorDeg(x, rawAngle);
+```
+
+Keep the existing filter and conversion to policy radians. Use centered pulse position x after homing. The helper clamps past the outer points. Remove the old trackTiltDeg function and the three UPRIGHT constants. For the degrees diagnostic still used by readAngle, replace FAKE_DOWN_RAW with `(RailMap::uprightRaw(0) - 2048.0f)` and wrap the resulting degrees to [0, 360). For the theta diagnostic use the same helper with the actual centered position when homed. Check that the reported error is near zero upright and increases for a right lean before enabling control.

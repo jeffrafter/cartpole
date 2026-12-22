@@ -1,6 +1,8 @@
 #include <Wire.h>
 #include <FastAccelStepper.h>
 #include "esp_timer.h"
+#include <CartpolePolicy.h>
+#include "RailMap.h"
 
 const int LED_PIN = 2;
 
@@ -18,6 +20,9 @@ const int RAW_ANGLE_HIGH_BYTE = 0x0C;
 // This assumes that the DIR pin is set so that RAW goes negative as the pole rotates counter clockwise
 const int ANGLE_SIGN = -1;
 const int ANGLE_EVERY_MS = 5;
+
+
+const float UPRIGHT_TRIM = -6.0f;
 
 // PID constants (RUNTIME-TUNABLE)
 volatile float K_P  = 0.09f;
@@ -41,7 +46,6 @@ const int HOMING_SPEED = 1000 * DIV_PER_STEP;
 const int HOMING_ACCEL = 1000 * DIV_PER_STEP;
 
 // Fixed setpoint & circular guard (± window around setpoint)
-const float SETPOINT_DEG     = 180.0f;
 const float GUARD_HALF_WIDTH = 20.0f;
 
 // Safety
@@ -58,13 +62,11 @@ const int MS1 = 17;
 const int MS2 = 16;
 const int MS3 = 4;
 
-const float HOME_ANGLE = 60.29;
-const int HOME_RAW = 686;
+const float FAKE_DOWN_RAW = RailMap::uprightRaw(0) - 2048.0f;
 
 const char RESET_COMMAND = 'r';
 const char HOME_COMMAND = 'h';
 const char CONTROL_COMMAND = 'b';
-const char THETA_COMMAND = 't';
 
 const int MODE_START = 0;
 const int MODE_RESET = 1;
@@ -73,7 +75,6 @@ const int MODE_HOMING_LEFT = 3;
 const int MODE_HOMING = 4;
 const int MODE_READY = 5;
 const int MODE_CONTROL = 6;
-const int MODE_THETA = 7;
 const int MODE_ERROR = 99;
 
 volatile int mode = 0;
@@ -89,8 +90,6 @@ unsigned long last = 0;
 unsigned long loops = 0;
 float integral = 0.0f;
 float prevError = 0.0f;
-float prevTheta = 0.0f;
-float omega = 0.0f;
 bool firstTick = false;
 
 float thetaEst = 0.0f;
@@ -105,15 +104,16 @@ unsigned long lastAngleMs = 0;
 unsigned long lastGoodAngleMs = 0;
 
 int downRaw = -1;
-// If these numbers are too low they will drift left otherwise right. These were found using the
-// MODE_THETA and balancing to find the vertical at multiple points.
-const int UPRIGHT_LEFT   = 2737;
-const int UPRIGHT_CENTER = 2741;
-const int UPRIGHT_RIGHT  = 2750;
-const int FAKE_DOWN_RAW = UPRIGHT_CENTER - 2048;
 
 FastAccelStepperEngine engine;
 FastAccelStepper *stepper = NULL;
+cartpole::Policy policy(true);  // Includes swing-up and recovery.
+constexpr double METERS_PER_PULSE = cartpole::params::pulse;
+static_assert(STP_STEPS_PER_ROT * METERS_PER_PULSE > 0.039999 &&
+              STP_STEPS_PER_ROT * METERS_PER_PULSE < 0.040001,
+              "Policy must match the 20T, 2 mm pitch drive and microsteps");
+static_assert(ANGLE_EVERY_MS == cartpole::params::dt * 1000,
+              "Policy and sensor periods must match");
 
 volatile bool angleStalled = false;
 volatile int limitTrippedPin = 0;
@@ -265,17 +265,16 @@ int readCommand() {
     }
 
     if (value == CONTROL_COMMAND) {
-      if (!home) {
-        Serial.println("No home, stopping");
+      if (!home || width / 2 <= SOFT_MARGIN || mode == MODE_ERROR ||
+          mode == MODE_CONTROL || stepper->isRunning()) {
+        Serial.println("Control requires a valid home and stationary cart");
         return -1;
       }
-      Serial.println("Balancing");
+      Serial.println("Starting policy with swing-up and recovery");
+      policy.reset();
       start();
-      mode = MODE_CONTROL;
       integral = 0;
       prevError = 0;
-      prevTheta = 0;
-      omega = 0;
       firstTick = true;
       last = micros();
       lastGoodAngleMs = millis();
@@ -285,34 +284,12 @@ int readCommand() {
       stepper->setSpeedInHz(STP_MAX_SPEED);
       stepper->setAcceleration(STP_ACCELERATION);
 
+      mode = MODE_CONTROL;
       return CONTROL_COMMAND;
     }
-
-    if (value == THETA_COMMAND) {
-      Serial.println("Finding theta");
-      mode = MODE_THETA;
-      integral = 0;
-      prevError = 0;
-      prevTheta = 0;
-      omega = 0;
-      firstTick = true;
-      last = micros();
-      lastGoodAngleMs = millis();
-      limitTrippedPin = 0;
-
-      return THETA_COMMAND;
-    }
-
   }
 
   return 0;
-}
-
-float trackTiltDeg(long x) {
-  float h = width / 2.0f;
-  float raw = (x < 0) ? UPRIGHT_CENTER + (UPRIGHT_CENTER - UPRIGHT_LEFT)  * (x / h)
-                      : UPRIGHT_CENTER + (UPRIGHT_RIGHT  - UPRIGHT_CENTER) * (x / h);
-  return (raw - UPRIGHT_CENTER) * 360.0f / 4096.0f;
 }
 
 bool readAngle() {
@@ -371,6 +348,13 @@ void start() {
   speed = 1;
 }
 
+void stopPolicy(const char *reason) {
+  stepper->forceStop();
+  mode = MODE_ERROR;
+  home = false;
+  Serial.println(reason);
+}
+
 void loop() {
   loops++;
 
@@ -420,8 +404,8 @@ void loop() {
   }
 
   if (mode == MODE_RESET && !stepper->isRunning()) {
-    Serial.println("Home");
-    home = true;
+    // Reset cannot establish a reference after a fault or before homing.
+    Serial.println(home ? "Home" : "Home required");
     mode = MODE_READY;
     reset();
 //           stepper->forceStop();
@@ -430,23 +414,16 @@ void loop() {
 
   if (mode == MODE_CONTROL) {
     if (limitTrippedPin || limit > 0) {
-      Serial.println(String("Stopped: hit limit while controlling: ") + limitTrippedPin);
-      stepper->forceStop();
-      mode = MODE_ERROR;
+      stopPolicy("Stopped: limit switch");
       return;
     }
-
-    if (angleStalled) {
-      Serial.println(String("Stopped: angle stalled"));
-      mode = MODE_ERROR;
+    // Enforce actual homed travel independently of the exported model.
+    if (labs(stepper->getCurrentPosition()) >= width / 2 - SOFT_MARGIN) {
+      stopPolicy("Stopped: soft travel limit");
       return;
     }
-
-    // Angle brake check
-    if (millis() - lastGoodAngleMs > 20) {
-      Serial.println(String("Angle stall, braking"));
-      stepper->forceStop();
-      mode = MODE_ERROR;
+    if (angleStalled || millis() - lastGoodAngleMs > 20) {
+      stopPolicy("Stopped: angle stalled");
       return;
     }
 
@@ -454,85 +431,45 @@ void loop() {
     if (interval <= 0.0f) return;
     last = now;
 
-    /* old
-    float error = shortestAngleError(SETPOINT_DEG, degrees);
-
-    integral += (error * interval);
-    if (integral > INTEGRAL_CLAMP) integral = INTEGRAL_CLAMP;
-    if (integral < -INTEGRAL_CLAMP) integral = -INTEGRAL_CLAMP;
-    float derivative = (error - prevError) / interval;
-
-    float moveDeg = (K_P * error) + (K_I * integral) + (K_D * derivative) + BIAS;
-    if (moveDeg > MOVE_DEG_CLAMP) moveDeg = MOVE_DEG_CLAMP;
-    if (moveDeg < -MOVE_DEG_CLAMP) moveDeg = -MOVE_DEG_CLAMP;
-
-    long deltaSteps = degToSteps(moveDeg);
-    stepper->moveTo(stepper->getCurrentPosition() + deltaSteps);
-
-    prevError = error;
-    if (loops % 20 == 0) {
-      Serial.printf("ang:%.1f err:%.1f int:%.1f mv:%.1f\n", degrees, error, integral, moveDeg);
-    }
-
-    */
-
     long  x = stepper->getCurrentPosition(); // 0 = center after homing
     float v = stepper->getCurrentSpeedInMilliHz() / 1000.0f;
-    float theta = shortestAngleError(SETPOINT_DEG, degrees); // + when leaning the "+" way
-    theta -= trackTiltDeg(x);
+    float theta = RailMap::errorDeg(x, rawAngle) - UPRIGHT_TRIM * (360.0f / 4096.0f);
     if (firstTick) {
-      prevTheta = theta;
       firstTick = false;
       thetaEst = theta;
       omegaEst = 0;
       return;
     }
-    float rawOmega = (theta - prevTheta) / interval;
-    omega = 0.7f * omega + 0.3f * rawOmega; // omega kept as a global
+    // Keep the estimate continuous across the +/-180 degree hanging seam.
+    const float pred = thetaEst + omegaEst * interval;
+    const float residual = remainderf(theta - pred, 360.0f);
+    thetaEst = pred + AB_ALPHA * residual;
+    omegaEst += (AB_BETA / interval) * residual;
 
-    float pred = thetaEst + omegaEst * interval;   // where it should be by now
-    float r    = theta - pred;                     // the surprise
-    thetaEst   = pred + AB_ALPHA * r;
-    omegaEst  += (AB_BETA / interval) * r;
-
-    // Safety
-    if (fabsf(theta) > GUARD_HALF_WIDTH) {
-      stepper->setAcceleration(MAX_CONTROL_ACCEL);
-      stepper->applySpeedAcceleration();
-      stepper->stopMove();
-      mode = MODE_ERROR;
-      Serial.println("Fell");
-      return;
-    }
-    if (labs(x) > width / 2 - SOFT_MARGIN) {
-      stepper->setAcceleration(MAX_CONTROL_ACCEL);
-      stepper->applySpeedAcceleration();
-      stepper->stopMove();
-      mode = MODE_ERROR;
-      Serial.println("Soft limit");
+    // Positive original lean error commands rightward acceleration.
+    // Track tilt and AS5600 direction were already applied above.
+    const auto result = policy.step({
+      x * METERS_PER_PULSE, v * METERS_PER_PULSE,
+      PI + thetaEst * DEG_TO_RAD, omegaEst * DEG_TO_RAD
+    });
+    if (result.phase == cartpole::Phase::Stop || !isfinite(result.acceleration)) {
+      stopPolicy("Stopped: policy rejected state");
       return;
     }
 
-    float accel = K_TH*thetaEst + K_OM*omegaEst + K_X*x + K_V*v; // steps/s²
-    if (accel > MAX_CONTROL_ACCEL) accel = MAX_CONTROL_ACCEL;
-    if (accel < -MAX_CONTROL_ACCEL) accel = -MAX_CONTROL_ACCEL;
-    float dA = accel - accelCmd;
-    if (dA >  MAX_ACCEL_STEP) dA =  MAX_ACCEL_STEP;
-    if (dA < -MAX_ACCEL_STEP) dA = -MAX_ACCEL_STEP;
-    accelCmd += dA;
-    stepper->moveByAcceleration((int32_t)accelCmd, true);
-    prevTheta = theta;
+    // A zero acceleration command would coast. Check faults again after I2C.
+    if (limitTrippedPin || angleStalled ||
+        labs(stepper->getCurrentPosition()) >= width / 2 - SOFT_MARGIN) {
+      stopPolicy("Stopped: control interlock");
+      return;
+    }
+    const double requested = result.acceleration / METERS_PER_PULSE;
+    accelCmd = constrain(requested, -MAX_CONTROL_ACCEL, MAX_CONTROL_ACCEL);
+    stepper->moveByAcceleration(lround(accelCmd), true);
 
     if (loops % 20 == 0) {
       Serial.printf("ang:%.1f theta:%.1f omega:%.1f x:%ld v:%.1f accel:%.1f\n", degrees,
         thetaEst, omegaEst, x, v, accelCmd);
-    }
-  }
-
-  if (mode == MODE_THETA) {
-    if (!readAngle()) return;
-    if (loops % 2000 == 0) {
-      Serial.printf("raw:%u theta:%.2f\n", rawAngle, shortestAngleError(SETPOINT_DEG, degrees));
     }
   }
 }

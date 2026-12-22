@@ -59,7 +59,7 @@ Output Policy::step(State s) {
   }
   lastError = error;
   elapsed += dt;
-  if (s.x*s.v > 0 && std::abs(s.x)+s.v*s.v/(2*accel)+std::abs(s.v)*.035 > travel-.012)
+  if (s.x*s.v > 0 && std::abs(s.x)+s.v*s.v/(2*accel)+std::abs(s.v)*railLead > travel-railReserve)
     request = -std::copysign(accel*2, s.v);
   if (!std::isfinite(request)) return stop();
 

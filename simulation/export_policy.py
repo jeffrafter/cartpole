@@ -41,6 +41,10 @@ def parameters(policy, xml, model, limits):
             )
         }
     )
+    reserve, lead = saved.get("rail", [0.012, 0.035])
+    if not 0.012 <= reserve < limits.travel or not 0.035 <= lead <= 0.1:
+        raise ValueError("Invalid rail braking parameters")
+    values.update(railReserve=reserve, railLead=lead)
     values["gravityScale"] = swingup.gravity_scale(model)
     if not all(type(v) in (float, int) and math.isfinite(v) for v in values.values()):
         raise ValueError("Expected finite numeric policy parameters")
@@ -65,7 +69,10 @@ def parameters(policy, xml, model, limits):
             "",
         ]
     )
-    return "\n".join(lines), [values[k] for k in swingup.NAMES] + gains
+    return "\n".join(lines), [values[k] for k in swingup.NAMES] + gains + [
+        reserve,
+        lead,
+    ]
 
 
 def verify(folder, model, limits, weights):

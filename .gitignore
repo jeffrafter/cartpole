@@ -33,7 +33,18 @@ build/
 *.bdy
 *.bdy.assets
 
+# Python
 venv
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# KiCad local snapshots (its own git repo)
+kicad/.history/
+
+# MuJoCo
+MUJOCO_LOG.TXT
+
 # Shared hardware, installed from boms.bot by `bom install`
 boundary/hardware/
 bom.lock

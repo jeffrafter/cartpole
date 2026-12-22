@@ -65,12 +65,18 @@ def episode(
     seed=12345,
     disturb=False,
     manual=None,
+    edge=None,
+    pivot=None,
 ):
     data = mj.MjData(model)
     data.qpos[:] = [start[1], start[0]]
-    pump, center, brake, kick, margin, angle_gate, a, b, c, g = weights
+    pump, center, brake, kick, margin, angle_gate, a, b, c, g = weights[:10]
+    reserve, lead = weights[10:] if len(weights) > 10 else (0.012, 0.035)
+    if edge:
+        data.qvel[0] = edge.speed
+        pending = deque([0.0] * edge.delay_ticks)
     total = held = height_max = peak = 0.0
-    drive = Drive(model, data, limits, seed)
+    drive = Drive(model, data, limits, seed, pivot)
     dt = limits.dt
     scale = gravity_scale(model)
     caught = False
@@ -113,6 +119,11 @@ def episode(
                 falls += 1
             if draw:
                 print("Lost balance, retrying swing-up")
+        if edge and pushes < len(edge.events) and data.time >= edge.events[pushes][0]:
+            torque = edge.events[pushes][1]
+            push_end = data.time + 0.1
+            pushes += 1
+            held = centered = 0.0
         if disturb and pushes < 2 and centered > 0.75 and held > 2:
             torque = direction * severity * (0.075 if pushes == 0 else -0.55)
             pushes += 1
@@ -156,10 +167,13 @@ def episode(
         # Leave room for velocity reversal, including the acceleration ramp.
         if (
             x * v > 0
-            and abs(x) + v * v / (2 * limits.accel) + abs(v) * 0.035
-            > limits.travel - 0.012
+            and abs(x) + v * v / (2 * limits.accel) + abs(v) * lead
+            > limits.travel - reserve
         ):
             request = -math.copysign(limits.accel * 2, v)
+        if edge:
+            pending.append(request)
+            request = pending.popleft()
         valid = drive.step(request)
         held = (
             held + dt
@@ -297,8 +311,12 @@ def learn(model, limits, balance, rounds, show=None):
 
 def run(model, limits, args, show=None):
     if args.replay:
-        saved = load_policy(POLICY, limits)
-        best = [saved["swing"][name] for name in NAMES] + saved["balance"]
+        saved = load_policy(args.policy, limits)
+        best = (
+            [saved["swing"][name] for name in NAMES]
+            + saved["balance"]
+            + saved.get("rail", [])
+        )
         if show:
             show(best, True)
     else:
@@ -328,6 +346,7 @@ def run(model, limits, args, show=None):
                     horizon=35 if args.pushes else 20,
                     seed=args.seed + i,
                     disturb=args.pushes,
+                    pivot=args.pivot,
                 )
                 peak = max(peak, trial.peak_cart)
                 for key in peaks:
@@ -350,14 +369,19 @@ def run(model, limits, args, show=None):
             if failed:
                 print("First failed seeds and starts", failed[:10])
                 raise SystemExit(1)
-        r = episode(model, limits, best, horizon=30, disturb=args.pushes)
+        r = episode(
+            model, limits, best, horizon=30, disturb=args.pushes, pivot=args.pivot
+        )
         print(
-            f"30 s check from rest: upright for final {r.held:.2f}s, peak cart displacement {r.peak_cart:.3f} m"
+            f"30 s check from rest: peak angle {math.degrees(math.acos(1-2*r.height)):.1f}° from hanging, upright for final {r.held:.2f}s, peak cart displacement {r.peak_cart:.3f} m"
         )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--policy", type=Path, default=POLICY, help="Policy for replay or validation"
+    )
     parser.add_argument("--xml", type=Path, default=ROOT / "Cartpole_NEMA.xml")
     parser.add_argument(
         "--pushes",
@@ -368,6 +392,9 @@ def main():
         "--interactive",
         action="store_true",
         help="Replay with manual pushes until the window closes",
+    )
+    parser.add_argument(
+        "--calibrated", action="store_true", help="Replay with joint free-swing fit"
     )
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--replay", action="store_true")
@@ -390,10 +417,18 @@ def main():
         parser.error("Choose at least one trial")
     if args.rounds < 1:
         parser.error("Choose at least one round.")
-    if args.replay and not POLICY.exists():
+    if args.replay and not args.policy.exists():
         parser.error("Train swing-up before replay.")
     if not args.replay and not BALANCE.exists():
         parser.error("Run train.py --headless first.")
+    if args.calibrated:
+        if not args.replay:
+            parser.error("Use --calibrated with --replay or --check")
+        from compare_pivot import joint_fit
+
+        args.pivot = joint_fit()
+    else:
+        args.pivot = None
     model, limits = dynamics(args.xml)
     if args.headless:
         run(model, limits, args)
@@ -447,6 +482,7 @@ def main():
                 if final
                 else HORIZON,
                 manual=manual,
+                pivot=args.pivot,
                 disturb=final and args.pushes,
             )
             time.sleep(0.35)

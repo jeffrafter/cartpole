@@ -1,0 +1,9 @@
+{
+  "encoder_noise_std_counts": 0.75,
+  "mass_scale": [0.95, 1.05],
+  "inertia_scale": [0.97, 1.03],
+  "cart_damping_Ns_m": [0.05, 0.4],
+  "pivot_damping_Nms_rad": [0.00005, 0.0005],
+  "force_loss_at_max_speed": [0.2, 0.55],
+  "miss_probability_per_pulse": 0.00001
+}

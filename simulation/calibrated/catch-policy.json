@@ -1,0 +1,69 @@
+{
+  "acceleration_limits": {
+    "travel": 0.3054,
+    "speed": 0.64,
+    "accel": 5,
+    "slew": 2.0,
+    "dt": 0.005,
+    "force": 10.0,
+    "guard": 0.3490658503988659,
+    "pulse": 1.25e-05,
+    "alpha": 0.2,
+    "beta": 0.02,
+    "effort_scale": [
+      0.9,
+      1
+    ],
+    "latency_ms": [
+      0,
+      4
+    ],
+    "uncertainty": {
+      "encoder_noise_std_counts": 0.75,
+      "mass_scale": [
+        0.95,
+        1.05
+      ],
+      "inertia_scale": [
+        0.97,
+        1.03
+      ],
+      "cart_damping_Ns_m": [
+        0.05,
+        0.4
+      ],
+      "pivot_damping_Nms_rad": [
+        5e-05,
+        0.0005
+      ],
+      "force_loss_at_max_speed": [
+        0.2,
+        0.55
+      ],
+      "miss_probability_per_pulse": 1e-05,
+      "pivot": {
+        "viscous": 0.0010870446048126335,
+        "dry": 0.0,
+        "quadratic": 0.0004451342078788912
+      }
+    }
+  },
+  "balance": [
+    5.468171530593406,
+    4.966918432022881,
+    30.40668798407767,
+    6.068462993129485
+  ],
+  "rail": [
+    0.08,
+    0.075
+  ],
+  "swing": {
+    "pump": 1.0174558423102436,
+    "center": 2.90962051286266,
+    "brake": 11.920725957739121,
+    "kick": 4.925411769406611,
+    "margin": 0.26675085083979005,
+    "angle_gate": 0.3226625856910166
+  }
+}
