@@ -29,10 +29,6 @@ build/
 # Logs
 *.log
 
-# Boundary
-*.bdy
-*.bdy.assets
-
 # Python
 venv
 __pycache__/

@@ -26,7 +26,9 @@ Get the CLI from the boms repo (`cd bom/cli && bun link`). Run `bom install` bef
 | `gym/` | first Gymnasium cart-pole experiments |
 | `docs/` | balancing and assembly plans |
 
-`*.bdy` files are ignored by git, so the CAD in `boundary/` exists only on this machine.
+The cart-pole's own CAD is in git. `boundary/hardware/` is not: treat it like `node_modules` and restore it with `bom install`. Open `boundary/Cartpole NEMA.bdy` for the full assembly.
+
+Boundary stores absolute paths for linked parts, so Refresh Linked Components needs this repo at the path where the assembly was last saved.
 
 ## Firmware
 
