@@ -43,4 +43,7 @@ MUJOCO_LOG.TXT
 
 # Shared hardware, installed from boms.bot by `bom install`
 boundary/hardware/
+
+# Geometry cache built by tools/link.ts
+*.bdy.assets
 bom.lock

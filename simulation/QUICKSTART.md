@@ -1,6 +1,6 @@
 # View Cartpole in MuJoCo on macOS
 
-1. In Boundary, open **Cartpole NEMA.bdy**.
+1. In Boundary, run `bun tools/link.ts`, then open **Cartpole.bdy**.
 2. Choose **File → Export → MuJoCo (MJCF)**. Select the full assembly and uncheck **Dynamics only**.
 3. Save as `simulation/cartpole.xml`. Keep the `meshes` folder beside it.
 4. In Terminal, run

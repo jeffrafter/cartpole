@@ -2,7 +2,7 @@
 
 import json, math, os
 
-d = json.load(open("boundary/Cartpole NEMA.bdy"))["snapshot"]
+d = json.load(open("boundary/Cartpole.bdy"))["snapshot"]
 
 
 def transform(c, v):
@@ -66,7 +66,7 @@ match(
     points("foot insert"),
     points("NEMA 17 bracket", *[(x, -30, z) for x in [-15, 15] for z in [-10, -30]]),
 )
-assert all(os.path.isfile(f["linkedPartPath"]) for f in d["features"])
+assert all(os.path.isfile(f["linkedPartPath"]) for f in d["features"] if "linkedPartPath" in f)
 
 match(points("roller switch", (-4.5, 0, 3), (4.5, 0, 3)), points("switch screw"))
 match(

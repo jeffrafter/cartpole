@@ -1,4 +1,4 @@
-"""Drive-specific solids. Run with CadQuery 2.8, then bun tools/nema-assembly.ts."""
+"""Drive-specific solids. Run with CadQuery 2.8, then bun tools/link.ts."""
 
 from cad import box, disk, ring, hexagon, bevel, feature, root, B, S, P
 import json, math, cadquery as cq

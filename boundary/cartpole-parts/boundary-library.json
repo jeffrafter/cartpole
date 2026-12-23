@@ -3,65 +3,11 @@
   "version": "1.0.0",
   "components": [
     {
-      "file": "controller-bracket.bdy",
-      "name": "MC_DKB_11_20200417",
-      "keywords": [
-        "cartpole",
-        "controller-bracket"
-      ],
-      "note": "cart-pole-5.bdy"
-    },
-    {
-      "file": "moteus-r45.bdy",
-      "name": "20210124-moteus-controller-r45-mechanical",
-      "keywords": [
-        "cartpole",
-        "moteus-r45"
-      ],
-      "note": "cart-pole-5.bdy"
-    },
-    {
-      "file": "mj5208.bdy",
-      "name": "MJ5208",
-      "keywords": [
-        "cartpole",
-        "mj5208"
-      ],
-      "note": "cart-pole-5.bdy"
-    },
-    {
-      "file": "rail.bdy",
-      "name": "V-Slot 20x40x1000 Linear Rail",
-      "keywords": [
-        "cartpole",
-        "rail"
-      ],
-      "note": "cart-pole-5.bdy"
-    },
-    {
-      "file": "mini-v-gantry.bdy",
-      "name": "Mini V Gantry Kit",
-      "keywords": [
-        "cartpole",
-        "mini-v-gantry"
-      ],
-      "note": "cart-pole-5.bdy"
-    },
-    {
       "file": "timing-pulley-mount.bdy",
       "name": "Timing Pulley Mount",
       "keywords": [
         "cartpole",
         "timing-pulley-mount"
-      ],
-      "note": "cart-pole-5.bdy"
-    },
-    {
-      "file": "gt2-16t.bdy",
-      "name": "GT2_16T Pulley",
-      "keywords": [
-        "cartpole",
-        "gt2-16t"
       ],
       "note": "cart-pole-5.bdy"
     },

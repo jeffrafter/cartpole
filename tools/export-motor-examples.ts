@@ -9,7 +9,7 @@ import {
 } from '../../../boundary/client/src/renderer/src/worker/geometry.shared'
 import { resolve } from 'node:path'
 const root = resolve(import.meta.dir, '..')
-const path = resolve(root, 'boundary/Cartpole NEMA.bdy')
+const path = resolve(root, 'boundary/Cartpole.bdy')
 const sidecar = Bun.file(path + '.assets')
 const assets = (await sidecar.exists()) ? parseAssetFile(await sidecar.arrayBuffer())?.assets : null
 const d = parseDocument(await Bun.file(path).text(), assets)

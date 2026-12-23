@@ -2,9 +2,9 @@
 
 See [Controller profiles](CONTROLLERS.md) for velocity targets, impedance control, gain limits, response tests and seeded randomization. The raw motor examples below remain compatible.
 
-Open [Cartpole NEMA](<../boundary/Cartpole NEMA.bdy>) after restarting the updated Boundary client. The Joints panel holds Cart travel (prismatic, mm), Pole pivot (revolute), and 122 fixed attachments. Use the cart offset to position the carriage. In assembly mode select a component, then open **Robot Export → Simulation & metadata**. Apply the settings and save the document. The base link stores the default export choices. Leave the export joint set to From assembly to use the native joints. Explicit simulation overrides affect exports only.
+Open [Cartpole](../boundary/Cartpole.bdy) after restarting the updated Boundary client. The Joints panel holds Cart travel (prismatic, mm), Pole pivot (revolute), and 122 fixed attachments. Use the cart offset to position the carriage. In assembly mode select a component, then open **Robot Export → Simulation & metadata**. Apply the settings and save the document. The base link stores the default export choices. Leave the export joint set to From assembly to use the native joints. Explicit simulation overrides affect exports only.
 
-Use **File → Export → MuJoCo (MJCF)** for training or **URDF** for other robot tools. Export the full assembly. For rendering, clear **Dynamics only**. Cartpole-full.zip contains the earlier detailed simulation draft. Re-export for current geometry and native joint names. Extract with the meshes folder intact. Collisions are disabled on this draft because the rail and pivot constrain motion and the CAD contains overlapping fitted parts. Enable appropriate contact geometry before experimenting with collisions.
+Use **File → Export → MuJoCo (MJCF)** for training or **URDF** for other robot tools. Export the full assembly. For rendering, clear **Dynamics only**. Cartpole_NEMA.xml is the saved visual export. Keep the meshes folder beside it. Collisions are disabled because the rail and pivot constrain motion and the CAD contains overlapping fitted parts. Enable appropriate contact geometry before experimenting with collisions.
 
 ## Training
 

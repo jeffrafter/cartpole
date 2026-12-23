@@ -43,7 +43,7 @@ The manifest is a reference test, not a fitted assembly. It contains no placemen
 
 ## Native linked component milestone
 
-Open boundary/linked-stops-demo.bdy in the updated Boundary client. It has two copies of end-stop-mount.bdy with a 150 mm example offset along X. The offset is for inspection only.
+The demo is now in the backup folder (boundary/linked-stops-demo.bdy). It has two copies of end-stop-mount.bdy with a 150 mm example offset along X. The offset is for inspection only.
 
 Use File → Insert Linked Component twice to reproduce this in a blank document. Both instances start at the source origin. Move one using the assembly controls and save the parent under its own name. After saving edits to the source, reopen the parent and choose File → Refresh Linked Components. Save again to keep the refreshed solids. As with Import, these commands reset local undo history.
 
